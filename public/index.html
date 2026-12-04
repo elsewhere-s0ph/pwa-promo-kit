@@ -760,12 +760,19 @@ function syncTextInputs(){
   const x=state.txt[state.lang];
   $('tL1').value=x.l1;$('tL2').value=x.l2;$('tSub').value=x.sub;$('tPills').value=x.pills;$('tBadge').value=x.badge;
 }
+const view={mode:'fit',zoom:1,pan:{x:0,y:0}};
 function fit(){
   const f=FORMATS[state.format],box=$('preview');
-  const sc=Math.min((box.clientWidth-24)/f.w,(box.clientHeight-24)/f.h,1);
-  viewport.style.transform='scale('+sc+')';
+  const base=Math.min((box.clientWidth-24)/f.w,(box.clientHeight-24)/f.h,1);
+  const sc=view.mode==='fit'?base:view.zoom;
+  if(view.mode==='fit'){view.pan.x=0;view.pan.y=0;}
+  viewport.style.transform='translate('+view.pan.x+'px,'+view.pan.y+'px) scale('+sc+')';
   viewport.style.width=f.w+'px';viewport.style.height=f.h+'px';
+  const zp=$('zoomPct');if(zp)zp.textContent=Math.round(sc*100)+'%';
 }
+function curScale(){const f=FORMATS[state.format],box=$('preview');
+  return view.mode==='fit'?Math.min((box.clientWidth-24)/f.w,(box.clientHeight-24)/f.h,1):view.zoom;}
+function setZoom(z){view.zoom=Math.min(4,Math.max(.1,z));view.mode='manual';fit();}
 function render(){
   const t=I18N[state.lang],tx=state.txt[state.lang],f=FORMATS[state.format];
   stage.dataset.format=state.format;stage.dataset.style=state.style;

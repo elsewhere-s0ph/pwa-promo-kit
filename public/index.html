@@ -875,7 +875,7 @@ $('export').onclick=async()=>{
   btn.disabled=false;
 };
 
-buildSelects();applyPalette();syncTextInputs();renderSaved();render();
+/* Grana export-safe: tile PNG al posto dell'SVG con filtro.    html-to-image riscrive gli url() dentro il data-URL SVG e rompe url(#n):    il rect della grana diventa nero pieno (opacity .45) → velo scuro sull'export. */ (()=>{   const c=document.createElement('canvas');c.width=c.height=180;   const x=c.getContext('2d'),d=x.createImageData(180,180);   let s=42;const rnd=()=>((s=(s*1664525+1013904223)>>>0)/4294967296);   for(let i=0;i<d.data.length;i+=4){const v=(rnd()*256)|0;     d.data[i]=d.data[i+1]=d.data[i+2]=v;d.data[i+3]=13;}   x.putImageData(d,0,0);   document.querySelector('.grain').style.backgroundImage='url('+c.toDataURL('image/png')+')'; })(); buildSelects();applyPalette();syncTextInputs();renderSaved();render();
 </script>
   <link rel="manifest" href="/manifest.webmanifest">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">

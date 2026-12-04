@@ -369,6 +369,17 @@
     <div class="grp"><label>Device B (back)</label>
       <select id="devB"><option value="phone">Telefono</option><option value="tablet">Tablet</option><option value="browser">Browser</option><option value="laptop">Laptop</option></select>
     </div>
+        <div class="grp"><label>Composizione device</label>
+      <select id="devLayout">
+        <option value="auto">Auto (più spazio al front)</option>
+        <option value="side">Affiancati</option>
+        <option value="stack">Impilati</option>
+        <option value="layer">Sovrapposti (con scarto)</option>
+      </select>
+    </div>
+    <div class="grp"><label>Distanza tra device</label>
+      <div class="srow"><input id="devGap" type="range" min="0" max="80" value="28"><output id="devGapO">28px</output></div>
+    </div>
     <div class="grp"><label>Scala device</label>
       <div class="srow"><input id="devScale" type="range" min="70" max="130" value="100"><output id="devScaleO">100%</output></div>
     </div>

@@ -336,6 +336,16 @@
     <div class="grp"><button class="btn ghost" id="galReset">Reset testi default</button></div>
   </details>
 
+    <details open>
+    <summary>Progetto</summary>
+    <div class="grp"><div class="crow">
+      <button class="btn" id="projSave">Salva progetto…</button>
+      <button class="btn ghost" id="projOpen">Apri…</button>
+    </div>
+    <input id="projFile" type="file" accept=".promokit,application/json" hidden></div>
+    <div id="hint">File .promokit con tutto dentro (screenshot inclusi). Autosave attivo: al reload riprendi da dove eri. Ctrl+Z / Ctrl+Y = annulla/ripristina (gli screenshot caricati non si annullano). Ctrl+rotella = zoom, trascina per muovere, doppio click = Fit.</div>
+  </details>
+
   <details>
     <summary>Preset salvati</summary>
     <div class="grp"><div class="crow"><input id="saveName" type="text" placeholder="Nome combo (es. Loop viola)"><button class="btn" id="btnSave">Salva</button></div></div>

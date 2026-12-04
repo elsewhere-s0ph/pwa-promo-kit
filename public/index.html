@@ -349,7 +349,37 @@
     <div class="grp"><button class="btn ghost" id="galReset">Reset testi default</button></div>
   </details>
 
-      <details open>
+        <details open>
+    <summary>Fondo &amp; device</summary>
+    <div class="grp"><label>Fondo</label>
+      <select id="bgKind">
+        <option value="blob">Blob (default)</option>
+        <option value="mesh">Mesh gradient</option>
+        <option value="aurora">Aurora</option>
+        <option value="halftone">Halftone</option>
+        <option value="flat">Piano</option>
+      </select>
+      <div class="srow"><input id="bgInt" type="range" min="0" max="100" value="70"><output id="bgIntO">70%</output></div>
+      <div class="srow"><input id="bgScale" type="range" min="40" max="200" value="100"><output id="bgScaleO">100%</output></div>
+      <div class="srow"><input id="bgAng" type="range" min="0" max="360" value="135"><output id="bgAngO">135°</output></div>
+    </div>
+    <div class="grp"><label>Device A (front)</label>
+      <select id="devA"><option value="phone">Telefono</option><option value="tablet">Tablet</option><option value="browser">Browser</option><option value="laptop">Laptop</option></select>
+    </div>
+    <div class="grp"><label>Device B (back)</label>
+      <select id="devB"><option value="phone">Telefono</option><option value="tablet">Tablet</option><option value="browser">Browser</option><option value="laptop">Laptop</option></select>
+    </div>
+    <div class="grp"><label>Scala device</label>
+      <div class="srow"><input id="devScale" type="range" min="70" max="130" value="100"><output id="devScaleO">100%</output></div>
+    </div>
+    <div class="grp"><label>Inclinazione</label>
+      <div class="srow"><input id="devTilt" type="range" min="-12" max="12" value="0"><output id="devTiltO">0°</output></div>
+    </div>
+    <div class="grp"><label>URL nella barra browser</label><input id="devUrl" type="text" value="soundscript.pages.dev"></div>
+    <div class="grp"><button class="btn ghost" id="devReset">Reset fondo &amp; device</button></div>
+  </details>
+
+  <details open>
     <summary>Export batch</summary>
     <div class="grp"><label>Formati</label>
       <div id="batchFormats" class="bgrid">

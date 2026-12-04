@@ -32,7 +32,7 @@
   input[type=color]{width:34px;height:30px;flex:none;border:1px solid #333850;border-radius:6px;background:#1e2233;padding:2px;cursor:pointer}
   input[type=color]:disabled{opacity:.35}
   .srow{display:flex;gap:8px;align-items:center}
-  .srow output{font-size:10px;color:#8b90a8;width:30px;flex:none}
+  .srow output{font-size:10px;color:#8b90a8;width:30px;flex:none}   #fitInfo{font:600 10px ui-monospace,Menlo,Consolas,monospace;color:#8b90a8;flex:1;text-align:right}   #fitInfo.ok{color:#34d399}#fitInfo.warn{color:#fbbf24}#fitInfo.bad{color:#f87171}#fitInfo.off{color:#6b7280}
   .sw{width:26px;height:26px;border-radius:6px;border:1px solid #333850;cursor:pointer;display:inline-block}
   #swatches{display:flex;gap:6px}
   .galRow{display:grid;grid-template-columns:16px 1fr 1fr 30px 74px;gap:4px;align-items:center;margin:5px 0}
@@ -332,7 +332,15 @@
     <div class="grp"><label>Sub</label><input id="tSub" type="text" placeholder="default lingua"></div>
     <div class="grp"><label>Pills (separate da virgola)</label><input id="tPills" type="text" placeholder="default lingua"></div>
     <div class="grp"><label>Colore dot</label><div class="crow"><input id="c_d1" type="color"><input id="c_d2" type="color"><input id="c_d3" type="color"><span class="chk"><input id="dotsAuto" type="checkbox" checked> auto</span></div></div>
-    <div class="grp"><label>Testo badge PWA</label><input id="tBadge" type="text" placeholder="default lingua"></div>
+        <div class="grp"><label>Testo badge PWA</label><input id="tBadge" type="text" placeholder="default lingua"></div>
+    <div class="grp"><label>Auto-fit tipografia</label>
+      <span class="chk"><input id="fitOn" type="checkbox" checked> adatta i testi alla loro area</span>
+      <div class="srow"><input id="fitMin" type="range" min="40" max="100" value="55"><output id="fitMinO">55%</output></div>
+      <span class="chk"><input id="fitWrap" type="checkbox" checked> vai a capo se non basta</span>
+      <span class="chk"><input id="fitWord" type="checkbox" checked> adatta nome app</span>
+      <span class="chk"><input id="fitGal" type="checkbox" checked> adatta pannelli gallery</span>
+      <div class="crow"><button class="btn ghost" id="fitReset">Reset auto-fit</button><span id="fitInfo" class="ok">nessuna riduzione</span></div>
+    </div>
   </details>
 
   <details>

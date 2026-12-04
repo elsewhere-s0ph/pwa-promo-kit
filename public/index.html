@@ -598,7 +598,9 @@ const state={lang:'it',format:'hero',style:'editorial',brand:'soundscript',shots
   pal:{...PRESETS.soundscript},a3:'#10b981',logo:null,store:'pwa',
   txt:{it:emptyTxt(),en:emptyTxt()},
   h2auto:true,h2:'#4338ca',dotsAuto:true,dots:['#6366f1','#06b6d4','#10b981'],
-  gallery:Array.from({length:8},()=>({l1:'',l2:'',bg:'',shot:-1})),   fit:{on:true,min:55,wrap:true,word:true,gal:true}};
+  gallery:Array.from({length:8},()=>({l1:'',l2:'',bg:'',shot:-1})),     fit:{on:true,min:55,wrap:true,word:true,gal:true},
+  dev:{a:'phone',b:'phone',scale:100,tilt:0,url:'soundscript.pages.dev'},
+  bg:{kind:'blob',int:70,scale:100,ang:135}};
 const $=id=>document.getElementById(id);
 const stage=$('stage'),viewport=$('viewport');
 const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');

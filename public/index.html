@@ -349,7 +349,38 @@
     <div class="grp"><button class="btn ghost" id="galReset">Reset testi default</button></div>
   </details>
 
-    <details open>
+      <details open>
+    <summary>Export batch</summary>
+    <div class="grp"><label>Formati</label>
+      <div id="batchFormats" class="bgrid">
+        <label class="chk"><input type="checkbox" data-bf="hero" checked> Reddit 16:9</label>
+        <label class="chk"><input type="checkbox" data-bf="square" checked> Reddit square</label>
+        <label class="chk"><input type="checkbox" data-bf="feature" checked> Play feature</label>
+        <label class="chk"><input type="checkbox" data-bf="og" checked> Open Graph</label>
+        <label class="chk"><input type="checkbox" data-bf="story"> Story 9:16</label>
+        <label class="chk"><input type="checkbox" data-bf="icon"> Play icon</label>
+        <label class="chk"><input type="checkbox" data-bf="gallery"> Gallery 2×4</label>
+      </div>
+      <div class="crow"><button class="btn ghost mini" id="bfAll">Tutti</button><button class="btn ghost mini" id="bfNone">Nessuno</button></div>
+    </div>
+    <div class="grp"><label>Lingue</label>
+      <span class="chk"><input id="batchIt" type="checkbox" checked> Italiano</span>
+      <span class="chk"><input id="batchEn" type="checkbox" checked> English</span>
+    </div>
+    <div class="grp"><label>Qualità batch</label>
+      <select id="batchPx"><option value="1">1× (dimensione esatta)</option><option value="2" selected>2× (più nitido)</option></select>
+    </div>
+    <div class="grp"><label>Output</label>
+      <select id="batchMode"><option value="zip">ZIP unico (+ manifest)</option><option value="files">PNG separati</option></select>
+    </div>
+    <div class="grp">
+      <div class="crow"><button class="btn" id="batchRun">Esporta batch</button><button class="btn ghost" id="batchStop" disabled>Annulla</button></div>
+      <div id="batchBar"><i id="batchFill"></i></div>
+      <div id="batchLog">Pronto al batch.</div>
+    </div>
+  </details>
+
+  <details open>
     <summary>Progetto</summary>
     <div class="grp"><div class="crow">
       <button class="btn" id="projSave">Salva progetto…</button>

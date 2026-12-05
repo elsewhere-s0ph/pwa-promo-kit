@@ -1826,7 +1826,7 @@ $('export').onclick=async()=>{
     const opts={
       width:f.w,height:f.h,pixelRatio:pr,
       ...(fcss?{fontEmbedCSS:fcss}:{}),
-      filter:n=>!(n.tagName==='IMG'&&!n.getAttribute('src'))
+            filter:n=>!(n.tagName==='IMG'&&!n.getAttribute('src'))&&!(n.classList&&n.classList.contains('stk-ui'))
     };
 
     $('status').textContent='Rendering…';

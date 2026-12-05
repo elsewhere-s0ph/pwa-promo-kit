@@ -1732,7 +1732,8 @@ $('btnResetAll').onclick=()=>{
   $('showB').checked=true;$('showLogo').checked=true;
   $('h2auto').checked=true;$('dotsAuto').checked=true;
   $('cropA').value=0;$('cropB').value=0;$('target').value='a1';
-  $('pxRatio').value='1';
+    $('pxRatio').value='1';
+  state.stickers=[];stkSel=null;
   applyPalette();syncTextInputs();buildSelects();render();
   $('status').textContent='Reset completo ✓';
 };

@@ -57,7 +57,7 @@
   input[type=color]:disabled{opacity:.35}
 
   .srow{display:flex;gap:8px;align-items:center}
-  .srow output{font-size:10px;color:#8b90a8;width:34px;flex:none;text-align:right}
+  .srow output{font-size:10px;color:#8b90a8;width:38px;flex:none;text-align:right}
 
   #fitInfo{font:600 10px ui-monospace,Menlo,Consolas,monospace;color:#8b90a8;flex:1;text-align:right}
   #fitInfo.ok{color:#34d399}
@@ -699,15 +699,17 @@
     </div>
 
     <div class="grp">
-      <label>Telefono A (front)</label>
+      <label>Telefono A (front) · posizione / zoom</label>
       <select id="selA"></select>
-      <input id="cropA" type="range" min="0" max="100" value="0">
+      <div class="srow"><input id="cropA" type="range" min="0" max="100" value="0" title="Posizione screenshot A"><output id="cropAO">0%</output></div>
+      <div class="srow"><input id="cropZoomA" type="range" min="100" max="200" value="112" title="Zoom screenshot A"><output id="cropZoomAO">112%</output></div>
     </div>
 
     <div class="grp">
-      <label>Telefono B (back)</label>
+      <label>Telefono B (back) · posizione / zoom</label>
       <select id="selB"></select>
-      <input id="cropB" type="range" min="0" max="100" value="0">
+      <div class="srow"><input id="cropB" type="range" min="0" max="100" value="0" title="Posizione screenshot B"><output id="cropBO">0%</output></div>
+      <div class="srow"><input id="cropZoomB" type="range" min="100" max="200" value="112" title="Zoom screenshot B"><output id="cropZoomBO">112%</output></div>
       <span class="chk"><input id="showB" type="checkbox" checked> mostra secondo telefono</span>
     </div>
   </details>
@@ -934,7 +936,7 @@
     </div>
 
     <div class="grp"><button class="btn ghost" id="lookReset">Reset resa</button></div>
-    <div class="hint">Cornice, raggi, island, tasti e barra browser sono calcolati in pixel sulla larghezza reale di ogni device, quindi restano proporzionati in tutti i formati. Spessore cornice 3.2% = flagship moderno; sali verso 7% per un look rugged. Tutti gli effetti sono gradienti CSS e SVG inline: l’export resta identico all’anteprima.</div>
+    <div class="hint">Cornice, raggi, island, tasti e barra browser sono calcolati in pixel sulla larghezza reale di ogni device. Posizione + Zoom screenshot: con zoom &gt; 100% lo slider posizione scorre davvero il ritaglio; a 100% resta full-bleed. Tutti gli effetti sono gradienti CSS e SVG inline: l’export resta identico all’anteprima.</div>
   </details>
 
   <details open>
@@ -1550,6 +1552,7 @@ const emptyTxt=()=>({l1:'',l2:'',sub:'',pills:'',badge:''});
    ============================================================ */
 const state={
   lang:'it',format:'hero',style:'editorial',brand:'soundscript',shots:[],a:0,b:0,
+  zoomA:112,zoomB:112,
   pal:{...PRESETS.soundscript},a3:'#10b981',logo:null,store:'pwa',
   txt:{it:emptyTxt(),en:emptyTxt()},
   h2auto:true,h2:'#4338ca',dotsAuto:true,dots:['#6366f1','#06b6d4','#10b981'],
@@ -1920,14 +1923,42 @@ function buildSelects(){
   buildGalRows();
 }
 
-function syncPhone(img,ph,idx,crop){
+/* Posizionamento screenshot in pixel reali: cover × zoom, poi pan sull'asse
+   che ha overflow. Con zoom>100 c'è sempre overflow → lo slider posizione scorre. */
+function syncPhone(img,ph,idx,crop,zoom){
   const s=state.shots[idx];
-  if(s){
-    img.src=s.url;img.hidden=false;ph.style.display='none';
-    img.style.objectPosition='50% '+crop+'%';
-  }else{
-    img.hidden=true;ph.style.display='flex';
-  }
+  if(!s){img.hidden=true;ph.style.display='flex';return;}
+  img.hidden=false;ph.style.display='none';
+  if(img.getAttribute('src')!==s.url)img.src=s.url;
+  const scr=img.parentElement;
+  const place=()=>{
+    const bw=scr.clientWidth,bh=scr.clientHeight,iw=img.naturalWidth,ih=img.naturalHeight;
+    if(!bw||!bh||!iw||!ih)return;
+    const cover=Math.max(bw/iw,bh/ih);
+    const sc=cover*(Math.max(100,zoom)/100);
+    const dw=iw*sc,dh=ih*sc;
+    const ox=Math.max(0,dw-bw),oy=Math.max(0,dh-bh);
+    let tx=-ox/2,ty=-oy*(crop/100);
+    if(oy<1&&ox>=1){tx=-ox*(crop/100);ty=0;}
+    img.style.objectFit='fill';
+    img.style.width=dw+'px';
+    img.style.height=dh+'px';
+    img.style.left=tx+'px';
+    img.style.top=ty+'px';
+  };
+  if(img.naturalWidth)place();else img.onload=place;
+}
+
+function refreshShots(){
+  syncPhone($('imgA'),$('phA'),state.a,+$('cropA').value,state.zoomA);
+  syncPhone($('imgB'),$('phB'),state.b,+$('cropB').value,state.zoomB);
+}
+
+function syncShotUI(){
+  $('cropZoomA').value=state.zoomA;$('cropZoomAO').value=state.zoomA+'%';
+  $('cropZoomB').value=state.zoomB;$('cropZoomBO').value=state.zoomB+'%';
+  $('cropAO').value=(+$('cropA').value)+'%';
+  $('cropBO').value=(+$('cropB').value)+'%';
 }
 
 function syncTextInputs(){
@@ -2002,8 +2033,8 @@ function render(){
   $('phB').innerHTML=t.phB;
   $('phoneB').style.display=$('showB').checked?'':'none';
 
-  syncPhone($('imgA'),$('phA'),state.a,$('cropA').value);
-  syncPhone($('imgB'),$('phB'),state.b,$('cropB').value);
+  syncPhone($('imgA'),$('phA'),state.a,+$('cropA').value,state.zoomA);
+  syncPhone($('imgB'),$('phB'),state.b,+$('cropB').value,state.zoomB);
 
   renderGallery();
   fit();
@@ -2016,6 +2047,7 @@ $('btnResetAll').onclick=()=>{
   if(!confirm('Resettare tutto allo stato iniziale?\n\nVengono cancellati: screenshot caricati, testi, palette, stile, logo, sticker e QR, fondo, device e resa, layout libero, auto-fit, lingua e formato.\n\nI preset salvati (sezione «Preset salvati») vengono mantenuti.'))return;
   state.lang='it';state.format='hero';state.style='editorial';state.brand='soundscript';
   state.shots=[];state.a=0;state.b=0;
+  state.zoomA=112;state.zoomB=112;
   state.pal={...PRESETS.soundscript};state.a3='#10b981';
   state.logo=null;state.store='pwa';
   state.txt={it:emptyTxt(),en:emptyTxt()};
@@ -2035,7 +2067,7 @@ $('btnResetAll').onclick=()=>{
   $('cropA').value=0;$('cropB').value=0;$('target').value='a1';
   $('pxRatio').value='1';
   applyPalette();syncTextInputs();buildSelects();
-  syncFitUI();syncDevUI();buildStkList();syncStkUI();syncFreeUI();
+  syncFitUI();syncDevUI();buildStkList();syncStkUI();syncFreeUI();syncShotUI();
   render();
   $('status').textContent='Reset completo ✓';
 };
@@ -2059,8 +2091,16 @@ $('styleSel').onchange=e=>{state.style=e.target.value;render();};
 $('storeSel').onchange=e=>{state.store=e.target.value;render();};
 $('selA').onchange=e=>{state.a=+e.target.value;render();};
 $('selB').onchange=e=>{state.b=+e.target.value;render();};
-['cropA','cropB','w1','w2'].forEach(id=>$(id).oninput=render);
-$('showB').onchange=$('showLogo').onchange=render;
+
+['cropA','cropB','w1','w2'].forEach(id=>$(id).oninput=()=>{
+  if(id==='cropA')$('cropAO').value=(+$('cropA').value)+'%';
+  if(id==='cropB')$('cropBO').value=(+$('cropB').value)+'%';
+  render();
+});
+$('cropZoomA').oninput=e=>{state.zoomA=+e.target.value;$('cropZoomAO').value=state.zoomA+'%';render();};
+$('cropZoomB').oninput=e=>{state.zoomB=+e.target.value;$('cropZoomBO').value=state.zoomB+'%';render();};
+
+$('showB').onchange=$('showLogo').onchange=()=>render();
 
 [['tL1','l1'],['tL2','l2'],['tSub','sub'],['tPills','pills'],['tBadge','badge']].forEach(([id,k])=>
   $(id).oninput=e=>{state.txt[state.lang][k]=e.target.value;render();});
@@ -3006,8 +3046,7 @@ function applyLook(){
   stage.style.setProperty('--dsh',((d.shadow==null?70:d.shadow)/100).toFixed(3));
 }
 
-/* Metriche in pixel, proporzionate alla larghezza reale del device.
-   Mai percentuali sul padding: si risolverebbero sul canvas, non sul device. */
+/* Metriche in pixel, proporzionate alla larghezza reale del device. */
 function applyDeviceMetrics(){
   const d=state.dev||{},rich=(d.look||'rich')==='rich';
   const bzPct=Math.max(10,Math.min(70,d.bezel==null?32:d.bezel))/1000;
@@ -3101,6 +3140,7 @@ function applyDeviceMetrics(){
       }
     }
   });
+  refreshShots();
 }
 
 function renderGround(){
@@ -4166,7 +4206,7 @@ applySnapshot=function(p){
   state.free=state.free||{...FREE_DEF,maps:{}};
   if(!state.free.maps)state.free.maps={};
   freeSel=null;freeHover=null;
-  syncFreeUI();
+  syncFreeUI();syncShotUI();
 };
 
 syncFreeUI();
@@ -4178,6 +4218,7 @@ buildSelects();
 applyPalette();
 syncTextInputs();
 renderSaved();
+syncShotUI();
 
 try{
   const auto=JSON.parse(localStorage.getItem(AUTOKEY)||'null');

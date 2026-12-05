@@ -134,12 +134,14 @@
   #qaFix:hover{background:#6366f1}
 
   /* ============ ANTEPRIMA ============ */
-  #preview{flex:1;overflow:hidden;display:flex;align-items:center;justify-content:center;padding:12px}
+  #preview{flex:1;overflow:hidden;display:flex;align-items:center;justify-content:center;padding:12px;
+           touch-action:none}
   #viewport{transform-origin:center center;box-shadow:0 20px 60px rgba(0,0,0,.5);border-radius:6px;flex:none}
 
-  #stage{position:relative;overflow:hidden;background:var(--bg);color:var(--ink);
+  #stage{position:relative;overflow:hidden;background:var(--bg);color:var(--ink);touch-action:none;
          --f-head:Fraunces,Georgia,serif;--f-head2:Fraunces,Georgia,serif;
          --f-body:Inter,system-ui,sans-serif;--f-word:Inter,system-ui,sans-serif}
+  #stage img{-webkit-user-drag:none;user-select:none}
   .single{position:absolute;inset:0}
 
   #galleryGrid{position:absolute;inset:0;display:none;grid-template-columns:repeat(4,1fr);
@@ -147,11 +149,12 @@
   #stage[data-format=gallery] #galleryGrid{display:grid}
   #stage[data-format=gallery] .single{display:none}
 
-  .blob{position:absolute;border-radius:50%}
+  .blob{position:absolute;border-radius:50%;pointer-events:none}
   .b1{background:radial-gradient(closest-side,var(--blob1),transparent 72%)}
   .b2{background:radial-gradient(closest-side,var(--blob2),transparent 72%)}
 
-  .decor{display:none;position:absolute;border-radius:50%;border:2px solid var(--ring);aspect-ratio:1}
+  .decor{display:none;position:absolute;border-radius:50%;border:2px solid var(--ring);aspect-ratio:1;
+         pointer-events:none}
   .d1{width:62%;right:-10%;top:6%}
   .d2{width:46%;right:-2%;top:16%}
 
@@ -497,8 +500,9 @@
   #stage[data-style=retro] .phone[data-dev=laptop] .screen{border-radius:0}
 
   /* ============ STICKER & QR ============ */
-  #stickers{position:absolute;inset:0;z-index:5}
-  .stk{position:absolute;transform-origin:center center;cursor:grab;user-select:none;white-space:nowrap}
+  #stickers{position:absolute;inset:0;z-index:5;pointer-events:none}
+  .stk{position:absolute;transform-origin:center center;cursor:grab;user-select:none;white-space:nowrap;
+       pointer-events:auto}
   .stk:active{cursor:grabbing}
   .stk-badge{padding:.55em 1.1em;border-radius:999px;font-family:var(--f-body);font-weight:800;
              letter-spacing:.01em;box-shadow:0 6px 18px rgba(0,0,0,.18)}
@@ -526,11 +530,11 @@
 
   /* ============ LAYOUT LIBERO ============ */
   #freeLayer{position:absolute;inset:0;z-index:8;pointer-events:none}
-  .free-grid{position:absolute;inset:0;display:none;
+  .free-grid{position:absolute;inset:0;display:none;pointer-events:none;
              background-image:linear-gradient(var(--grid) 1px,transparent 1px),
                               linear-gradient(90deg,var(--grid) 1px,transparent 1px)}
   .free-hover{position:absolute;display:none;border:1.5px dashed var(--a2);border-radius:6px;
-              opacity:.8;pointer-events:none;transform-origin:center center}
+              opacity:.85;pointer-events:none;transform-origin:center center}
   .free-box{position:absolute;display:none;border:1.5px solid var(--a1);border-radius:6px;
             pointer-events:none;transform-origin:center center}
   .free-tag{position:absolute;left:-1px;top:-26px;font:700 11px Inter;color:#fff;background:var(--a1);
@@ -544,6 +548,10 @@
   .free-guide{position:absolute;background:var(--a2);pointer-events:none;box-shadow:0 0 6px var(--a2)}
   .free-guide.v{top:0;bottom:0;width:1px}
   .free-guide.h{left:0;right:0;height:1px}
+  .free-hint{position:absolute;right:16px;top:16px;display:none;align-items:center;gap:8px;
+             font:700 13px Inter;color:#fff;background:var(--a1);padding:7px 14px;border-radius:999px;
+             box-shadow:0 6px 18px rgba(0,0,0,.22);pointer-events:none;white-space:nowrap}
+  .free-hint::before{content:'';width:8px;height:8px;border-radius:50%;background:#fff;opacity:.9;flex:none}
   .free-on .brand,.free-on .copy,.free-on .phone,.free-on .store,.free-on .foot{cursor:grab}
   .fgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
   #freeInfo{font:600 10px ui-monospace,Menlo,Consolas,monospace;color:#6b7280}
@@ -1115,7 +1123,7 @@
               <rect x="43" y="28" width="12" height="5" rx="2.5" fill="#0f172a"/>
               <circle cx="60" cy="30.5" r="3" fill="#22d3ee"/>
             </svg>
-            <img class="logoImg" id="logoImg" hidden alt="">
+            <img class="logoImg" id="logoImg" hidden alt="" draggable="false">
             <span class="word"><span class="w1" id="bw1">Sound</span><span class="w2" id="bw2">Script</span></span>
           </div>
 
@@ -1128,7 +1136,7 @@
           <div class="phone back" id="phoneB" data-dev="phone">
             <div class="devbar"><i></i><i></i><i></i><span class="devurl"></span></div>
             <div class="screen">
-              <img id="imgB" hidden>
+              <img id="imgB" hidden draggable="false">
               <div class="ph" id="phB"></div>
             </div>
             <div class="devbase"></div>
@@ -1137,7 +1145,7 @@
           <div class="phone front" id="phoneA" data-dev="phone">
             <div class="devbar"><i></i><i></i><i></i><span class="devurl"></span></div>
             <div class="screen">
-              <img id="imgA" hidden>
+              <img id="imgA" hidden draggable="false">
               <div class="ph" id="phA"></div>
             </div>
             <div class="devbase"></div>
@@ -1159,6 +1167,7 @@
               <div class="free-h" data-h="se"></div>
               <div class="free-rot" data-h="rot"></div>
             </div>
+            <div class="free-hint" id="freeHint">Layout libero · trascina i blocchi</div>
           </div>
 
           <div class="grain"></div>
@@ -1635,7 +1644,7 @@ function renderGallery(){
     const bg=panelBg(i),c=panelColors(bg);
     const si=g.shot>=0?g.shot:(state.shots.length?i%state.shots.length:-1);
     const shot=state.shots[si];
-    const inner=shot?`<img src="${shot.url}">`:`<div class="pph">screenshot ${i+1}</div>`;
+    const inner=shot?`<img src="${shot.url}" draggable="false">`:`<div class="pph">screenshot ${i+1}</div>`;
     return `<div class="panel" style="background:${bg}">
       <div class="pbrand" style="color:${c.l1}">${esc(($('w1').value+$('w2').value)||'App')}</div>
       <h2 style="color:${c.l1}">${esc(g.l1||defs[i][0])}<span class="pl2" style="color:${c.l2}">${esc(g.l2||defs[i][1])}</span></h2>
@@ -3370,6 +3379,7 @@ stkHost.addEventListener('pointerdown',e=>{
   const el=e.target.closest('.stk');
   if(!el)return;
   e.stopPropagation();
+  e.preventDefault();
   const id=el.dataset.id,st=getStk(id);
   if(!st)return;
   stkSel=id;
@@ -3481,11 +3491,11 @@ function freeKeyFromTarget(t){
   if(!t||t.nodeType!==1)return null;
   for(const k of ['phoneA','phoneB']){
     const el=$(k);
-    if(el&&el.contains(t)&&el.offsetParent)return k;
+    if(el&&el.offsetParent&&el.contains(t))return k;
   }
   for(const k of ['brand','copy','store','foot']){
     const el=freeEl(k);
-    if(el&&el.contains(t)&&el.offsetParent)return k;
+    if(el&&el.offsetParent&&el.contains(t))return k;
   }
   return null;
 }
@@ -3500,9 +3510,11 @@ function setFrame(node,el){
 
 function renderFreeUI(){
   const f=freeCfg(),act=freeActive()&&!batchRunning;
-  const grid=$('freeGrid'),hov=$('freeHoverBox'),box=$('freeBox'),guides=$('freeGuides');
+  const grid=$('freeGrid'),hov=$('freeHoverBox'),box=$('freeBox'),guides=$('freeGuides'),hint=$('freeHint');
   grid.style.display=act&&f.grid?'block':'none';
   grid.style.backgroundSize=f.gridPx+'px '+f.gridPx+'px';
+  hint.style.display=act?'flex':'none';
+  hint.style.fontSize=Math.max(10,Math.round(FORMATS[state.format].w/1600*13))+'px';
 
   if(!act){
     hov.style.display='none';
@@ -3616,6 +3628,7 @@ stage.addEventListener('pointerdown',e=>{
     return;
   }
   e.stopPropagation();
+  e.preventDefault();
   freeSel=key;
   const o=freeCapture(key),el=freeEl(key);
   freeDrag={mode:'move',key,x:e.clientX,y:e.clientY,ox:o.x,oy:o.y,
@@ -3684,6 +3697,7 @@ $('freeLayer').addEventListener('pointerdown',e=>{
   const hd=e.target.closest('[data-h]');
   if(!hd||!freeSel||!freeActive())return;
   e.stopPropagation();
+  e.preventDefault();
   const o=freeCapture(freeSel),el=freeEl(freeSel);
   freeDrag={
     mode:hd.dataset.h==='rot'?'rot':'resize',
@@ -3701,7 +3715,7 @@ $('freeOn').onchange=e=>{
   freeCfg().on=e.target.checked;
   if(!e.target.checked){freeSel=null;freeHover=null;}
   render();syncFreeUI();
-  $('status').textContent=e.target.checked?'Layout libero attivo ✓':'Layout libero disattivato · preset ripristinati';
+  $('status').textContent=e.target.checked?'Layout libero attivo · trascina i blocchi ✓':'Layout libero disattivato · preset ripristinati';
 };
 $('freeSnap').onchange=e=>{freeCfg().snap=e.target.checked;renderFreeUI();};
 $('freeSnapPx').oninput=e=>{freeCfg().snapPx=+e.target.value;$('freeSnapPxO').value=e.target.value+'px';};

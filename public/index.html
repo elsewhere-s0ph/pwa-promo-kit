@@ -26,6 +26,7 @@
 
   .grp{display:flex;flex-direction:column;gap:5px;margin:8px 0;width:100%}
   .grp>label{font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#8b90a8}
+  .grp[hidden]{display:none!important}
 
   select,input[type=text]{background:#1e2233;color:#e5e7eb;border:1px solid #333850;border-radius:8px;
                           padding:7px 9px;font:600 12px Inter;width:100%}
@@ -40,6 +41,7 @@
   .btn.danger{background:#3a1d26;border:1px solid #5b2b35;color:#ffb4bf}
   .btn.danger:hover{background:#5b2b35}
   .btn:disabled{opacity:.5}
+  .btn.mini{padding:5px 9px;font-size:11px}
 
   .chk{display:flex;gap:6px;align-items:center;font-size:11px;color:#c7cbe0}
   .crow{display:flex;gap:6px;align-items:center}
@@ -71,14 +73,14 @@
   .saved .del{background:#3a2030;border:1px solid #5b2b41;color:#f0a3bd;border-radius:8px;
               padding:6px 9px;cursor:pointer;font:700 12px Inter}
 
-  #hint{font-size:11px;color:#8b90a8;line-height:1.5;padding:10px 2px}
+  .hint{font-size:11px;color:#8b90a8;line-height:1.5;padding:10px 2px}
   .resetRow{display:flex;gap:8px;margin-top:14px}
   .resetRow .btn{flex:1}
 
   /* ============ BARRA SUPERIORE ============ */
   #main{flex:1;display:flex;flex-direction:column;min-width:0}
   #top{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;padding:9px 14px;
-       background:#12141f;border-bottom:1px solid #2c3044}
+       background:#12141f;border-bottom:1px solid #2c3044;position:relative}
   #top>*{flex:none}
   #top .title{font:800 14px Inter;letter-spacing:-.01em;margin-right:6px;white-space:nowrap}
   #top select{width:auto}
@@ -87,7 +89,6 @@
   #top .seg button{white-space:nowrap;padding:7px 11px}
   #top #export{white-space:nowrap}
   #status{font-size:11px;color:#8b90a8;margin-left:auto;text-align:right;flex:1 1 110px;min-width:0}
-  #top{position:relative}
 
   /* ============ GUARDIA QUALITÀ ============ */
   #qaChip{display:inline-flex;align-items:center;gap:7px;background:#1e2233;border:1px solid #333850;
@@ -432,7 +433,6 @@
   #stage[data-format=icon] .grain{opacity:.3}
 
   /* ============ UI BATCH ============ */
-  .btn.mini{padding:5px 9px;font-size:11px}
   .bgrid{display:grid;grid-template-columns:1fr 1fr;gap:4px 8px}
   #batchBar{height:6px;background:#1e2233;border:1px solid #333850;border-radius:999px;overflow:hidden;margin-top:8px}
   #batchFill{display:block;height:100%;width:0;background:linear-gradient(90deg,#4f46e5,#22d3ee);transition:width .2s}
@@ -484,7 +484,7 @@
   .phone[data-dev=laptop] .devbase::after{content:'';position:absolute;left:42%;width:16%;top:0;height:36%;
                                           background:#0a0c13;border-radius:0 0 6px 6px}
 
-    #stage[data-style=retro] .phone[data-dev=browser],
+  #stage[data-style=retro] .phone[data-dev=browser],
   #stage[data-style=retro] .phone[data-dev=laptop],
   #stage[data-style=retro] .devbar,
   #stage[data-style=retro] .phone[data-dev=browser] .screen,
@@ -786,7 +786,7 @@
     <div class="grp"><button class="btn ghost" id="devReset">Reset fondo &amp; device</button></div>
   </details>
 
-    <details open>
+  <details open>
     <summary>Sticker &amp; QR</summary>
 
     <div class="grp">
@@ -805,9 +805,11 @@
       <div class="grp" id="stkTextWrap"><label>Testo</label><input id="stkText" type="text"></div>
       <div class="grp" id="stkNumWrap"><label>Numero</label><input id="stkNum" type="text"></div>
       <div class="grp" id="stkUrlWrap"><label>URL del QR</label><input id="stkUrl" type="text" placeholder="https://…"></div>
+
       <div class="grp" id="stkCapWrap">
         <span class="chk"><input id="stkCap" type="checkbox" checked> mostra URL sotto il QR</span>
       </div>
+
       <div class="grp" id="stkQrCol">
         <label>Colori QR (moduli / sfondo)</label>
         <div class="crow">
@@ -816,6 +818,7 @@
           <span id="stkQrWarn" class="ok"></span>
         </div>
       </div>
+
       <div class="grp" id="stkColWrap">
         <label>Colore</label>
         <div class="crow">
@@ -829,18 +832,24 @@
           <input id="stkHex" type="color">
         </div>
       </div>
-      <div class="grp"><label>Posizione X</label>
+
+      <div class="grp">
+        <label>Posizione X</label>
         <div class="srow"><input id="stkX" type="range" min="0" max="100" value="50"><output id="stkXO">50%</output></div>
       </div>
-      <div class="grp"><label>Posizione Y</label>
+      <div class="grp">
+        <label>Posizione Y</label>
         <div class="srow"><input id="stkY" type="range" min="0" max="100" value="50"><output id="stkYO">50%</output></div>
       </div>
-      <div class="grp"><label>Scala</label>
+      <div class="grp">
+        <label>Scala</label>
         <div class="srow"><input id="stkS" type="range" min="40" max="260" value="100"><output id="stkSO">100%</output></div>
       </div>
-      <div class="grp"><label>Rotazione</label>
+      <div class="grp">
+        <label>Rotazione</label>
         <div class="srow"><input id="stkR" type="range" min="-180" max="180" value="0"><output id="stkRO">0°</output></div>
       </div>
+
       <div class="grp">
         <div class="crow">
           <button class="btn ghost mini" id="stkDup">Duplica</button>
@@ -850,7 +859,7 @@
     </div>
 
     <div class="grp"><button class="btn ghost mini" id="stkClear">Svuota tutti</button></div>
-    <div id="hint">Trascina lo sticker sull’anteprima per posizionarlo. Il QR è generato offline dal campo URL (nessun servizio esterno). Gli sticker vivono nei formati singoli, non nella gallery.</div>
+    <div class="hint">Trascina lo sticker sull’anteprima per posizionarlo. Il QR è generato offline dal campo URL (nessun servizio esterno). Gli sticker vivono nei formati singoli, non nella gallery.</div>
   </details>
 
   <details open>
@@ -914,7 +923,7 @@
       </div>
       <input id="projFile" type="file" accept=".promokit,application/json" hidden>
     </div>
-    <div id="hint">File .promokit con tutto dentro (screenshot inclusi). Autosave attivo: al reload riprendi da dove eri. Ctrl+Z / Ctrl+Y = annulla/ripristina (gli screenshot caricati non si annullano). Ctrl+rotella = zoom, trascina per muovere, doppio click = Fit.</div>
+    <div class="hint">File .promokit con tutto dentro (screenshot inclusi). Autosave attivo: al reload riprendi da dove eri. Ctrl+Z / Ctrl+Y = annulla/ripristina (gli screenshot caricati non si annullano). Ctrl+rotella = zoom, trascina per muovere, doppio click = Fit.</div>
   </details>
 
   <details>
@@ -928,7 +937,7 @@
     <div id="savedList"></div>
   </details>
 
-  <div id="hint">Preset brand = pacchetto completo (palette, stile, font, logo, testi IT/EN, gallery). Stile e palette restano modificabili a mano. I preset salvati restano nel browser. Export: font incorporati, anteprima = PNG.</div>
+  <div class="hint">Preset brand = pacchetto completo (palette, stile, font, logo, testi IT/EN, gallery). Stile e palette restano modificabili a mano. I preset salvati restano nel browser. Export: font incorporati, anteprima = PNG.</div>
 
   <div class="resetRow">
     <button class="btn danger" id="btnResetAll">↺ Reset tutto</button>
@@ -1262,7 +1271,7 @@ const state={
   gallery:Array.from({length:8},()=>({l1:'',l2:'',bg:'',shot:-1})),
   fit:{on:true,min:55,wrap:true,word:true,gal:true},
   dev:{a:'phone',b:'phone',scale:100,tilt:0,url:'soundscript.pages.dev'},
-    bg:{kind:'blob',int:70,scale:100,ang:135},
+  bg:{kind:'blob',int:70,scale:100,ang:135},
   stickers:[]
 };
 
@@ -1568,7 +1577,7 @@ function renderSaved(){
     ?list.map((p,i)=>
       `<div class="saved"><button class="btn ghost" data-load="${i}">${esc(p.name)}</button>
        <button class="del" data-del="${i}">×</button></div>`).join('')
-    :'<div id="hint">Nessun preset salvato.</div>';
+    :'<div class="hint">Nessun preset salvato.</div>';
 }
 
 $('btnSave').onclick=()=>{
@@ -1717,7 +1726,7 @@ function render(){
    RESET GLOBALE
    ============================================================ */
 $('btnResetAll').onclick=()=>{
-  if(!confirm('Resettare tutto allo stato iniziale?\n\nVengono cancellati: screenshot caricati, modifiche ai testi, palette, stile, logo personalizzato, selezione telefoni, lingua e formato.\n\nI preset salvati (sezione «Preset salvati») vengono mantenuti.'))return;
+  if(!confirm('Resettare tutto allo stato iniziale?\n\nVengono cancellati: screenshot caricati, testi, palette, stile, logo, sticker e QR, fondo e device, auto-fit, lingua e formato.\n\nI preset salvati (sezione «Preset salvati») vengono mantenuti.'))return;
   state.lang='it';state.format='hero';state.style='editorial';state.brand='soundscript';
   state.shots=[];state.a=0;state.b=0;
   state.pal={...PRESETS.soundscript};state.a3='#10b981';
@@ -1725,6 +1734,10 @@ $('btnResetAll').onclick=()=>{
   state.txt={it:emptyTxt(),en:emptyTxt()};
   state.h2auto=true;state.h2='#4338ca';state.dotsAuto=true;state.dots=['#6366f1','#06b6d4','#10b981'];
   state.gallery=Array.from({length:8},()=>({l1:'',l2:'',bg:'',shot:-1}));
+  state.stickers=[];stkSel=null;
+  state.fit={...FIT_DEF};
+  state.dev={...DEV_DEF};
+  state.bg={...BG_DEF};
   $('langIt').classList.add('on');$('langEn').classList.remove('on');
   $('format').value='hero';$('styleSel').value='editorial';$('brandSel').value='soundscript';
   $('storeSel').value='pwa';$('preset').value='soundscript';
@@ -1732,9 +1745,10 @@ $('btnResetAll').onclick=()=>{
   $('showB').checked=true;$('showLogo').checked=true;
   $('h2auto').checked=true;$('dotsAuto').checked=true;
   $('cropA').value=0;$('cropB').value=0;$('target').value='a1';
-    $('pxRatio').value='1';
-  state.stickers=[];stkSel=null;
-  applyPalette();syncTextInputs();buildSelects();render();
+  $('pxRatio').value='1';
+  applyPalette();syncTextInputs();buildSelects();
+  syncFitUI();syncDevUI();buildStkList();syncStkUI();
+  render();
   $('status').textContent='Reset completo ✓';
 };
 
@@ -1826,7 +1840,7 @@ $('export').onclick=async()=>{
     const opts={
       width:f.w,height:f.h,pixelRatio:pr,
       ...(fcss?{fontEmbedCSS:fcss}:{}),
-                    filter:n=>!(n.tagName==='IMG'&&!n.getAttribute('src'))&&!(n.classList&&n.classList.contains('stk-ui'))&&!(n.classList&&n.classList.contains('stk-ui'))
+      filter:n=>!(n.tagName==='IMG'&&!n.getAttribute('src'))&&!(n.classList&&n.classList.contains('stk-ui'))
     };
 
     $('status').textContent='Rendering…';
@@ -2600,7 +2614,7 @@ async function batchExport(){
       const opts={
         width:D.w,height:D.h,pixelRatio:pr,
         ...(fcss?{fontEmbedCSS:fcss}:{}),
-        filter:n=>!(n.tagName==='IMG'&&!n.getAttribute('src'))
+        filter:n=>!(n.tagName==='IMG'&&!n.getAttribute('src'))&&!(n.classList&&n.classList.contains('stk-ui'))
       };
       const name=slug+'-'+f+'-'+l+(pr>1?'@'+pr+'x':'')+'.png';
 
@@ -2847,9 +2861,6 @@ applySnapshot=function(p){_applySnapshotA(p);syncDevUI();};
 syncDevUI();
 
 /* ============================================================
-   AVVIO
-   ============================================================ */
-/* ============================================================
    RILASCIO B · CALLOUT / STICKER + QR OFFLINE
    ============================================================ */
 let stkSel=null,stkDrag=null,stkSeq=1;
@@ -3078,6 +3089,7 @@ function qrSvg(text,dark,light){
 /* ----- sticker ----- */
 function stkList(){return state.stickers=state.stickers||[];}
 function getStk(id){return stkList().find(s=>s.id===id);}
+
 function stkColor(st){
   if(st.col==='a2')return state.pal.a2;
   if(st.col==='ink')return qaVar('--ink')||'#17141f';
@@ -3094,6 +3106,7 @@ function renderStickers(){
     const c=stkColor(st),ink=stkInk(c);
     const tr=`translate(-50%,-50%) rotate(${st.rot||0}deg) scale(${(st.s||100)/100})`;
     const base=`left:${st.x}%;top:${st.y}%;transform:${tr};`;
+
     if(st.type==='qr'){
       const url=(st.url||'').trim();
       let svg='';
@@ -3146,7 +3159,7 @@ function buildStkList(){
         <button class="btn ghost mini" data-sel="${st.id}">${label}</button>
         <button class="del" data-del="${st.id}">×</button></div>`;
     }).join('')
-    :'<div id="hint">Nessuno sticker. Aggiungine uno, poi trascinalo sull’anteprima.</div>';
+    :'<div class="hint">Nessuno sticker. Aggiungine uno, poi trascinalo sull’anteprima.</div>';
 }
 
 function syncStkUI(){
@@ -3251,6 +3264,7 @@ $('stkClear').onclick=()=>{
 
 /* ----- drag sull'anteprima ----- */
 const stkHost=$('stickers');
+
 stkHost.addEventListener('pointerdown',e=>{
   const el=e.target.closest('.stk');
   if(!el)return;

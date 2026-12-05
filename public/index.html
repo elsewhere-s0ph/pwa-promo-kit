@@ -140,7 +140,9 @@
 
   #stage{position:relative;overflow:hidden;background:var(--bg);color:var(--ink);touch-action:none;
          --f-head:Fraunces,Georgia,serif;--f-head2:Fraunces,Georgia,serif;
-         --f-body:Inter,system-ui,sans-serif;--f-word:Inter,system-ui,sans-serif}
+         --f-body:Inter,system-ui,sans-serif;--f-word:Inter,system-ui,sans-serif;
+         --dz-1:#2b3141;--dz-2:#11151e;--dz-hi:#5d6779;--dz-txt:#aab2c8;--dz-pill:rgba(255,255,255,.10);
+         --dgl:.42;--dsh:.7}
   #stage img{-webkit-user-drag:none;user-select:none}
   .single{position:absolute;inset:0}
 
@@ -157,6 +159,10 @@
          pointer-events:none}
   .d1{width:62%;right:-10%;top:6%}
   .d2{width:46%;right:-2%;top:16%}
+
+  .devground-layer{position:absolute;inset:0;z-index:0;pointer-events:none}
+  .devground{position:absolute;display:none;border-radius:50%;
+             background:radial-gradient(50% 50% at 50% 50%,rgba(6,9,16,.62),rgba(6,9,16,.28) 46%,rgba(6,9,16,0) 72%)}
 
   .grain{display:none;position:absolute;inset:0;z-index:6;pointer-events:none;opacity:.45;
          background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='linear' slope='0.05'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E")}
@@ -464,6 +470,9 @@
   /* ============ CHROME DEVICE ============ */
   .devbar{display:none;font-size:12px}
   .devbase{display:none}
+  .devdeck{display:none}
+  .devglass,.devshine,.devisland,.devbtns{display:none}
+  .devlock{display:none}
 
   .phone[data-dev=tablet]{padding:2.4%;border-radius:26px}
   .phone[data-dev=tablet]::before{display:none}
@@ -485,6 +494,7 @@
   .devurl{flex:1;height:56%;min-height:8px;display:flex;align-items:center;padding:0 3%;border-radius:999px;
           background:rgba(255,255,255,.09);font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:600;
           font-size:inherit;color:#aab2c8;overflow:hidden;white-space:nowrap}
+  .devurltxt{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .phone[data-dev=browser] .screen,
   .phone[data-dev=laptop] .screen{flex:1;height:auto;border-radius:0 0 13px 13px}
   .phone[data-dev=laptop] .devbase{display:block;position:absolute;left:-9%;width:118%;bottom:-4.6%;height:4.6%;
@@ -557,6 +567,65 @@
   #freeInfo{font:600 10px ui-monospace,Menlo,Consolas,monospace;color:#6b7280}
   #freeInfo.on{color:#34d399}
   #freeSelName{font:700 12px Inter;color:#c7cbe0}
+
+  /* ============ RESA DEVICE · DETTAGLIATA ============ */
+  #stage[data-look=rich] .phone::before{display:none}
+
+  #stage[data-look=rich]:not([data-style=retro]):not([data-style=colophon]) .phone{
+    background:linear-gradient(148deg,var(--dz-hi) 0%,var(--dz-1) 16%,var(--dz-2) 50%,var(--dz-1) 84%,var(--dz-hi) 100%)}
+
+  #stage[data-look=rich]:not([data-style=retro]):not([data-style=tech]):not([data-style=colophon]) .phone{
+    box-shadow:
+      0 calc(3px + 5px * var(--dsh)) calc(8px + 11px * var(--dsh)) rgba(7,10,18,calc(.16 + .10 * var(--dsh))),
+      0 calc(16px + 28px * var(--dsh)) calc(34px + 54px * var(--dsh)) rgba(7,10,18,calc(.20 + .18 * var(--dsh)))}
+
+  #stage[data-look=rich] .phone[data-dev=phone]{padding:3.1%}
+  #stage[data-look=rich] .devglass,
+  #stage[data-look=rich] .devshine{display:block}
+
+  .devglass{position:absolute;inset:0;pointer-events:none;
+            box-shadow:inset 0 0 0 1.2px rgba(0,0,0,.46),inset 0 2px 9px rgba(0,0,0,.24),
+                       inset 0 -2px 9px rgba(0,0,0,.14)}
+  .devshine{position:absolute;inset:0;pointer-events:none;opacity:var(--dgl);
+            background:linear-gradient(118deg,rgba(255,255,255,.22) 0%,rgba(255,255,255,.08) 13%,
+                       rgba(255,255,255,0) 31%,rgba(255,255,255,0) 66%,rgba(255,255,255,.05) 84%,
+                       rgba(255,255,255,.13) 100%)}
+
+  .devisland{position:absolute;left:50%;top:2.1%;width:30%;aspect-ratio:3.7/1;transform:translateX(-50%);
+             border-radius:999px;background:#05070c;pointer-events:none;
+             box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
+  .devisland::after{content:'';position:absolute;right:14%;top:50%;width:14%;aspect-ratio:1;
+                    transform:translateY(-50%);border-radius:50%;
+                    background:radial-gradient(circle at 34% 32%,#2b3a52,#080b12 70%)}
+  #stage[data-look=rich][data-island="1"] .phone[data-dev=phone] .devisland{display:block}
+
+  .devbtns{position:absolute;inset:0;pointer-events:none}
+  .devbtns i{position:absolute;display:block;border-radius:2px;
+             background:linear-gradient(90deg,var(--dz-2),var(--dz-hi))}
+  .devbtns i:nth-child(1){left:-.85%;width:.9%;top:19%;height:4.5%}
+  .devbtns i:nth-child(2){left:-.85%;width:.9%;top:26.5%;height:8%}
+  .devbtns i:nth-child(3){left:-.85%;width:.9%;top:37%;height:8%}
+  .devbtns i:nth-child(4){right:-.85%;width:.9%;top:28%;height:12%;
+                          background:linear-gradient(270deg,var(--dz-2),var(--dz-hi))}
+  #stage[data-look=rich][data-btns="1"] .phone[data-dev=phone] .devbtns{display:block}
+
+  #stage[data-look=rich] .phone[data-dev=tablet]::after{
+    width:.95%;background:radial-gradient(circle at 34% 32%,#5b6577,#0f131b 72%);
+    box-shadow:0 0 0 1px rgba(255,255,255,.10)}
+
+  #stage[data-look=rich] .phone[data-dev=browser] .devbar,
+  #stage[data-look=rich] .phone[data-dev=laptop] .devbar{
+    background:linear-gradient(180deg,var(--dz-hi) 0%,var(--dz-1) 26%,var(--dz-2) 100%);
+    border-bottom:1px solid rgba(0,0,0,.42);box-shadow:inset 0 1px 0 rgba(255,255,255,.16)}
+  #stage[data-look=rich] .devurl{background:var(--dz-pill);color:var(--dz-txt)}
+  #stage[data-look=rich] .devlock{display:block;width:.86em;height:.86em;flex:none;opacity:.6;
+                                 margin-right:.45em;color:var(--dz-txt)}
+
+  #stage[data-look=rich] .phone[data-dev=laptop] .devbase{display:none}
+  .devdeck{position:absolute;left:-13%;width:126%;bottom:-7.2%;height:7.2%;pointer-events:none}
+  .devdeck svg{display:block;width:100%;height:100%}
+  #stage[data-look=rich] .phone[data-dev=laptop] .devdeck{display:block}
+  #stage[data-look=rich][data-ground="1"] .devground{display:block}
 </style>
 </head>
 <body>
@@ -824,6 +893,47 @@
     </div>
 
     <div class="grp"><button class="btn ghost" id="devReset">Reset fondo &amp; device</button></div>
+  </details>
+
+  <details open>
+    <summary>Resa device</summary>
+
+    <div class="grp">
+      <label>Resa</label>
+      <select id="devLook">
+        <option value="rich">Dettagliata (metallo, vetro, ombre)</option>
+        <option value="flat">Flat (resa precedente)</option>
+      </select>
+    </div>
+
+    <div class="grp">
+      <label>Tono cornice</label>
+      <select id="devTone">
+        <option value="graphite">Grafite</option>
+        <option value="silver">Argento</option>
+        <option value="night">Notte</option>
+      </select>
+    </div>
+
+    <div class="grp">
+      <label>Riflesso vetro</label>
+      <div class="srow"><input id="devGlass" type="range" min="0" max="100" value="45"><output id="devGlassO">45%</output></div>
+    </div>
+
+    <div class="grp">
+      <label>Profondità ombre</label>
+      <div class="srow"><input id="devShadow" type="range" min="0" max="120" value="70"><output id="devShadowO">70%</output></div>
+    </div>
+
+    <div class="grp">
+      <label>Dettagli hardware</label>
+      <span class="chk"><input id="devIsland" type="checkbox" checked> island e altoparlante sul telefono</span>
+      <span class="chk"><input id="devBtns" type="checkbox" checked> tasti fisici laterali</span>
+      <span class="chk"><input id="devGround" type="checkbox" checked> ombra d’appoggio a terra</span>
+    </div>
+
+    <div class="grp"><button class="btn ghost" id="lookReset">Reset resa</button></div>
+    <div class="hint">Dettagliata aggiunge cornice metallica, bordo vetro con riflesso, island e tasti sul telefono, deck prospettico con cerniera sul laptop e ombre a due livelli con appoggio a terra. Tutti effetti sono gradienti CSS e SVG inline: l’export resta identico all’anteprima. Con Flat torni esattamente alla resa precedente.</div>
   </details>
 
   <details open>
@@ -1100,7 +1210,7 @@
 
   <div id="preview">
     <div id="viewport">
-      <div id="stage" data-format="hero" data-style="editorial">
+      <div id="stage" data-format="hero" data-style="editorial" data-look="rich" data-island="1" data-btns="1" data-ground="1">
 
         <div class="single">
           <div class="bgfx" id="bgfx"></div>
@@ -1108,6 +1218,11 @@
           <div class="blob b2"></div>
           <div class="decor d1"></div>
           <div class="decor d2"></div>
+
+          <div class="devground-layer" id="devGround">
+            <div class="devground"></div>
+            <div class="devground"></div>
+          </div>
 
           <div class="brand">
             <svg class="mark" id="waveMark" viewBox="0 0 64 40" fill="none">
@@ -1134,21 +1249,77 @@
           </div>
 
           <div class="phone back" id="phoneB" data-dev="phone">
-            <div class="devbar"><i></i><i></i><i></i><span class="devurl"></span></div>
+            <div class="devbar">
+              <i></i><i></i><i></i>
+              <span class="devurl">
+                <svg class="devlock" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M7 10.5V7a5 5 0 0 1 10 0v3.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+                  <rect x="4.6" y="10.4" width="14.8" height="10.4" rx="2.4" fill="currentColor"/>
+                </svg>
+                <span class="devurltxt"></span>
+              </span>
+            </div>
             <div class="screen">
               <img id="imgB" hidden draggable="false">
               <div class="ph" id="phB"></div>
+              <div class="devisland"></div>
+              <div class="devglass"></div>
+              <div class="devshine"></div>
             </div>
+            <div class="devbtns"><i></i><i></i><i></i><i></i></div>
             <div class="devbase"></div>
+            <div class="devdeck">
+              <svg viewBox="0 0 1000 80" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <linearGradient id="deckB" x1="0" y1="0" x2="0" y2="80" gradientUnits="userSpaceOnUse">
+                    <stop offset="0" stop-color="#4a5468"/>
+                    <stop offset=".28" stop-color="#2c3344"/>
+                    <stop offset="1" stop-color="#12161f"/>
+                  </linearGradient>
+                </defs>
+                <path d="M62 0 H938 L1000 60 Q1000 78 982 78 H18 Q0 78 0 60 Z" fill="url(#deckB)"/>
+                <path d="M62 1.6 H938" stroke="rgba(255,255,255,.22)" stroke-width="2.4" fill="none"/>
+                <path d="M430 0 H570 V9 Q570 15 560 15 H440 Q430 15 430 9 Z" fill="#0a0d14"/>
+                <path d="M20 74.5 H980" stroke="rgba(255,255,255,.07)" stroke-width="2" fill="none"/>
+              </svg>
+            </div>
           </div>
 
           <div class="phone front" id="phoneA" data-dev="phone">
-            <div class="devbar"><i></i><i></i><i></i><span class="devurl"></span></div>
+            <div class="devbar">
+              <i></i><i></i><i></i>
+              <span class="devurl">
+                <svg class="devlock" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M7 10.5V7a5 5 0 0 1 10 0v3.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+                  <rect x="4.6" y="10.4" width="14.8" height="10.4" rx="2.4" fill="currentColor"/>
+                </svg>
+                <span class="devurltxt"></span>
+              </span>
+            </div>
             <div class="screen">
               <img id="imgA" hidden draggable="false">
               <div class="ph" id="phA"></div>
+              <div class="devisland"></div>
+              <div class="devglass"></div>
+              <div class="devshine"></div>
             </div>
+            <div class="devbtns"><i></i><i></i><i></i><i></i></div>
             <div class="devbase"></div>
+            <div class="devdeck">
+              <svg viewBox="0 0 1000 80" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <linearGradient id="deckA" x1="0" y1="0" x2="0" y2="80" gradientUnits="userSpaceOnUse">
+                    <stop offset="0" stop-color="#4a5468"/>
+                    <stop offset=".28" stop-color="#2c3344"/>
+                    <stop offset="1" stop-color="#12161f"/>
+                  </linearGradient>
+                </defs>
+                <path d="M62 0 H938 L1000 60 Q1000 78 982 78 H18 Q0 78 0 60 Z" fill="url(#deckA)"/>
+                <path d="M62 1.6 H938" stroke="rgba(255,255,255,.22)" stroke-width="2.4" fill="none"/>
+                <path d="M430 0 H570 V9 Q570 15 560 15 H440 Q430 15 430 9 Z" fill="#0a0d14"/>
+                <path d="M20 74.5 H980" stroke="rgba(255,255,255,.07)" stroke-width="2" fill="none"/>
+              </svg>
+            </div>
           </div>
 
           <div class="store" id="store"></div>
@@ -1383,7 +1554,8 @@ const state={
   h2auto:true,h2:'#4338ca',dotsAuto:true,dots:['#6366f1','#06b6d4','#10b981'],
   gallery:Array.from({length:8},()=>({l1:'',l2:'',bg:'',shot:-1})),
   fit:{on:true,min:55,wrap:true,word:true,gal:true},
-  dev:{a:'phone',b:'phone',scale:100,tilt:0,url:'soundscript.pages.dev'},
+  dev:{a:'phone',b:'phone',scale:100,tilt:0,url:'soundscript.pages.dev',layout:'auto',gap:28,
+       look:'rich',tone:'graphite',glass:45,shadow:70,island:true,btns:true,ground:true},
   bg:{kind:'blob',int:70,scale:100,ang:135},
   stickers:[],
   free:{on:false,snap:true,guides:true,grid:false,snapPx:8,gridPx:40,maps:{}}
@@ -1840,7 +2012,7 @@ function render(){
    RESET GLOBALE
    ============================================================ */
 $('btnResetAll').onclick=()=>{
-  if(!confirm('Resettare tutto allo stato iniziale?\n\nVengono cancellati: screenshot caricati, testi, palette, stile, logo, sticker e QR, fondo e device, layout libero, auto-fit, lingua e formato.\n\nI preset salvati (sezione «Preset salvati») vengono mantenuti.'))return;
+  if(!confirm('Resettare tutto allo stato iniziale?\n\nVengono cancellati: screenshot caricati, testi, palette, stile, logo, sticker e QR, fondo, device e resa, layout libero, auto-fit, lingua e formato.\n\nI preset salvati (sezione «Preset salvati») vengono mantenuti.'))return;
   state.lang='it';state.format='hero';state.style='editorial';state.brand='soundscript';
   state.shots=[];state.a=0;state.b=0;
   state.pal={...PRESETS.soundscript};state.a3='#10b981';
@@ -2756,7 +2928,8 @@ async function batchExport(){
       const names=files.map(f=>f.name);
       files.push({name:'manifest.json',data:new TextEncoder().encode(JSON.stringify({
         app:'pwa-promo-kit',kind:'batch',name:$('w1').value+$('w2').value,brand:state.brand,style:state.style,
-        palette:state.pal,langs,formats:fmts,pixelRatio:pr,generatedAt:new Date().toISOString(),files:names
+        palette:state.pal,langs,formats:fmts,pixelRatio:pr,deviceLook:state.dev.look,
+        generatedAt:new Date().toISOString(),files:names
       },null,2))});
       const a=document.createElement('a');
       a.href=URL.createObjectURL(zipStore(files));
@@ -2792,22 +2965,71 @@ $('bfNone').onclick=()=>document.querySelectorAll('#batchFormats input').forEach
 const DEV_ASP={phone:.462,tablet:.72,browser:1.6,laptop:1.6};
 
 const DEV_ZONE={
-  hero:{x:880,y:80,w:664,h:740},
-  square:{x:556,y:220,w:480,h:800},
-  feature:{x:580,y:34,w:420,h:432},
-  og:{x:652,y:52,w:512,h:530},
-  story:{x:96,y:872,w:888,h:872},
+  hero:{x:856,y:64,w:704,h:792},
+  square:{x:566,y:210,w:478,h:820},
+  feature:{x:572,y:28,w:436,h:446},
+  og:{x:644,y:44,w:528,h:548},
+  story:{x:88,y:856,w:904,h:900},
   icon:null,
   gallery:null
 };
 
-const DEV_DEF={a:'phone',b:'phone',scale:100,tilt:0,url:'soundscript.pages.dev',layout:'auto',gap:28};
+const LOOK_DEF={look:'rich',tone:'graphite',glass:45,shadow:70,island:true,btns:true,ground:true};
+const DEV_DEF={a:'phone',b:'phone',scale:100,tilt:0,url:'soundscript.pages.dev',layout:'auto',gap:28,...LOOK_DEF};
 const BG_DEF={kind:'blob',int:70,scale:100,ang:135};
+
+const DEV_TONE={
+  graphite:{a:'#2b3141',b:'#11151e',hi:'#5d6779',txt:'#aab2c8',pill:'rgba(255,255,255,.10)'},
+  silver:{a:'#dfe4ec',b:'#a9b1be',hi:'#ffffff',txt:'#454d5e',pill:'rgba(0,0,0,.09)'},
+  night:{a:'#1a2030',b:'#06090f',hi:'#3a465f',txt:'#9fb0cc',pill:'rgba(255,255,255,.08)'}
+};
 
 function mixHex(a,b,t){
   const p=h=>[parseInt(h.slice(1,3),16),parseInt(h.slice(3,5),16),parseInt(h.slice(5,7),16)];
   const A=p(a),B=p(b);
   return'#'+A.map((v,i)=>Math.round(v+(B[i]-v)*t).toString(16).padStart(2,'0')).join('');
+}
+
+function applyLook(){
+  const d=state.dev=state.dev||{...DEV_DEF};
+  const T=DEV_TONE[d.tone||'graphite']||DEV_TONE.graphite;
+  stage.dataset.look=d.look||'rich';
+  stage.dataset.island=d.island!==false?'1':'0';
+  stage.dataset.btns=d.btns!==false?'1':'0';
+  stage.dataset.ground=d.ground!==false?'1':'0';
+  stage.style.setProperty('--dz-1',T.a);
+  stage.style.setProperty('--dz-2',T.b);
+  stage.style.setProperty('--dz-hi',T.hi);
+  stage.style.setProperty('--dz-txt',T.txt);
+  stage.style.setProperty('--dz-pill',T.pill);
+  stage.style.setProperty('--dgl',(((d.glass==null?45:d.glass)/100)*.95).toFixed(3));
+  stage.style.setProperty('--dsh',((d.shadow==null?70:d.shadow)/100).toFixed(3));
+}
+
+function renderGround(){
+  const host=$('devGround');
+  if(!host)return;
+  const d=state.dev||{},rich=(d.look||'rich')==='rich';
+  const on=rich&&d.ground!==false&&state.format!=='gallery'&&state.format!=='icon'&&!batchRunning;
+  const els=[$('phoneA'),$('phoneB')];
+  for(let i=0;i<2;i++){
+    const el=els[i],n=host.children[i];
+    if(!n)continue;
+    if(!on||!el||!el.offsetParent){n.style.display='none';continue;}
+    const w=el.offsetWidth,h=el.offsetHeight;
+    if(!w||!h){n.style.display='none';continue;}
+    const t=freeAngle(el)*Math.PI/180,c=Math.cos(Math.abs(t)),s=Math.sin(Math.abs(t));
+    const bw=w*c+h*s,bh=w*s+h*c;
+    const cx=el.offsetLeft+w/2;
+    const by=el.offsetTop+h/2+bh/2+(el.dataset.dev==='laptop'?h*.072:0);
+    const gw=bw*1.02,gh=Math.max(12,bw*.11);
+    n.style.display='block';
+    n.style.left=(cx-gw/2)+'px';
+    n.style.top=(by-gh*.55)+'px';
+    n.style.width=gw+'px';
+    n.style.height=gh+'px';
+    n.style.opacity=Math.min(.6,.16+((d.shadow==null?70:d.shadow)/100)*.32).toFixed(3);
+  }
 }
 
 function applyBg(){
@@ -2853,10 +3075,12 @@ function applyBg(){
 function applyDevices(){
   const d=state.dev=state.dev||{...DEV_DEF},f=state.format,F=FORMATS[f],z=DEV_ZONE[f];
   const kinds={A:d.a||'phone',B:d.b||'phone'},els={A:$('phoneA'),B:$('phoneB')};
+  const rich=(d.look||'rich')==='rich';
+  const LBW=rich?1.26:1.18,LBH=rich?1.072:1.046,LCTR=rich?.036:.023;
 
   ['A','B'].forEach(s=>{
     els[s].dataset.dev=kinds[s];
-    const u=els[s].querySelector('.devurl');
+    const u=els[s].querySelector('.devurltxt')||els[s].querySelector('.devurl');
     if(u)u.textContent=d.url||'';
   });
 
@@ -2879,7 +3103,7 @@ function applyDevices(){
 
   const geom=(kind,t)=>{
     const a=DEV_ASP[kind],c=Math.cos(Math.abs(t)),s=Math.sin(Math.abs(t));
-    const bw=kind==='laptop'?1.18:1,bh=kind==='laptop'?1.046:1;
+    const bw=kind==='laptop'?LBW:1,bh=kind==='laptop'?LBH:1;
     return{a,kW:(c+s/a)*bw,kH:(s+c/a)*bh};
   };
 
@@ -2896,12 +3120,12 @@ function applyDevices(){
 
   const place=(el,w,h,cx,cy,t,kind)=>{
     const c=Math.cos(Math.abs(t)),s=Math.sin(Math.abs(t));
-    const bw=(w*c+h*s)*(kind==='laptop'?1.18:1),bh=(w*s+h*c)*(kind==='laptop'?1.046:1);
+    const bw=(w*c+h*s)*(kind==='laptop'?LBW:1),bh=(w*s+h*c)*(kind==='laptop'?LBH:1);
     const L=cx-bw/2,T=cy-bh/2;
     const nL=Math.max(8,Math.min(F.w-8-bw,L)),nT=Math.max(8,Math.min(F.h-8-bh,T));
     const dx=nL-L,dy=nT-T;
     el.style.left=(cx-w/2+dx)+'px';
-    el.style.top=(cy-h/2+dy-(kind==='laptop'?h*.023:0))+'px';
+    el.style.top=(cy-h/2+dy-(kind==='laptop'?h*LCTR:0))+'px';
     el.style.width=w+'px';
     el.style.height=h+'px';
     el.style.transform='rotate('+(t*180/Math.PI).toFixed(2)+'deg)';
@@ -2943,6 +3167,17 @@ function syncDevUI(){
   $('devLayout').value=d.layout||'auto';
   const gp=d.gap==null?28:d.gap;
   $('devGap').value=gp;$('devGapO').value=gp+'px';
+
+  $('devLook').value=d.look||'rich';
+  $('devTone').value=d.tone||'graphite';
+  const gl=d.glass==null?45:d.glass,sh=d.shadow==null?70:d.shadow;
+  $('devGlass').value=gl;$('devGlassO').value=gl+'%';
+  $('devShadow').value=sh;$('devShadowO').value=sh+'%';
+  $('devIsland').checked=d.island!==false;
+  $('devBtns').checked=d.btns!==false;
+  $('devGround').checked=d.ground!==false;
+  const rich=(d.look||'rich')==='rich';
+  ['devTone','devGlass','devShadow','devIsland','devBtns','devGround'].forEach(id=>{$(id).disabled=!rich;});
 }
 
 $('bgKind').onchange=e=>{state.bg.kind=e.target.value;render();};
@@ -2962,8 +3197,26 @@ $('devReset').onclick=()=>{
   $('status').textContent='Fondo e device ripristinati ✓';
 };
 
+/* ----- resa device ----- */
+$('devLook').onchange=e=>{
+  state.dev.look=e.target.value;
+  syncDevUI();render();
+  $('status').textContent=e.target.value==='rich'?'Resa dettagliata ✓':'Resa flat · preset originali ✓';
+};
+$('devTone').onchange=e=>{state.dev.tone=e.target.value;render();};
+$('devGlass').oninput=e=>{state.dev.glass=+e.target.value;$('devGlassO').value=e.target.value+'%';render();};
+$('devShadow').oninput=e=>{state.dev.shadow=+e.target.value;$('devShadowO').value=e.target.value+'%';render();};
+$('devIsland').onchange=e=>{state.dev.island=e.target.checked;render();};
+$('devBtns').onchange=e=>{state.dev.btns=e.target.checked;render();};
+$('devGround').onchange=e=>{state.dev.ground=e.target.checked;render();};
+$('lookReset').onclick=()=>{
+  Object.assign(state.dev,LOOK_DEF);
+  syncDevUI();render();
+  $('status').textContent='Resa device ripristinata ✓';
+};
+
 const _renderA=render;
-render=function(){applyBg();applyDevices();_renderA();};
+render=function(){applyBg();applyLook();applyDevices();_renderA();};
 
 const _applySnapshotA=applySnapshot;
 applySnapshot=function(p){_applySnapshotA(p);syncDevUI();};
@@ -3509,6 +3762,7 @@ function setFrame(node,el){
 }
 
 function renderFreeUI(){
+  renderGround();
   const f=freeCfg(),act=freeActive()&&!batchRunning;
   const grid=$('freeGrid'),hov=$('freeHoverBox'),box=$('freeBox'),guides=$('freeGuides'),hint=$('freeHint');
   grid.style.display=act&&f.grid?'block':'none';
@@ -3654,7 +3908,7 @@ stage.addEventListener('pointermove',e=>{
     freeDrag.guides=r.guides;
   }else if(freeDrag.mode==='resize'){
     const th=(freeDrag.rot0||0)*Math.PI/180,c=Math.cos(th),s=Math.sin(th);
-    const rdx=dx*c+dy*s,rdy=-dx*s+dy*c;
+    const rdx=dx*c+dy*s;
     const isPhone=(freeDrag.key==='phoneA'||freeDrag.key==='phoneB');
     const hd=freeDrag.handle;
     const nw=Math.max(isPhone?60:80,freeDrag.w0+(hd.indexOf('w')>=0?-rdx:rdx));

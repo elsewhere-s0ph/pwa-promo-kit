@@ -484,11 +484,39 @@
   .phone[data-dev=laptop] .devbase::after{content:'';position:absolute;left:42%;width:16%;top:0;height:36%;
                                           background:#0a0c13;border-radius:0 0 6px 6px}
 
-  #stage[data-style=retro] .phone[data-dev=browser],
+    #stage[data-style=retro] .phone[data-dev=browser],
   #stage[data-style=retro] .phone[data-dev=laptop],
   #stage[data-style=retro] .devbar,
   #stage[data-style=retro] .phone[data-dev=browser] .screen,
   #stage[data-style=retro] .phone[data-dev=laptop] .screen{border-radius:0}
+
+  /* ============ STICKER & QR ============ */
+  #stickers{position:absolute;inset:0;z-index:5}
+  .stk{position:absolute;transform-origin:center center;cursor:grab;user-select:none;white-space:nowrap}
+  .stk:active{cursor:grabbing}
+  .stk-badge{padding:.55em 1.1em;border-radius:999px;font-family:var(--f-body);font-weight:800;
+             letter-spacing:.01em;box-shadow:0 6px 18px rgba(0,0,0,.18)}
+  .stk-callout{display:flex;align-items:center;gap:.6em;padding:.45em .95em .45em .5em;border-radius:999px;
+               font-family:var(--f-body);font-weight:700;box-shadow:0 6px 18px rgba(0,0,0,.18)}
+  .stk-callout .num{display:inline-flex;align-items:center;justify-content:center;width:1.7em;height:1.7em;
+                    border-radius:50%;font-weight:900;flex:none}
+  .stk-arrow{display:block}
+  .stk-qr{display:flex;flex-direction:column;align-items:center;gap:.35em}
+  .stk-qr .qrbox{width:100%;border-radius:12px;overflow:hidden;background:#fff;box-shadow:0 10px 26px rgba(0,0,0,.22)}
+  .stk-qr .qrbox svg{display:block;width:100%;height:auto}
+  .stk-qr .qrerr{padding:24px 10px;text-align:center;font:700 12px var(--f-body);color:#b91c1c;background:#fff}
+  .stk-qr .qrcap{font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:700;letter-spacing:.02em}
+  .selring{position:absolute;border:2px dashed var(--a1);border-radius:12px;pointer-events:none;
+           transform-origin:center center}
+
+  .stkrow{display:flex;gap:6px;align-items:center;margin:5px 0}
+  .stkrow .btn{flex:1;text-align:left;overflow:hidden;text-overflow:ellipsis}
+  .stkrow.on .btn{background:#4f46e5;color:#fff;border-color:#4f46e5}
+  .stkrow .del{background:#3a2030;border:1px solid #5b2b41;color:#f0a3bd;border-radius:8px;
+               padding:6px 9px;cursor:pointer;font:700 12px Inter}
+  #stkQrWarn{font:600 10px ui-monospace,Menlo,Consolas,monospace}
+  #stkQrWarn.ok{color:#34d399}
+  #stkQrWarn.bad{color:#f87171}
 </style>
 </head>
 <body>

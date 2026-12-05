@@ -786,6 +786,73 @@
     <div class="grp"><button class="btn ghost" id="devReset">Reset fondo &amp; device</button></div>
   </details>
 
+    <details open>
+    <summary>Sticker &amp; QR</summary>
+
+    <div class="grp">
+      <label>Aggiungi</label>
+      <div class="crow">
+        <button class="btn ghost mini" id="stkAddBadge">Badge</button>
+        <button class="btn ghost mini" id="stkAddCallout">Callout</button>
+        <button class="btn ghost mini" id="stkAddArrow">Freccia</button>
+        <button class="btn mini" id="stkAddQr">QR</button>
+      </div>
+    </div>
+
+    <div id="stkList"></div>
+
+    <div id="stkEdit" hidden>
+      <div class="grp" id="stkTextWrap"><label>Testo</label><input id="stkText" type="text"></div>
+      <div class="grp" id="stkNumWrap"><label>Numero</label><input id="stkNum" type="text"></div>
+      <div class="grp" id="stkUrlWrap"><label>URL del QR</label><input id="stkUrl" type="text" placeholder="https://…"></div>
+      <div class="grp" id="stkCapWrap">
+        <span class="chk"><input id="stkCap" type="checkbox" checked> mostra URL sotto il QR</span>
+      </div>
+      <div class="grp" id="stkQrCol">
+        <label>Colori QR (moduli / sfondo)</label>
+        <div class="crow">
+          <input id="stkDark" type="color">
+          <input id="stkLight" type="color">
+          <span id="stkQrWarn" class="ok"></span>
+        </div>
+      </div>
+      <div class="grp" id="stkColWrap">
+        <label>Colore</label>
+        <div class="crow">
+          <select id="stkCol">
+            <option value="auto">Auto (Accento 1)</option>
+            <option value="a1">Accento 1</option>
+            <option value="a2">Accento 2</option>
+            <option value="ink">Inchiostro</option>
+            <option value="custom">Personalizzato</option>
+          </select>
+          <input id="stkHex" type="color">
+        </div>
+      </div>
+      <div class="grp"><label>Posizione X</label>
+        <div class="srow"><input id="stkX" type="range" min="0" max="100" value="50"><output id="stkXO">50%</output></div>
+      </div>
+      <div class="grp"><label>Posizione Y</label>
+        <div class="srow"><input id="stkY" type="range" min="0" max="100" value="50"><output id="stkYO">50%</output></div>
+      </div>
+      <div class="grp"><label>Scala</label>
+        <div class="srow"><input id="stkS" type="range" min="40" max="260" value="100"><output id="stkSO">100%</output></div>
+      </div>
+      <div class="grp"><label>Rotazione</label>
+        <div class="srow"><input id="stkR" type="range" min="-180" max="180" value="0"><output id="stkRO">0°</output></div>
+      </div>
+      <div class="grp">
+        <div class="crow">
+          <button class="btn ghost mini" id="stkDup">Duplica</button>
+          <button class="btn danger mini" id="stkDel">Elimina</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="grp"><button class="btn ghost mini" id="stkClear">Svuota tutti</button></div>
+    <div id="hint">Trascina lo sticker sull’anteprima per posizionarlo. Il QR è generato offline dal campo URL (nessun servizio esterno). Gli sticker vivono nei formati singoli, non nella gallery.</div>
+  </details>
+
   <details open>
     <summary>Export batch</summary>
 

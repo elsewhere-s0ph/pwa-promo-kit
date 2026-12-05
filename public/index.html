@@ -141,7 +141,7 @@
   #stage{position:relative;overflow:hidden;background:var(--bg);color:var(--ink);touch-action:none;
          --f-head:Fraunces,Georgia,serif;--f-head2:Fraunces,Georgia,serif;
          --f-body:Inter,system-ui,sans-serif;--f-word:Inter,system-ui,sans-serif;
-         --dz-1:#2b3141;--dz-2:#11151e;--dz-hi:#5d6779;--dz-txt:#aab2c8;--dz-pill:rgba(255,255,255,.10);
+         --dz-1:#242a38;--dz-2:#161b26;--dz-hi:#4a5468;--dz-txt:#aab2c8;--dz-pill:rgba(255,255,255,.10);
          --dgl:.42;--dsh:.7}
   #stage img{-webkit-user-drag:none;user-select:none}
   .single{position:absolute;inset:0}
@@ -474,11 +474,12 @@
   .devglass,.devshine,.devisland,.devbtns{display:none}
   .devlock{display:none}
 
-  .phone[data-dev=tablet]{padding:2.4%;border-radius:26px}
+  .phone[data-dev=tablet]{padding:8px;border-radius:26px}
   .phone[data-dev=tablet]::before{display:none}
   .phone[data-dev=tablet] .screen{border-radius:14px}
-  .phone[data-dev=tablet]::after{content:'';position:absolute;left:50%;top:1.1%;width:1.3%;aspect-ratio:1;
-                                 transform:translateX(-50%);border-radius:50%;background:#3a4152}
+  .phone[data-dev=tablet]::after{content:'';position:absolute;left:50%;top:var(--camtop,5px);
+                                 width:var(--cam,7px);aspect-ratio:1;transform:translateX(-50%);
+                                 border-radius:50%;background:#3a4152}
 
   .phone[data-dev=browser],
   .phone[data-dev=laptop]{display:flex;flex-direction:column;padding:0;border-radius:14px}
@@ -488,7 +489,7 @@
   .phone[data-dev=laptop] .devbar{display:flex;align-items:center;gap:1.4%;flex:none;height:9%;min-height:14px;
     padding:0 3%;background:linear-gradient(180deg,#232838,#1a1e2b);border-radius:13px 13px 0 0;
     border-bottom:1px solid rgba(255,255,255,.07)}
-  .devbar i{width:1.9%;aspect-ratio:1;border-radius:50%;background:#ff5f57;flex:none}
+  .devbar i{width:8px;height:8px;border-radius:50%;background:#ff5f57;flex:none}
   .devbar i:nth-child(2){background:#febc2e}
   .devbar i:nth-child(3){background:#28c840}
   .devurl{flex:1;height:56%;min-height:8px;display:flex;align-items:center;padding:0 3%;border-radius:999px;
@@ -572,29 +573,28 @@
   #stage[data-look=rich] .phone::before{display:none}
 
   #stage[data-look=rich]:not([data-style=retro]):not([data-style=colophon]) .phone{
-    background:linear-gradient(148deg,var(--dz-hi) 0%,var(--dz-1) 16%,var(--dz-2) 50%,var(--dz-1) 84%,var(--dz-hi) 100%)}
+    background:linear-gradient(150deg,var(--dz-hi) 0%,var(--dz-1) 14%,var(--dz-2) 50%,var(--dz-1) 86%,var(--dz-hi) 100%)}
 
   #stage[data-look=rich]:not([data-style=retro]):not([data-style=tech]):not([data-style=colophon]) .phone{
     box-shadow:
+      inset 0 0 0 1px rgba(255,255,255,.11),
       0 calc(3px + 5px * var(--dsh)) calc(8px + 11px * var(--dsh)) rgba(7,10,18,calc(.16 + .10 * var(--dsh))),
       0 calc(16px + 28px * var(--dsh)) calc(34px + 54px * var(--dsh)) rgba(7,10,18,calc(.20 + .18 * var(--dsh)))}
 
-  #stage[data-look=rich] .phone[data-dev=phone]{padding:3.1%}
   #stage[data-look=rich] .devglass,
   #stage[data-look=rich] .devshine{display:block}
 
   .devglass{position:absolute;inset:0;pointer-events:none;
-            box-shadow:inset 0 0 0 1.2px rgba(0,0,0,.46),inset 0 2px 9px rgba(0,0,0,.24),
-                       inset 0 -2px 9px rgba(0,0,0,.14)}
+            box-shadow:inset 0 0 0 1px rgba(0,0,0,.38),inset 0 1px 5px rgba(0,0,0,.18)}
   .devshine{position:absolute;inset:0;pointer-events:none;opacity:var(--dgl);
-            background:linear-gradient(118deg,rgba(255,255,255,.22) 0%,rgba(255,255,255,.08) 13%,
-                       rgba(255,255,255,0) 31%,rgba(255,255,255,0) 66%,rgba(255,255,255,.05) 84%,
-                       rgba(255,255,255,.13) 100%)}
+            background:linear-gradient(118deg,rgba(255,255,255,.20) 0%,rgba(255,255,255,.07) 13%,
+                       rgba(255,255,255,0) 31%,rgba(255,255,255,0) 66%,rgba(255,255,255,.04) 84%,
+                       rgba(255,255,255,.11) 100%)}
 
-  .devisland{position:absolute;left:50%;top:2.1%;width:30%;aspect-ratio:3.7/1;transform:translateX(-50%);
+  .devisland{position:absolute;left:50%;top:8px;width:80px;height:24px;transform:translateX(-50%);
              border-radius:999px;background:#05070c;pointer-events:none;
-             box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
-  .devisland::after{content:'';position:absolute;right:14%;top:50%;width:14%;aspect-ratio:1;
+             box-shadow:inset 0 0 0 1px rgba(255,255,255,.05)}
+  .devisland::after{content:'';position:absolute;right:13%;top:50%;width:15%;aspect-ratio:1;
                     transform:translateY(-50%);border-radius:50%;
                     background:radial-gradient(circle at 34% 32%,#2b3a52,#080b12 70%)}
   #stage[data-look=rich][data-island="1"] .phone[data-dev=phone] .devisland{display:block}
@@ -602,27 +602,23 @@
   .devbtns{position:absolute;inset:0;pointer-events:none}
   .devbtns i{position:absolute;display:block;border-radius:2px;
              background:linear-gradient(90deg,var(--dz-2),var(--dz-hi))}
-  .devbtns i:nth-child(1){left:-.85%;width:.9%;top:19%;height:4.5%}
-  .devbtns i:nth-child(2){left:-.85%;width:.9%;top:26.5%;height:8%}
-  .devbtns i:nth-child(3){left:-.85%;width:.9%;top:37%;height:8%}
-  .devbtns i:nth-child(4){right:-.85%;width:.9%;top:28%;height:12%;
-                          background:linear-gradient(270deg,var(--dz-2),var(--dz-hi))}
+  .devbtns i:nth-child(4){background:linear-gradient(270deg,var(--dz-2),var(--dz-hi))}
   #stage[data-look=rich][data-btns="1"] .phone[data-dev=phone] .devbtns{display:block}
 
   #stage[data-look=rich] .phone[data-dev=tablet]::after{
-    width:.95%;background:radial-gradient(circle at 34% 32%,#5b6577,#0f131b 72%);
+    background:radial-gradient(circle at 34% 32%,#5b6577,#0f131b 72%);
     box-shadow:0 0 0 1px rgba(255,255,255,.10)}
 
   #stage[data-look=rich] .phone[data-dev=browser] .devbar,
   #stage[data-look=rich] .phone[data-dev=laptop] .devbar{
-    background:linear-gradient(180deg,var(--dz-hi) 0%,var(--dz-1) 26%,var(--dz-2) 100%);
-    border-bottom:1px solid rgba(0,0,0,.42);box-shadow:inset 0 1px 0 rgba(255,255,255,.16)}
+    background:linear-gradient(180deg,var(--dz-hi) 0%,var(--dz-1) 30%,var(--dz-2) 100%);
+    border-bottom:1px solid rgba(0,0,0,.42);box-shadow:inset 0 1px 0 rgba(255,255,255,.14)}
   #stage[data-look=rich] .devurl{background:var(--dz-pill);color:var(--dz-txt)}
   #stage[data-look=rich] .devlock{display:block;width:.86em;height:.86em;flex:none;opacity:.6;
                                  margin-right:.45em;color:var(--dz-txt)}
 
   #stage[data-look=rich] .phone[data-dev=laptop] .devbase{display:none}
-  .devdeck{position:absolute;left:-13%;width:126%;bottom:-7.2%;height:7.2%;pointer-events:none}
+  .devdeck{position:absolute;left:-11%;width:122%;bottom:-5.5%;height:5.5%;pointer-events:none}
   .devdeck svg{display:block;width:100%;height:100%}
   #stage[data-look=rich] .phone[data-dev=laptop] .devdeck{display:block}
   #stage[data-look=rich][data-ground="1"] .devground{display:block}
@@ -916,6 +912,11 @@
     </div>
 
     <div class="grp">
+      <label>Spessore cornice</label>
+      <div class="srow"><input id="devBezel" type="range" min="10" max="70" value="32"><output id="devBezelO">3.2%</output></div>
+    </div>
+
+    <div class="grp">
       <label>Riflesso vetro</label>
       <div class="srow"><input id="devGlass" type="range" min="0" max="100" value="45"><output id="devGlassO">45%</output></div>
     </div>
@@ -933,7 +934,7 @@
     </div>
 
     <div class="grp"><button class="btn ghost" id="lookReset">Reset resa</button></div>
-    <div class="hint">Dettagliata aggiunge cornice metallica, bordo vetro con riflesso, island e tasti sul telefono, deck prospettico con cerniera sul laptop e ombre a due livelli con appoggio a terra. Tutti effetti sono gradienti CSS e SVG inline: l’export resta identico all’anteprima. Con Flat torni esattamente alla resa precedente.</div>
+    <div class="hint">Cornice, raggi, island, tasti e barra browser sono calcolati in pixel sulla larghezza reale di ogni device, quindi restano proporzionati in tutti i formati. Spessore cornice 3.2% = flagship moderno; sali verso 7% per un look rugged. Tutti gli effetti sono gradienti CSS e SVG inline: l’export resta identico all’anteprima.</div>
   </details>
 
   <details open>
@@ -1555,7 +1556,7 @@ const state={
   gallery:Array.from({length:8},()=>({l1:'',l2:'',bg:'',shot:-1})),
   fit:{on:true,min:55,wrap:true,word:true,gal:true},
   dev:{a:'phone',b:'phone',scale:100,tilt:0,url:'soundscript.pages.dev',layout:'auto',gap:28,
-       look:'rich',tone:'graphite',glass:45,shadow:70,island:true,btns:true,ground:true},
+       look:'rich',tone:'graphite',bezel:32,glass:45,shadow:70,island:true,btns:true,ground:true},
   bg:{kind:'blob',int:70,scale:100,ang:135},
   stickers:[],
   free:{on:false,snap:true,guides:true,grid:false,snapPx:8,gridPx:40,maps:{}}
@@ -2158,9 +2159,6 @@ $('export').onclick=async()=>{
 
 /* ============================================================
    GRANA EXPORT-SAFE
-   Tile PNG al posto dell'SVG con filtro: html-to-image riscrive
-   gli url() dentro il data-URL SVG e rompe url(#n); il rect della
-   grana diventerebbe nero pieno (opacity .45) → velo scuro.
    ============================================================ */
 (()=>{
   const c=document.createElement('canvas');
@@ -2928,7 +2926,7 @@ async function batchExport(){
       const names=files.map(f=>f.name);
       files.push({name:'manifest.json',data:new TextEncoder().encode(JSON.stringify({
         app:'pwa-promo-kit',kind:'batch',name:$('w1').value+$('w2').value,brand:state.brand,style:state.style,
-        palette:state.pal,langs,formats:fmts,pixelRatio:pr,deviceLook:state.dev.look,
+        palette:state.pal,langs,formats:fmts,pixelRatio:pr,deviceLook:state.dev.look,bezel:state.dev.bezel,
         generatedAt:new Date().toISOString(),files:names
       },null,2))});
       const a=document.createElement('a');
@@ -2974,15 +2972,17 @@ const DEV_ZONE={
   gallery:null
 };
 
-const LOOK_DEF={look:'rich',tone:'graphite',glass:45,shadow:70,island:true,btns:true,ground:true};
+const LOOK_DEF={look:'rich',tone:'graphite',bezel:32,glass:45,shadow:70,island:true,btns:true,ground:true};
 const DEV_DEF={a:'phone',b:'phone',scale:100,tilt:0,url:'soundscript.pages.dev',layout:'auto',gap:28,...LOOK_DEF};
 const BG_DEF={kind:'blob',int:70,scale:100,ang:135};
 
 const DEV_TONE={
-  graphite:{a:'#2b3141',b:'#11151e',hi:'#5d6779',txt:'#aab2c8',pill:'rgba(255,255,255,.10)'},
-  silver:{a:'#dfe4ec',b:'#a9b1be',hi:'#ffffff',txt:'#454d5e',pill:'rgba(0,0,0,.09)'},
-  night:{a:'#1a2030',b:'#06090f',hi:'#3a465f',txt:'#9fb0cc',pill:'rgba(255,255,255,.08)'}
+  graphite:{a:'#242a38',b:'#161b26',hi:'#4a5468',txt:'#aab2c8',pill:'rgba(255,255,255,.10)'},
+  silver:{a:'#d3d9e2',b:'#b3bac6',hi:'#f4f7fa',txt:'#454d5e',pill:'rgba(0,0,0,.09)'},
+  night:{a:'#141a27',b:'#080b12',hi:'#2c3648',txt:'#9fb0cc',pill:'rgba(255,255,255,.08)'}
 };
+
+const DECK_W=1.22,DECK_H=.055;
 
 function mixHex(a,b,t){
   const p=h=>[parseInt(h.slice(1,3),16),parseInt(h.slice(3,5),16),parseInt(h.slice(5,7),16)];
@@ -3006,6 +3006,103 @@ function applyLook(){
   stage.style.setProperty('--dsh',((d.shadow==null?70:d.shadow)/100).toFixed(3));
 }
 
+/* Metriche in pixel, proporzionate alla larghezza reale del device.
+   Mai percentuali sul padding: si risolverebbero sul canvas, non sul device. */
+function applyDeviceMetrics(){
+  const d=state.dev||{},rich=(d.look||'rich')==='rich';
+  const bzPct=Math.max(10,Math.min(70,d.bezel==null?32:d.bezel))/1000;
+  ['phoneA','phoneB'].forEach(id=>{
+    const el=$(id);
+    if(!el)return;
+    const kind=el.dataset.dev||'phone';
+    const scr=el.querySelector('.screen');
+    const bar=el.querySelector('.devbar');
+    const isl=el.querySelector('.devisland');
+    const btns=el.querySelector('.devbtns');
+    const deck=el.querySelector('.devdeck');
+    const dots=bar?bar.querySelectorAll('i'):[];
+
+    el.style.padding='';el.style.borderRadius='';
+    if(scr)scr.style.borderRadius='';
+    if(bar){bar.style.height='';bar.style.borderRadius='';}
+    dots.forEach(dt=>{dt.style.width='';dt.style.height='';});
+    if(isl){isl.style.width='';isl.style.height='';isl.style.top='';}
+    if(btns)[...btns.children].forEach(b=>{b.style.left='';b.style.top='';b.style.width='';b.style.height='';});
+    if(deck){deck.style.left='';deck.style.width='';deck.style.height='';deck.style.bottom='';}
+    el.style.removeProperty('--cam');
+    el.style.removeProperty('--camtop');
+
+    const w=el.offsetWidth,h=el.offsetHeight;
+    if(!w||!h)return;
+
+    if(!rich){
+      if(kind==='tablet'){
+        const bz=Math.max(4,Math.round(w*.030));
+        el.style.padding=bz+'px';
+        el.style.borderRadius=Math.round(w*.062)+'px';
+        if(scr)scr.style.borderRadius=Math.max(2,Math.round(w*.062)-bz)+'px';
+        el.style.setProperty('--cam',Math.max(3,Math.round(w*.009))+'px');
+        el.style.setProperty('--camtop',Math.max(2,Math.round(bz*.30))+'px');
+      }
+      return;
+    }
+
+    if(kind==='phone'||kind==='tablet'){
+      const bz=Math.max(3,Math.round(w*(kind==='phone'?bzPct:bzPct*.94)));
+      const or=Math.round(w*(kind==='phone'?.140:.062));
+      el.style.padding=bz+'px';
+      el.style.borderRadius=or+'px';
+      if(scr)scr.style.borderRadius=Math.max(2,or-bz)+'px';
+
+      if(kind==='tablet'){
+        el.style.setProperty('--cam',Math.max(3,Math.round(w*.009))+'px');
+        el.style.setProperty('--camtop',Math.max(2,Math.round(bz*.30))+'px');
+      }
+
+      if(isl){
+        const sw=Math.max(20,w-bz*2),sh=Math.max(20,h-bz*2);
+        const iw=Math.round(sw*.30),ih=Math.max(4,Math.round(iw/3.4));
+        isl.style.width=iw+'px';
+        isl.style.height=ih+'px';
+        isl.style.top=Math.max(3,Math.round(sh*.013))+'px';
+      }
+
+      if(btns){
+        const t=Math.max(2,Math.round(w*.009));
+        const spec=[[-t,.150,.042],[-t,.232,.075],[-t,.330,.075],[w,.255,.115]];
+        [...btns.children].forEach((b,i)=>{
+          const s=spec[i];
+          if(!s)return;
+          b.style.left=s[0]+'px';
+          b.style.top=Math.round(h*s[1])+'px';
+          b.style.width=t+'px';
+          b.style.height=Math.max(4,Math.round(h*s[2]))+'px';
+        });
+      }
+    }else{
+      el.style.padding='0px';
+      const or=Math.max(6,Math.round(w*.016));
+      el.style.borderRadius=or+'px';
+      const bh=Math.max(16,Math.round(w*.042));
+      if(bar){
+        bar.style.height=bh+'px';
+        bar.style.borderRadius=or+'px '+or+'px 0 0';
+      }
+      const ds=Math.max(5,Math.round(bh*.30));
+      dots.forEach(dt=>{dt.style.width=ds+'px';dt.style.height=ds+'px';});
+      if(scr)scr.style.borderRadius='0 0 '+or+'px '+or+'px';
+      if(kind==='laptop'&&deck){
+        const dh=Math.max(6,Math.round(h*DECK_H));
+        const dw=Math.round(w*DECK_W);
+        deck.style.width=dw+'px';
+        deck.style.left=Math.round((w-dw)/2)+'px';
+        deck.style.height=dh+'px';
+        deck.style.bottom=(-dh)+'px';
+      }
+    }
+  });
+}
+
 function renderGround(){
   const host=$('devGround');
   if(!host)return;
@@ -3021,7 +3118,7 @@ function renderGround(){
     const t=freeAngle(el)*Math.PI/180,c=Math.cos(Math.abs(t)),s=Math.sin(Math.abs(t));
     const bw=w*c+h*s,bh=w*s+h*c;
     const cx=el.offsetLeft+w/2;
-    const by=el.offsetTop+h/2+bh/2+(el.dataset.dev==='laptop'?h*.072:0);
+    const by=el.offsetTop+h/2+bh/2+(el.dataset.dev==='laptop'?h*DECK_H:0);
     const gw=bw*1.02,gh=Math.max(12,bw*.11);
     n.style.display='block';
     n.style.left=(cx-gw/2)+'px';
@@ -3076,7 +3173,7 @@ function applyDevices(){
   const d=state.dev=state.dev||{...DEV_DEF},f=state.format,F=FORMATS[f],z=DEV_ZONE[f];
   const kinds={A:d.a||'phone',B:d.b||'phone'},els={A:$('phoneA'),B:$('phoneB')};
   const rich=(d.look||'rich')==='rich';
-  const LBW=rich?1.26:1.18,LBH=rich?1.072:1.046,LCTR=rich?.036:.023;
+  const LBW=rich?DECK_W:1.18,LBH=rich?(1+DECK_H):1.046,LCTR=rich?DECK_H/2:.023;
 
   ['A','B'].forEach(s=>{
     els[s].dataset.dev=kinds[s];
@@ -3170,14 +3267,15 @@ function syncDevUI(){
 
   $('devLook').value=d.look||'rich';
   $('devTone').value=d.tone||'graphite';
-  const gl=d.glass==null?45:d.glass,sh=d.shadow==null?70:d.shadow;
+  const bz=d.bezel==null?32:d.bezel,gl=d.glass==null?45:d.glass,sh=d.shadow==null?70:d.shadow;
+  $('devBezel').value=bz;$('devBezelO').value=(bz/10).toFixed(1)+'%';
   $('devGlass').value=gl;$('devGlassO').value=gl+'%';
   $('devShadow').value=sh;$('devShadowO').value=sh+'%';
   $('devIsland').checked=d.island!==false;
   $('devBtns').checked=d.btns!==false;
   $('devGround').checked=d.ground!==false;
   const rich=(d.look||'rich')==='rich';
-  ['devTone','devGlass','devShadow','devIsland','devBtns','devGround'].forEach(id=>{$(id).disabled=!rich;});
+  ['devTone','devBezel','devGlass','devShadow','devIsland','devBtns','devGround'].forEach(id=>{$(id).disabled=!rich;});
 }
 
 $('bgKind').onchange=e=>{state.bg.kind=e.target.value;render();};
@@ -3204,6 +3302,11 @@ $('devLook').onchange=e=>{
   $('status').textContent=e.target.value==='rich'?'Resa dettagliata ✓':'Resa flat · preset originali ✓';
 };
 $('devTone').onchange=e=>{state.dev.tone=e.target.value;render();};
+$('devBezel').oninput=e=>{
+  state.dev.bezel=+e.target.value;
+  $('devBezelO').value=(state.dev.bezel/10).toFixed(1)+'%';
+  render();
+};
 $('devGlass').oninput=e=>{state.dev.glass=+e.target.value;$('devGlassO').value=e.target.value+'%';render();};
 $('devShadow').oninput=e=>{state.dev.shadow=+e.target.value;$('devShadowO').value=e.target.value+'%';render();};
 $('devIsland').onchange=e=>{state.dev.island=e.target.checked;render();};
@@ -3261,7 +3364,6 @@ function rsEncode(data,ec){
   return res.slice(data.length);
 }
 
-/* versioni 1..9, livello L (blocchi uniformi) */
 const QR_CAP=[19,34,55,80,108,136,156,194,232];
 const QR_ECB=[7,10,15,20,26,18,20,24,30];
 const QR_NB=[1,1,1,1,1,2,2,2,2];
@@ -3762,6 +3864,7 @@ function setFrame(node,el){
 }
 
 function renderFreeUI(){
+  applyDeviceMetrics();
   renderGround();
   const f=freeCfg(),act=freeActive()&&!batchRunning;
   const grid=$('freeGrid'),hov=$('freeHoverBox'),box=$('freeBox'),guides=$('freeGuides'),hint=$('freeHint');

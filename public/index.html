@@ -10,7 +10,6 @@
 <link rel="stylesheet" href="/styles/base.css">
 <link rel="stylesheet" href="/styles/themes.css">
 <link rel="stylesheet" href="/styles/stage.css">
-<link rel="stylesheet" href="/styles/responsive.css">
 <style id="embFonts"></style>
 </head>
 <body>
@@ -832,8 +831,8 @@
 /* ============================================================
    FONT EMBED + LIBRERIA EXPORT · local-first, fallback CDN
    ============================================================ */
-const FONT_CSS_URL='https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;0,9..144,800;1,9..144,600;1,9..144,700&family=Inter:wght@400;500;600;700;800&family=Charis+SIL:ital,wght@0,400;0,700;1,400&display=swap';
-const FONT_LOCAL_URL='/fonts/fonts.css';
+const FONT_LOCAL_CSS='/fonts/fonts.css';
+const FONT_REMOTE_CSS='https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;0,9..144,800;1,9..144,600;1,9..144,700&family=Inter:wght@400;500;600;700;800&family=Charis+SIL:ital,wght@0,400;0,700;1,400&display=swap';
 
 function abToB64(buf){
   const u=new Uint8Array(buf);
@@ -843,10 +842,12 @@ function abToB64(buf){
   return btoa(s);
 }
 
-async function buildFontEmbed(cssUrl){
-  const res=await fetch(cssUrl);
-  if(!res.ok) throw new Error('HTTP '+res.status);
-  const css=await res.text();
+async function buildFontEmbedFrom(cssUrl){
+  const cssRes=await fetch(cssUrl,{cache:'no-store'});
+  if(!cssRes.ok) throw new Error('HTTP '+cssRes.status+' su '+cssUrl);
+  const ct=(cssRes.headers.get('content-type')||'').toLowerCase();
+  if(cssUrl.startsWith('/')&&!ct.includes('css')) throw new Error('MIME '+ct+' su '+cssUrl);
+  const css=await cssRes.text();
   const faces=css.match(/@font-face\s*{[^}]*}/g)||[];
   const out=[];
   for(const f of faces){
@@ -856,20 +857,21 @@ async function buildFontEmbed(cssUrl){
     if(!raw) continue;
     const clean=raw.trim().replace(/^['"]|['"]$/g,'');
     const abs=new URL(clean,cssUrl).href;
-    const fr=await fetch(abs);
-    if(!fr.ok) throw new Error('HTTP '+fr.status+' su '+abs);
-    const b64=abToB64(await fr.arrayBuffer());
+    const fontRes=await fetch(abs);
+    if(!fontRes.ok) throw new Error('HTTP '+fontRes.status+' su '+abs);
+    const b64=abToB64(await fontRes.arrayBuffer());
     out.push(f.replace(/url\([^)]+\)/,`url(data:font/woff2;base64,${b64})`)
               .replace(/unicode-range:[^;]+;/g,''));
   }
-  if(!out.length) throw new Error('nessun font latin trovato');
+  if(!out.length) throw new Error('nessun font latin in '+cssUrl);
   return out.join('\n');
 }
 
 const fontEmbedReady=(async()=>{
-  for(const src of [FONT_LOCAL_URL,FONT_CSS_URL]){
+  const sources=[FONT_LOCAL_CSS,FONT_REMOTE_CSS];
+  for(const src of sources){
     try{
-      const cssOut=await buildFontEmbed(src);
+      const cssOut=await buildFontEmbedFrom(src);
       $('embFonts').textContent=cssOut;
       await document.fonts.ready;
       $('status').textContent='Font incorporati ✓';
@@ -892,7 +894,7 @@ const libReady=(()=>new Promise(res=>{
     const s=document.createElement('script');
     s.src=urls[i++];
     s.onload=()=>{ if(window.htmlToImage) res(true); else next(); };
-s.onerror=next;
+    s.onerror=next;
     document.head.appendChild(s);
   };
   next();
@@ -2546,6 +2548,14 @@ function applyLook(){
 let sbarTarget='a';
 const sbCache=new Map();
 const sbLast={a:null,b:null};
+const sbMeasure=document.createElement('canvas').getContext('2d');
+
+function sbTextW(txt,size){
+  if(!txt)return 0;
+  if(!sbMeasure)return txt.length*size*.56;
+  sbMeasure.font='600 '+size+'px Inter, system-ui, sans-serif';
+  return sbMeasure.measureText(txt).width;
+}
 
 function sbCfg(k){
   state.sbar=state.sbar||{a:{...SBAR_DEF},b:{...SBAR_DEF}};
@@ -3970,7 +3980,6 @@ try{
 commitNow();
 </script>
 
-<script defer src="/js/responsive.js"></script>
 <script>
 if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('/sw.js'));
 </script>

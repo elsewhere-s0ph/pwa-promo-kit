@@ -1,0 +1,403 @@
+/* PWA Promo Kit · struttura del canvas, formati, device, sticker, layout libero */
+
+#stage{position:relative;overflow:hidden;background:var(--bg);color:var(--ink);touch-action:none;
+       --f-head:Fraunces,Georgia,serif;--f-head2:Fraunces,Georgia,serif;
+       --f-body:Inter,system-ui,sans-serif;--f-word:Inter,system-ui,sans-serif;
+       --dz-1:#242a38;--dz-2:#161b26;--dz-hi:#4a5468;--dz-txt:#aab2c8;--dz-pill:rgba(255,255,255,.10);
+       --dgl:.42;--dsh:.7}
+#stage img{-webkit-user-drag:none;user-select:none}
+.single{position:absolute;inset:0}
+
+#galleryGrid{position:absolute;inset:0;display:none;grid-template-columns:repeat(4,1fr);
+             grid-template-rows:repeat(2,1fr);gap:6px;background:#fff}
+#stage[data-format=gallery] #galleryGrid{display:grid}
+#stage[data-format=gallery] .single{display:none}
+
+.blob{position:absolute;border-radius:50%;pointer-events:none}
+.b1{background:radial-gradient(closest-side,var(--blob1),transparent 72%)}
+.b2{background:radial-gradient(closest-side,var(--blob2),transparent 72%)}
+
+.decor{display:none;position:absolute;border-radius:50%;border:2px solid var(--ring);aspect-ratio:1;
+       pointer-events:none}
+.d1{width:62%;right:-10%;top:6%}
+.d2{width:46%;right:-2%;top:16%}
+
+.devground-layer{position:absolute;inset:0;z-index:0;pointer-events:none}
+.devground{position:absolute;display:none;border-radius:50%;
+           background:radial-gradient(50% 50% at 50% 50%,rgba(6,9,16,.62),rgba(6,9,16,.28) 46%,rgba(6,9,16,0) 72%)}
+
+.grain{display:none;position:absolute;inset:0;z-index:6;pointer-events:none;opacity:.45;
+       background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='linear' slope='0.05'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+.brand{position:absolute;display:flex;align-items:center;gap:16px}
+.brand .word{font-family:var(--f-word);font-weight:800;letter-spacing:-.02em}
+.brand .w1{color:var(--ink)}
+.brand .w2{color:var(--a1)}
+.brand rect{fill:var(--ink)}
+.brand circle{fill:var(--a2)}
+#lg stop:nth-child(1){stop-color:var(--a2)}
+#lg stop:nth-child(2){stop-color:var(--a1)}
+.logoImg{display:block;object-fit:contain}
+
+.copy{position:absolute}
+h1{font-family:var(--f-head);font-weight:600;color:var(--head);letter-spacing:-.01em}
+h1 span{display:block;white-space:nowrap}
+h1 .l2{font-family:var(--f-head2);font-style:italic;color:var(--head2)}
+.sub{font-family:var(--f-body);color:var(--sub);line-height:1.45}
+
+.pills{display:flex;flex-wrap:wrap}
+.pill{display:inline-flex;align-items:center;gap:9px;font-family:var(--f-body);background:var(--pillbg);
+      border:1px solid var(--pillborder);border-radius:999px;font-weight:600;color:var(--pilltext);
+      box-shadow:0 2px 6px rgba(0,0,0,.06)}
+.pill .dot{width:9px;height:9px;border-radius:50%;flex:none}
+
+.badge{display:inline-flex;align-items:center;gap:10px;font-family:var(--f-body);background:var(--badgebg);
+       color:var(--badgetext);border-radius:999px;font-weight:700}
+.badge::before{content:'';width:10px;height:10px;border-radius:50%;background:var(--badgedot)}
+
+.foot{position:absolute;font-family:var(--f-body);color:var(--foot);text-align:right}
+.foot b{color:var(--pilltext)}
+
+.store{position:absolute;display:flex;gap:14px;align-items:center}
+.sbadge{display:inline-flex;align-items:center;gap:12px;font-family:var(--f-body);background:#000;color:#fff;
+        border-radius:10px;padding:0 18px;height:60px}
+.sbadge .st{display:flex;flex-direction:column;line-height:1.15}
+.sbadge small{font-size:10px;letter-spacing:.08em;font-weight:600;opacity:.92}
+.sbadge b{font-size:20px;font-weight:600;letter-spacing:-.01em}
+.sic{width:30px;height:30px;flex:none}
+
+/* ============ DEVICE ============ */
+.phone{position:absolute;background:var(--bezel);border-radius:42px;padding:10px;
+       box-shadow:0 40px 80px -18px rgba(0,0,0,.35),0 10px 24px rgba(0,0,0,.18)}
+.phone::before{content:'';position:absolute;right:-3px;top:120px;width:3px;height:64px;
+               background:var(--bezel);border-radius:2px}
+.phone .screen{position:relative;width:100%;height:100%;border-radius:32px;overflow:hidden;background:#fff}
+.phone img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0%}
+.ph{position:absolute;inset:0;display:flex;flex-direction:column;gap:10px;align-items:center;justify-content:center;
+    background:linear-gradient(135deg,var(--ph1),var(--ph2));color:var(--head);
+    font:600 15px var(--f-body);text-align:center;padding:20px}
+.front{z-index:3}
+.back{z-index:2}
+
+/* ============ STATUS BAR FITTIZIA ============ */
+.devsbar{position:absolute;left:0;right:0;top:0;display:none;align-items:center;
+         pointer-events:none;font-family:Inter,system-ui,sans-serif;font-weight:600;
+         letter-spacing:.01em;overflow:hidden}
+.devsbar .sb-l{display:flex;align-items:center;flex:none}
+.devsbar .sb-r{display:flex;align-items:center;flex:none;justify-content:flex-end}
+.devsbar .sb-c{flex:1 1 auto;min-width:0}
+.devsbar .sbi{display:block;flex:none}
+.devsbar .sb-t{white-space:nowrap;font-variant-numeric:tabular-nums}
+.devsbar .sb-pct{white-space:nowrap;font-variant-numeric:tabular-nums;opacity:.95;flex:none}
+
+/* ============ GALLERY ============ */
+.panel{position:relative;overflow:hidden;padding:26px 26px 0}
+.pbrand{font:700 15px Inter;letter-spacing:.12em;text-transform:uppercase}
+.panel h2{font:800 42px/1.04 Inter;letter-spacing:-.03em;margin-top:12px}
+.panel h2 .pl2{display:block;font:600 40px/1.05 Fraunces;font-style:italic;letter-spacing:-.01em}
+.pphone{position:absolute;left:11%;width:78%;top:31%;height:100%;background:#0f1220;border-radius:34px;
+        padding:9px;box-shadow:0 24px 50px rgba(0,0,0,.30)}
+.pphone .screen{position:relative;width:100%;height:100%;border-radius:26px;overflow:hidden;background:#fff}
+.pphone img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0%}
+.pph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+     font:600 14px Inter;color:#94a3b8;background:#eef1f7}
+
+/* ============ FORMATO: HERO 1600×900 ============ */
+#stage[data-format=hero] .b1{width:1000px;height:1000px;right:-220px;top:-320px}
+#stage[data-format=hero] .b2{width:820px;height:820px;right:180px;bottom:-380px}
+#stage[data-format=hero] .brand{left:90px;top:70px}
+#stage[data-format=hero] .brand svg.mark{width:62px}
+#stage[data-format=hero] .logoImg{height:62px;max-width:150px}
+#stage[data-format=hero] .word{font-size:44px}
+#stage[data-format=hero] .copy{left:90px;top:218px;width:730px}
+#stage[data-format=hero] h1{font-size:112px;line-height:.98}
+#stage[data-format=hero][data-style=pop] h1{font-size:102px}
+#stage[data-format=hero][data-style=tech] h1,
+#stage[data-format=hero][data-style=retro] h1{font-size:96px}
+#stage[data-format=hero][data-style=colophon] h1{font-size:104px}
+#stage[data-format=hero][data-style=reaiding] h1{font-size:108px}
+#stage[data-format=hero] .sub{font-size:28px;margin-top:26px;max-width:620px}
+#stage[data-format=hero] .pills{margin-top:32px;gap:12px}
+#stage[data-format=hero] .pill{font-size:16px;padding:10px 18px}
+#stage[data-format=hero] .front{left:905px;top:118px;width:310px;height:672px}
+#stage[data-format=hero] .back{left:1218px;top:208px;width:278px;height:602px}
+#stage[data-format=hero] .store{left:90px;bottom:54px}
+#stage[data-format=hero] .foot{right:90px;bottom:62px;font-size:16px}
+#stage[data-format=hero] .badge{font-size:17px;padding:12px 22px}
+
+/* ============ FORMATO: SQUARE 1080×1080 ============ */
+#stage[data-format=square] .b1{width:900px;height:900px;right:-260px;top:-260px}
+#stage[data-format=square] .b2{width:760px;height:760px;left:-260px;bottom:-300px}
+#stage[data-format=square] .brand{left:64px;top:56px}
+#stage[data-format=square] .brand svg.mark{width:50px}
+#stage[data-format=square] .logoImg{height:50px;max-width:120px}
+#stage[data-format=square] .word{font-size:36px}
+#stage[data-format=square] .copy{left:64px;top:168px;width:500px}
+#stage[data-format=square] h1{font-size:78px;line-height:1}
+#stage[data-format=square][data-style=pop] h1{font-size:72px}
+#stage[data-format=square][data-style=tech] h1,
+#stage[data-format=square][data-style=retro] h1{font-size:68px}
+#stage[data-format=square][data-style=colophon] h1{font-size:72px}
+#stage[data-format=square][data-style=reaiding] h1{font-size:76px}
+#stage[data-format=square] .sub{font-size:22px;margin-top:20px;max-width:480px}
+#stage[data-format=square] .pills{margin-top:24px;gap:10px}
+#stage[data-format=square] .pill{font-size:14px;padding:8px 14px}
+#stage[data-format=square] .front{left:600px;top:240px;width:300px;height:650px;border-radius:40px}
+#stage[data-format=square] .back{left:828px;top:330px;width:240px;height:520px;border-radius:36px;padding:9px}
+#stage[data-format=square] .back .screen{border-radius:28px}
+#stage[data-format=square] .store{left:64px;bottom:48px}
+#stage[data-format=square] .sbadge{height:54px}
+#stage[data-format=square] .sbadge b{font-size:18px}
+#stage[data-format=square] .sic{width:27px;height:27px}
+#stage[data-format=square] .foot{right:64px;bottom:56px;font-size:14px}
+#stage[data-format=square] .badge{font-size:15px;padding:10px 18px}
+
+/* ============ FORMATO: FEATURE 1024×500 ============ */
+#stage[data-format=feature] .b1{width:700px;height:700px;right:-180px;top:-260px}
+#stage[data-format=feature] .b2{width:560px;height:560px;right:120px;bottom:-300px}
+#stage[data-format=feature] .brand{left:56px;top:38px;gap:12px}
+#stage[data-format=feature] .brand svg.mark{width:42px}
+#stage[data-format=feature] .logoImg{height:42px;max-width:100px}
+#stage[data-format=feature] .word{font-size:30px}
+#stage[data-format=feature] .copy{left:56px;top:108px;width:480px}
+#stage[data-format=feature] h1{font-size:60px;line-height:1}
+#stage[data-format=feature][data-style=pop] h1{font-size:55px}
+#stage[data-format=feature][data-style=tech] h1,
+#stage[data-format=feature][data-style=retro] h1{font-size:52px}
+#stage[data-format=feature][data-style=colophon] h1{font-size:56px}
+#stage[data-format=feature][data-style=reaiding] h1{font-size:58px}
+#stage[data-format=feature] .sub{font-size:17px;margin-top:12px;max-width:450px}
+#stage[data-format=feature] .pills{margin-top:14px;gap:8px}
+#stage[data-format=feature] .pill{font-size:12px;padding:6px 12px;gap:7px}
+#stage[data-format=feature] .pill .dot{width:7px;height:7px}
+#stage[data-format=feature] .front{left:600px;top:54px;width:225px;height:488px;border-radius:30px;padding:7px}
+#stage[data-format=feature] .front .screen{border-radius:24px}
+#stage[data-format=feature] .back{left:802px;top:116px;width:198px;height:429px;border-radius:28px;padding:7px}
+#stage[data-format=feature] .back .screen{border-radius:22px}
+#stage[data-format=feature] .store{left:56px;bottom:22px}
+#stage[data-format=feature] .sbadge{height:44px;padding:0 14px;gap:9px;border-radius:8px}
+#stage[data-format=feature] .sbadge b{font-size:15px}
+#stage[data-format=feature] .sbadge small{font-size:8px}
+#stage[data-format=feature] .sic{width:22px;height:22px}
+#stage[data-format=feature] .badge{font-size:13px;padding:8px 16px}
+#stage[data-format=feature] .foot{display:none}
+
+/* ============ FORMATO: OPEN GRAPH 1200×630 ============ */
+#stage[data-format=og] .b1{width:760px;height:760px;right:-200px;top:-260px}
+#stage[data-format=og] .b2{width:620px;height:620px;right:120px;bottom:-300px}
+#stage[data-format=og] .brand{left:64px;top:48px;gap:13px}
+#stage[data-format=og] .brand svg.mark{width:46px}
+#stage[data-format=og] .logoImg{height:46px;max-width:112px}
+#stage[data-format=og] .word{font-size:32px}
+#stage[data-format=og] .copy{left:64px;top:150px;width:560px}
+#stage[data-format=og] h1{font-size:72px;line-height:1}
+#stage[data-format=og][data-style=pop] h1{font-size:66px}
+#stage[data-format=og][data-style=tech] h1,
+#stage[data-format=og][data-style=retro] h1{font-size:62px}
+#stage[data-format=og][data-style=colophon] h1{font-size:66px}
+#stage[data-format=og][data-style=reaiding] h1{font-size:68px}
+#stage[data-format=og] .sub{font-size:20px;margin-top:16px;max-width:520px}
+#stage[data-format=og] .pills{margin-top:20px;gap:10px}
+#stage[data-format=og] .pill{font-size:14px;padding:8px 14px}
+#stage[data-format=og] .front{left:680px;top:78px;width:240px;height:520px;border-radius:34px;padding:8px}
+#stage[data-format=og] .front .screen{border-radius:27px}
+#stage[data-format=og] .back{left:884px;top:140px;width:210px;height:454px;border-radius:30px;padding:8px}
+#stage[data-format=og] .back .screen{border-radius:24px}
+#stage[data-format=og] .store{left:64px;bottom:36px}
+#stage[data-format=og] .sbadge{height:48px;padding:0 15px;gap:10px}
+#stage[data-format=og] .sbadge b{font-size:16px}
+#stage[data-format=og] .sbadge small{font-size:9px}
+#stage[data-format=og] .sic{width:24px;height:24px}
+#stage[data-format=og] .badge{font-size:14px;padding:9px 17px}
+#stage[data-format=og] .foot{right:64px;bottom:42px;font-size:13px}
+
+/* ============ FORMATO: STORY 1080×1920 ============ */
+#stage[data-format=story] .b1{width:1000px;height:1000px;right:-320px;top:-260px}
+#stage[data-format=story] .b2{width:860px;height:860px;left:-300px;bottom:-260px}
+#stage[data-format=story] .brand{left:72px;top:96px}
+#stage[data-format=story] .brand svg.mark{width:56px}
+#stage[data-format=story] .logoImg{height:56px;max-width:132px}
+#stage[data-format=story] .word{font-size:40px}
+#stage[data-format=story] .copy{left:72px;top:236px;width:936px}
+#stage[data-format=story] h1{font-size:96px;line-height:1}
+#stage[data-format=story][data-style=pop] h1{font-size:88px}
+#stage[data-format=story][data-style=tech] h1,
+#stage[data-format=story][data-style=retro] h1{font-size:82px}
+#stage[data-format=story][data-style=colophon] h1{font-size:88px}
+#stage[data-format=story][data-style=reaiding] h1{font-size:92px}
+#stage[data-format=story] .sub{font-size:26px;margin-top:24px;max-width:860px}
+#stage[data-format=story] .pills{margin-top:28px;gap:12px}
+#stage[data-format=story] .pill{font-size:17px;padding:10px 18px}
+#stage[data-format=story] .front{left:150px;top:900px;width:380px;height:820px;border-radius:52px;padding:12px}
+#stage[data-format=story] .front .screen{border-radius:42px}
+#stage[data-format=story] .back{left:566px;top:980px;width:340px;height:734px;border-radius:46px;padding:11px}
+#stage[data-format=story] .back .screen{border-radius:37px}
+#stage[data-format=story] .store{left:72px;bottom:72px}
+#stage[data-format=story] .sbadge{height:58px}
+#stage[data-format=story] .sbadge b{font-size:19px}
+#stage[data-format=story] .sic{width:29px;height:29px}
+#stage[data-format=story] .badge{font-size:17px;padding:12px 22px}
+#stage[data-format=story] .foot{right:72px;bottom:80px;font-size:16px}
+
+/* ============ FORMATO: PLAY ICON 512×512 ============ */
+#stage[data-format=icon] .copy,
+#stage[data-format=icon] .phone,
+#stage[data-format=icon] .store,
+#stage[data-format=icon] .foot{display:none}
+#stage[data-format=icon] .brand{left:0;top:0;width:100%;height:100%;justify-content:center;gap:0}
+#stage[data-format=icon] .brand .word{display:none}
+#stage[data-format=icon] .brand svg.mark{width:296px}
+#stage[data-format=icon] .logoImg{height:300px;max-width:300px}
+#stage[data-format=icon] .b1{width:640px;height:640px;right:-190px;top:-200px}
+#stage[data-format=icon] .b2{width:540px;height:540px;left:-180px;bottom:-210px}
+#stage[data-format=icon] .grain{opacity:.3}
+
+/* ============ FONDI EXTRA ============ */
+.bgfx{position:absolute;inset:0;z-index:0;pointer-events:none}
+#stage[data-bg=mesh] .blob,
+#stage[data-bg=aurora] .blob,
+#stage[data-bg=halftone] .blob,
+#stage[data-bg=flat] .blob{display:none}
+
+/* ============ CHROME DEVICE ============ */
+.devbar{display:none;font-size:12px}
+.devbase{display:none}
+.devdeck{display:none}
+.devglass,.devshine,.devisland,.devbtns{display:none}
+.devlock{display:none}
+
+.phone[data-dev=tablet]{padding:8px;border-radius:26px}
+.phone[data-dev=tablet]::before{display:none}
+.phone[data-dev=tablet] .screen{border-radius:14px}
+.phone[data-dev=tablet]::after{content:'';position:absolute;left:50%;top:var(--camtop,5px);
+                               width:var(--cam,7px);aspect-ratio:1;transform:translateX(-50%);
+                               border-radius:50%;background:#3a4152}
+
+.phone[data-dev=browser],
+.phone[data-dev=laptop]{display:flex;flex-direction:column;padding:0;border-radius:14px}
+.phone[data-dev=browser]::before,
+.phone[data-dev=laptop]::before{display:none}
+.phone[data-dev=browser] .devbar,
+.phone[data-dev=laptop] .devbar{display:flex;align-items:center;gap:1.4%;flex:none;height:9%;min-height:14px;
+  padding:0 3%;background:linear-gradient(180deg,#232838,#1a1e2b);border-radius:13px 13px 0 0;
+  border-bottom:1px solid rgba(255,255,255,.07)}
+.devbar i{width:8px;height:8px;border-radius:50%;background:#ff5f57;flex:none}
+.devbar i:nth-child(2){background:#febc2e}
+.devbar i:nth-child(3){background:#28c840}
+.devurl{flex:1;height:56%;min-height:8px;display:flex;align-items:center;padding:0 3%;border-radius:999px;
+        background:rgba(255,255,255,.09);font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:600;
+        font-size:inherit;color:#aab2c8;overflow:hidden;white-space:nowrap}
+.devurltxt{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.phone[data-dev=browser] .screen,
+.phone[data-dev=laptop] .screen{flex:1;height:auto;border-radius:0 0 13px 13px}
+.phone[data-dev=laptop] .devbase{display:block;position:absolute;left:-9%;width:118%;bottom:-4.6%;height:4.6%;
+  background:linear-gradient(180deg,#2b3140,#0e1119);border-radius:0 0 12px 12px;
+  box-shadow:0 16px 28px rgba(0,0,0,.35)}
+.phone[data-dev=laptop] .devbase::after{content:'';position:absolute;left:42%;width:16%;top:0;height:36%;
+                                        background:#0a0c13;border-radius:0 0 6px 6px}
+
+#stage[data-style=retro] .phone[data-dev=browser],
+#stage[data-style=retro] .phone[data-dev=laptop],
+#stage[data-style=retro] .devbar,
+#stage[data-style=retro] .phone[data-dev=browser] .screen,
+#stage[data-style=retro] .phone[data-dev=laptop] .screen{border-radius:0}
+
+/* ============ STICKER & QR ============ */
+#stickers{position:absolute;inset:0;z-index:5;pointer-events:none}
+.stk{position:absolute;transform-origin:center center;cursor:grab;user-select:none;white-space:nowrap;
+     pointer-events:auto}
+.stk:active{cursor:grabbing}
+.stk-badge{padding:.55em 1.1em;border-radius:999px;font-family:var(--f-body);font-weight:800;
+           letter-spacing:.01em;box-shadow:0 6px 18px rgba(0,0,0,.18)}
+.stk-callout{display:flex;align-items:center;gap:.6em;padding:.45em .95em .45em .5em;border-radius:999px;
+             font-family:var(--f-body);font-weight:700;box-shadow:0 6px 18px rgba(0,0,0,.18)}
+.stk-callout .num{display:inline-flex;align-items:center;justify-content:center;width:1.7em;height:1.7em;
+                  border-radius:50%;font-weight:900;flex:none}
+.stk-arrow{display:block}
+.stk-qr{display:flex;flex-direction:column;align-items:center;gap:.35em}
+.stk-qr .qrbox{width:100%;border-radius:12px;overflow:hidden;background:#fff;box-shadow:0 10px 26px rgba(0,0,0,.22)}
+.stk-qr .qrbox svg{display:block;width:100%;height:auto}
+.stk-qr .qrerr{padding:24px 10px;text-align:center;font:700 12px var(--f-body);color:#b91c1c;background:#fff}
+.stk-qr .qrcap{font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:700;letter-spacing:.02em}
+.selring{position:absolute;border:2px dashed var(--a1);border-radius:12px;pointer-events:none;
+         transform-origin:center center}
+
+/* ============ LAYOUT LIBERO ============ */
+#freeLayer{position:absolute;inset:0;z-index:8;pointer-events:none}
+.free-grid{position:absolute;inset:0;display:none;pointer-events:none;
+           background-image:linear-gradient(var(--grid) 1px,transparent 1px),
+                            linear-gradient(90deg,var(--grid) 1px,transparent 1px)}
+.free-hover{position:absolute;display:none;border:1.5px dashed var(--a2);border-radius:6px;
+            opacity:.85;pointer-events:none;transform-origin:center center}
+.free-box{position:absolute;display:none;border:1.5px solid var(--a1);border-radius:6px;
+          pointer-events:none;transform-origin:center center}
+.free-tag{position:absolute;left:-1px;top:-26px;font:700 11px Inter;color:#fff;background:var(--a1);
+          padding:3px 9px;border-radius:6px;white-space:nowrap}
+.free-h{position:absolute;width:14px;height:14px;margin:-7px 0 0 -7px;background:#fff;
+        border:2px solid var(--a1);border-radius:4px;pointer-events:auto}
+.free-h[data-h=nw],.free-h[data-h=se]{cursor:nwse-resize}
+.free-h[data-h=ne],.free-h[data-h=sw]{cursor:nesw-resize}
+.free-rot{position:absolute;width:15px;height:15px;margin:-8px 0 0 -8px;background:var(--a2);
+          border:2px solid #fff;border-radius:50%;pointer-events:auto;cursor:grab}
+.free-guide{position:absolute;background:var(--a2);pointer-events:none;box-shadow:0 0 6px var(--a2)}
+.free-guide.v{top:0;bottom:0;width:1px}
+.free-guide.h{left:0;right:0;height:1px}
+.free-hint{position:absolute;right:16px;top:16px;display:none;align-items:center;gap:8px;
+           font:700 13px Inter;color:#fff;background:var(--a1);padding:7px 14px;border-radius:999px;
+           box-shadow:0 6px 18px rgba(0,0,0,.22);pointer-events:none;white-space:nowrap}
+.free-hint::before{content:'';width:8px;height:8px;border-radius:50%;background:#fff;opacity:.9;flex:none}
+.free-on .brand,.free-on .copy,.free-on .phone,.free-on .store,.free-on .foot{cursor:grab}
+
+/* ============ RESA DEVICE · DETTAGLIATA ============ */
+#stage[data-look=rich] .phone::before{display:none}
+
+#stage[data-look=rich]:not([data-style=retro]):not([data-style=colophon]) .phone{
+  background:linear-gradient(150deg,var(--dz-hi) 0%,var(--dz-1) 14%,var(--dz-2) 50%,var(--dz-1) 86%,var(--dz-hi) 100%)}
+
+#stage[data-look=rich]:not([data-style=retro]):not([data-style=tech]):not([data-style=colophon]) .phone{
+  box-shadow:
+    inset 0 0 0 1px rgba(255,255,255,.11),
+    0 calc(3px + 5px * var(--dsh)) calc(8px + 11px * var(--dsh)) rgba(7,10,18,calc(.16 + .10 * var(--dsh))),
+    0 calc(16px + 28px * var(--dsh)) calc(34px + 54px * var(--dsh)) rgba(7,10,18,calc(.20 + .18 * var(--dsh)))}
+
+#stage[data-look=rich] .devglass,
+#stage[data-look=rich] .devshine{display:block}
+
+.devglass{position:absolute;inset:0;pointer-events:none;
+          box-shadow:inset 0 0 0 1px rgba(0,0,0,.38),inset 0 1px 5px rgba(0,0,0,.18)}
+.devshine{position:absolute;inset:0;pointer-events:none;opacity:var(--dgl);
+          background:linear-gradient(118deg,rgba(255,255,255,.20) 0%,rgba(255,255,255,.07) 13%,
+                     rgba(255,255,255,0) 31%,rgba(255,255,255,0) 66%,rgba(255,255,255,.04) 84%,
+                     rgba(255,255,255,.11) 100%)}
+
+.devisland{position:absolute;left:50%;top:8px;width:80px;height:24px;transform:translateX(-50%);
+           border-radius:999px;background:#05070c;pointer-events:none;
+           box-shadow:inset 0 0 0 1px rgba(255,255,255,.05)}
+.devisland::after{content:'';position:absolute;right:13%;top:50%;width:15%;aspect-ratio:1;
+                  transform:translateY(-50%);border-radius:50%;
+                  background:radial-gradient(circle at 34% 32%,#2b3a52,#080b12 70%)}
+#stage[data-look=rich][data-island="1"] .phone[data-dev=phone] .devisland{display:block}
+
+.devbtns{position:absolute;inset:0;pointer-events:none}
+.devbtns i{position:absolute;display:block;border-radius:2px;
+           background:linear-gradient(90deg,var(--dz-2),var(--dz-hi))}
+.devbtns i:nth-child(4){background:linear-gradient(270deg,var(--dz-2),var(--dz-hi))}
+#stage[data-look=rich][data-btns="1"] .phone[data-dev=phone] .devbtns{display:block}
+
+#stage[data-look=rich] .phone[data-dev=tablet]::after{
+  background:radial-gradient(circle at 34% 32%,#5b6577,#0f131b 72%);
+  box-shadow:0 0 0 1px rgba(255,255,255,.10)}
+
+#stage[data-look=rich] .phone[data-dev=browser] .devbar,
+#stage[data-look=rich] .phone[data-dev=laptop] .devbar{
+  background:linear-gradient(180deg,var(--dz-hi) 0%,var(--dz-1) 30%,var(--dz-2) 100%);
+  border-bottom:1px solid rgba(0,0,0,.42);box-shadow:inset 0 1px 0 rgba(255,255,255,.14)}
+#stage[data-look=rich] .devurl{background:var(--dz-pill);color:var(--dz-txt)}
+#stage[data-look=rich] .devlock{display:block;width:.86em;height:.86em;flex:none;opacity:.6;
+                               margin-right:.45em;color:var(--dz-txt)}
+
+#stage[data-look=rich] .phone[data-dev=laptop] .devbase{display:none}
+.devdeck{position:absolute;left:-11%;width:122%;bottom:-5.5%;height:5.5%;pointer-events:none}
+.devdeck svg{display:block;width:100%;height:100%}
+#stage[data-look=rich] .phone[data-dev=laptop] .devdeck{display:block}
+#stage[data-look=rich][data-ground="1"] .devground{display:block}

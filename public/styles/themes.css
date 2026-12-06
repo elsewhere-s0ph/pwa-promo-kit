@@ -1,0 +1,69 @@
+/* PWA Promo Kit · i 6 stili (editoriale è il default in stage.css) */
+
+/* ============ STILE: POP ============ */
+#stage[data-style=pop]{--f-head:Inter,system-ui,sans-serif;--f-head2:Fraunces,Georgia,serif}
+#stage[data-style=pop] .blob{display:none}
+#stage[data-style=pop] .decor{display:block}
+#stage[data-style=pop] h1{font-weight:800;letter-spacing:-.035em;color:var(--ink)}
+#stage[data-style=pop] h1 .l2{font-weight:600;letter-spacing:-.01em;color:var(--head2)}
+#stage[data-style=pop] .front{transform:rotate(-5deg)}
+#stage[data-style=pop] .back{transform:rotate(4deg)}
+
+/* ============ STILE: TECH ============ */
+#stage[data-style=tech]{--f-head:Inter,system-ui,sans-serif;--f-head2:Inter,system-ui,sans-serif}
+#stage[data-style=tech] .blob{display:none}
+#stage[data-style=tech] .single{background-image:linear-gradient(var(--grid) 1px,transparent 1px),
+                                linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:44px 44px}
+#stage[data-style=tech] h1{font-weight:800;letter-spacing:-.03em}
+#stage[data-style=tech] h1 .l2{font-style:normal;color:var(--head2)}
+#stage[data-style=tech] .phone{box-shadow:0 0 0 2px var(--a1),0 30px 70px rgba(0,0,0,.55)}
+#stage[data-style=tech] .pill{background:transparent}
+
+/* ============ STILE: RETRO ============ */
+#stage[data-style=retro]{--f-head:Inter,system-ui,sans-serif;--f-head2:Inter,system-ui,sans-serif}
+#stage[data-style=retro] .blob{display:none}
+#stage[data-style=retro] .single{background-image:repeating-linear-gradient(45deg,var(--grid) 0 2px,transparent 2px 16px)}
+#stage[data-style=retro] h1{font-weight:800;text-transform:uppercase;letter-spacing:-.02em;color:var(--ink)}
+#stage[data-style=retro] h1 .l2{font-style:normal;color:transparent;-webkit-text-stroke:2.5px var(--head2)}
+#stage[data-style=retro] .phone{border:3px solid var(--ink);border-radius:20px;box-shadow:14px 14px 0 var(--a1)}
+#stage[data-style=retro] .phone::before{display:none}
+#stage[data-style=retro] .phone .screen{border-radius:12px}
+#stage[data-style=retro] .pill{border:2px solid var(--ink);border-radius:0;box-shadow:4px 4px 0 var(--ink);
+                               font-family:ui-monospace,Menlo,Consolas,monospace}
+#stage[data-style=retro] .badge{border-radius:0;border:2px solid var(--badgetext);
+                                font-family:ui-monospace,Menlo,Consolas,monospace}
+#stage[data-style=retro] .sbadge{border-radius:0}
+#stage[data-style=retro] .sub{font-family:ui-monospace,Menlo,Consolas,monospace}
+
+/* ============ STILE: COLOPHON ============ */
+#stage[data-style=colophon]{--f-head:Fraunces,Georgia,serif;--f-head2:Fraunces,Georgia,serif;
+  --f-body:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--f-word:Fraunces,Georgia,serif}
+#stage[data-style=colophon] .blob{display:none}
+#stage[data-style=colophon] .grain{display:block}
+#stage[data-style=colophon] .single{background:
+  radial-gradient(60% 50% at 90% -4%,var(--washA),transparent 70%),
+  radial-gradient(50% 50% at -6% 30%,var(--washB),transparent 70%),
+  radial-gradient(50% 45% at 55% 112%,var(--washC),transparent 72%)}
+#stage[data-style=colophon] h1{font-weight:800;color:var(--ink);letter-spacing:-.015em}
+#stage[data-style=colophon] h1 .l2{font-weight:600;color:var(--a1)}
+#stage[data-style=colophon] .pill{border-radius:2px;border:1px solid var(--hairline);
+                                  background:var(--paperdeep);box-shadow:none}
+#stage[data-style=colophon] .badge{border-radius:2px}
+#stage[data-style=colophon] .sbadge{border-radius:2px}
+#stage[data-style=colophon] .phone{border-radius:16px;border:1px solid var(--hairline);
+                                   box-shadow:0 24px 50px rgba(0,0,0,.16)}
+#stage[data-style=colophon] .phone::before{display:none}
+#stage[data-style=colophon] .phone .screen{border-radius:9px}
+
+/* ============ STILE: REAIDING ============ */
+#stage[data-style=reaiding]{--f-head:"Charis SIL",Charter,"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+  --f-head2:"Charis SIL",Charter,"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+  --f-body:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --f-word:"Charis SIL",Charter,"Iowan Old Style",Palatino,Georgia,serif}
+#stage[data-style=reaiding] .blob{border-radius:64px;background:var(--m3container);opacity:.55}
+#stage[data-style=reaiding] h1{font-weight:400;color:var(--ink);letter-spacing:-.01em}
+#stage[data-style=reaiding] h1 .l2{font-weight:400;color:var(--head)}
+#stage[data-style=reaiding] .pill{border:1px solid var(--m3outline);background:var(--m3container);box-shadow:none}
+#stage[data-style=reaiding] .phone{border-radius:28px}
+#stage[data-style=reaiding] .phone .screen{border-radius:20px}
+#stage[data-style=reaiding] .back{border-radius:24px}

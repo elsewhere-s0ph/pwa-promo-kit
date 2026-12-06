@@ -1,11 +1,17 @@
-/* PWA Promo Kit · service worker */
-const VERSION = 'r0a-4';
+/* PWA Promo Kit · service worker — R0a passo 2 */
+const VERSION = 'r0a-2';
 const CACHE = 'pwapk-' + VERSION;
 
 const CORE = [
-  '/', '/index.html',
-  '/styles/base.css', '/styles/themes.css', '/styles/stage.css', '/styles/responsive.css',   '/js/responsive.js',
-  '/manifest.webmanifest', '/favicon.svg'
+  '/',
+  '/index.html',
+  '/styles/base.css',
+  '/styles/themes.css',
+  '/styles/stage.css',
+  '/styles/responsive.css',
+  '/js/responsive.js',
+  '/manifest.webmanifest',
+  '/favicon.svg'
 ];
 
 self.addEventListener('install', e => {
@@ -50,4 +56,9 @@ self.addEventListener('fetch', e => {
       return new Response('Offline', { status: 503, statusText: 'Offline' });
     }
   })());
+});
+
+/* Notifica ai client che c'è un nuovo SW pronto */
+self.addEventListener('message', e => {
+  if (e.data && e.data.type === 'SKIP_WAITING') self.skipWaiting();
 });

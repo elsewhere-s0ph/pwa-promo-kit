@@ -1,41 +1,53 @@
-const CACHE = 'promo-kit-v1';
-const SHELL = ['/', '/index.html', '/manifest.webmanifest', '/favicon.svg'];
+/* PWA Promo Kit · service worker */
+const VERSION = 'r0a-1';
+const CACHE = 'pwapk-' + VERSION;
 
-self.addEventListener('install', (e) => {
-  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));
+const CORE = [
+  '/', '/index.html',
+  '/styles/base.css', '/styles/themes.css', '/styles/stage.css',
+  '/manifest.webmanifest', '/favicon.svg'
+];
+
+self.addEventListener('install', e => {
+  e.waitUntil((async () => {
+    const c = await caches.open(CACHE);
+    await Promise.all(CORE.map(u => c.add(u).catch(() => {})));
+    try {
+      const list = await (await fetch('/asset-manifest.json', { cache: 'no-store' })).json();
+      await Promise.all(list.map(u => c.add(u).catch(() => {})));
+    } catch (_) {}
+    self.skipWaiting();
+  })());
 });
 
-self.addEventListener('activate', (e) => {
-  e.waitUntil(
-    caches.keys()
-      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k))))
-      .then(() => self.clients.claim())
-  );
+self.addEventListener('activate', e => {
+  e.waitUntil((async () => {
+    const keys = await caches.keys();
+    await Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k)));
+    await self.clients.claim();
+  })());
 });
 
-self.addEventListener('fetch', (e) => {
-  const { request } = e;
-  if (request.method !== 'GET' || new URL(request.url).origin !== location.origin) return;
+self.addEventListener('fetch', e => {
+  const req = e.request;
+  if (req.method !== 'GET') return;
+  const url = new URL(req.url);
+  if (url.origin !== self.location.origin) return;
 
-  // Navigazioni: network-first → gli aggiornamenti del kit arrivano subito, offline fallback.
-  if (request.mode === 'navigate') {
-    e.respondWith(
-      fetch(request).then((res) => {
-        const copy = res.clone();
-        caches.open(CACHE).then((c) => c.put('/index.html', copy));
-        return res;
-      }).catch(() => caches.match('/index.html'))
-    );
-    return;
-  }
-
-  e.respondWith(
-    caches.match(request).then((hit) => hit || fetch(request).then((res) => {
-      if (res.ok) {
-        const copy = res.clone();
-        caches.open(CACHE).then((c) => c.put(request, copy));
+  e.respondWith((async () => {
+    const c = await caches.open(CACHE);
+    try {
+      const fresh = await fetch(req);
+      if (fresh && fresh.ok) c.put(req, fresh.clone()).catch(() => {});
+      return fresh;
+    } catch (_) {
+      const hit = await c.match(req, { ignoreSearch: true });
+      if (hit) return hit;
+      if (req.mode === 'navigate') {
+        const shell = await c.match('/index.html');
+        if (shell) return shell;
       }
-      return res;
-    }))
-  );
+      return new Response('Offline', { status: 503, statusText: 'Offline' });
+    }
+  })());
 });

@@ -1,17 +1,14 @@
-/* PWA Promo Kit · service worker — R0a passo 2 */
-const VERSION = 'r0a-2';
+/* PWA Promo Kit · service worker — R0b */
+const VERSION = 'r0b-1';
 const CACHE = 'pwapk-' + VERSION;
 
 const CORE = [
-  '/',
-  '/index.html',
-  '/styles/base.css',
-  '/styles/themes.css',
-  '/styles/stage.css',
-  '/styles/responsive.css',
+  '/', '/index.html',
+  '/styles/base.css', '/styles/themes.css', '/styles/stage.css', '/styles/responsive.css',
+  '/js/core/color.js', '/js/core/qr.js', '/js/core/zip.js',
+  '/js/data/i18n.js', '/js/data/brands.js',
   '/js/responsive.js',
-  '/manifest.webmanifest',
-  '/favicon.svg'
+  '/manifest.webmanifest', '/favicon.svg'
 ];
 
 self.addEventListener('install', e => {
@@ -37,8 +34,7 @@ self.addEventListener('activate', e => {
 self.addEventListener('fetch', e => {
   const req = e.request;
   if (req.method !== 'GET') return;
-  const url = new URL(req.url);
-  if (url.origin !== self.location.origin) return;
+  if (new URL(req.url).origin !== self.location.origin) return;
 
   e.respondWith((async () => {
     const c = await caches.open(CACHE);
@@ -58,7 +54,6 @@ self.addEventListener('fetch', e => {
   })());
 });
 
-/* Notifica ai client che c'è un nuovo SW pronto */
 self.addEventListener('message', e => {
   if (e.data && e.data.type === 'SKIP_WAITING') self.skipWaiting();
 });

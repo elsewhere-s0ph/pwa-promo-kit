@@ -1,0 +1,49 @@
+name: Fetch and vendor assets
+
+on:
+  workflow_dispatch:  # Esegui manualmente dalla tab Actions
+  push:
+    paths:
+      - 'tools/fetch-assets.mjs'  # Auto-esegui se modifichi lo script
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Run fetch-assets script
+        run: node tools/fetch-assets.mjs
+
+      - name: Create Pull Request
+        uses: peter-evans/create-pull-request@v6
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          commit-message: "chore: vendor fonts and html-to-image library"
+          title: "Vendor assets (fonts + html-to-image)"
+          body: |
+            This PR was automatically created by the `fetch-assets` workflow.
+            
+            **Files added:**
+            - `public/vendor/html-to-image.js` (libreria export)
+            - `public/fonts/*.woff2` (font Fraunces, Inter, Charis SIL)
+            - `public/fonts/fonts.css` (CSS con path locali)
+            - `public/asset-manifest.json` (lista file per service worker)
+            
+            **Next steps:**
+            1. Review the changes
+            2. Merge this PR to enable offline export
+            
+            After merge, the service worker will cache these assets locally, making export work offline.
+          branch: vendor-assets
+          delete-branch: true

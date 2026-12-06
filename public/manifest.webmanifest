@@ -1,14 +1,21 @@
 {
   "name": "PWA Promo Kit",
-  "short_name": "PromoKit",
-  "description": "Immagini promozionali per PWA: mockup, preset brand, export PNG client-side.",
-  "lang": "it",
+  "short_name": "Promo Kit",
+  "description": "Generatore di immagini promozionali per PWA con mockup, brand preset, export batch e guardia qualità WCAG.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
-  "background_color": "#0b0e14",
+  "orientation": "landscape",
+  "background_color": "#1b1e2b",
   "theme_color": "#0b0e14",
+  "categories": ["design", "productivity", "developer tools"],
+  "lang": "it",
   "icons": [
-    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
   ]
 }

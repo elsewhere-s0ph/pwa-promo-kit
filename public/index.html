@@ -829,7 +829,7 @@
 
 <script>
 /* ============================================================
-   FONT EMBED + LIBRERIA EXPORT · local-first, fallback CDN
+   FONT EMBED + LIBRERIA EXPORT · local-first con fallback CDN
    ============================================================ */
 const FONT_LOCAL_CSS='/fonts/fonts.css';
 const FONT_REMOTE_CSS='https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;0,9..144,800;1,9..144,600;1,9..144,700&family=Inter:wght@400;500;600;700;800&family=Charis+SIL:ital,wght@0,400;0,700;1,400&display=swap';
@@ -842,11 +842,12 @@ function abToB64(buf){
   return btoa(s);
 }
 
-async function buildFontEmbed(cssUrl){
-  const baseUrl=new URL(cssUrl,location.href).href;
-  const res=await fetch(baseUrl);
-  if(!res.ok) throw new Error('HTTP '+res.status);
-  const css=await res.text();
+async function buildFontEmbedFrom(cssUrl){
+  const cssRes=await fetch(cssUrl,{cache:'no-store'});
+  if(!cssRes.ok) throw new Error('HTTP '+cssRes.status);
+  const ct=(cssRes.headers.get('content-type')||'').toLowerCase();
+  if(cssUrl.startsWith('/')&&!ct.includes('css')) throw new Error('MIME '+ct);
+  const css=await cssRes.text();
   const faces=css.match(/@font-face\s*{[^}]*}/g)||[];
   const out=[];
   for(const f of faces){
@@ -855,20 +856,19 @@ async function buildFontEmbed(cssUrl){
     const raw=(f.match(/url\(([^)]+)\)/)||[])[1];
     if(!raw) continue;
     const clean=raw.trim().replace(/^['"]|['"]$/g,'');
-    const abs=new URL(clean,baseUrl).href;
-    const fr=await fetch(abs);
-    if(!fr.ok) throw new Error('HTTP '+fr.status+' su '+abs);
-    const b64=abToB64(await fr.arrayBuffer());
+    const abs=new URL(clean,cssUrl).href;
+    const fontRes=await fetch(abs);
+    if(!fontRes.ok) throw new Error('HTTP '+fontRes.status+' su '+abs);
+    const b64=abToB64(await fontRes.arrayBuffer());
     out.push(f.replace(/url\([^)]+\)/,`url(data:font/woff2;base64,${b64})`)
               .replace(/unicode-range:[^;]+;/g,''));
   }
-  if(!out.length) throw new Error('nessun font latin trovato');
+  if(!out.length) throw new Error('nessun font latin in '+cssUrl);
   return out.join('\n');
 }
 
 const fontEmbedReady=(async()=>{
-  const sources=[FONT_LOCAL_CSS,FONT_REMOTE_CSS];
-  for(const src of sources){
+  for(const src of [FONT_LOCAL_CSS,FONT_REMOTE_CSS]){
     try{
       const cssOut=await buildFontEmbedFrom(src);
       $('embFonts').textContent=cssOut;
@@ -876,7 +876,7 @@ const fontEmbedReady=(async()=>{
       $('status').textContent='Font incorporati ✓';
       return cssOut;
     }catch(e){
-      console.warn('Font embed fallito su',src,'→',e.message);
+      /* silenzioso: passo al successivo */
     }
   }
   return null;

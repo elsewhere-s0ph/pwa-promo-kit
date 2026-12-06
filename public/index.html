@@ -847,16 +847,17 @@ async function buildFontEmbedFrom(cssUrl){
   if(!cssRes.ok) throw new Error('HTTP '+cssRes.status+' su '+cssUrl);
   const ct=(cssRes.headers.get('content-type')||'').toLowerCase();
   if(cssUrl.startsWith('/')&&!ct.includes('css')) throw new Error('MIME '+ct+' su '+cssUrl);
-  const css=await cssRes.text();
-  const faces=css.match(/@font-face\s*{[^}]*}/g)||[];
-  const out=[];
+  const css=await res.text();
+const baseUrl=new URL(cssUrl,window.location.href).href;
+const faces=css.match(/@font-face\s*{[^}]*}/g)||[];
+const out=[];
   for(const f of faces){
     const ur=(f.match(/unicode-range:\s*([^;]+);/)||[])[1]||'';
     if(ur&&!/U\+0000-00FF/i.test(ur)) continue;
     const raw=(f.match(/url\(([^)]+)\)/)||[])[1];
     if(!raw) continue;
     const clean=raw.trim().replace(/^['"]|['"]$/g,'');
-    const abs=new URL(clean,cssUrl).href;
+    const abs=new URL(clean,baseUrl).href;
     const fontRes=await fetch(abs);
     if(!fontRes.ok) throw new Error('HTTP '+fontRes.status+' su '+abs);
     const b64=abToB64(await fontRes.arrayBuffer());

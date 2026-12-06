@@ -26,9 +26,6 @@ const GAL_SS = {
     ['Your keys,', 'your data.'], ['Export', 'and share.'], ['History', 'always yours.'], ['PWA,', 'no install.']]
 };
 
-// Risolvo i riferimenti 'GAL_SS' dentro BRANDS (caricato prima)
-Object.values(BRANDS).forEach(b => { if (b.gal === 'GAL_SS') b.gal = GAL_SS; });
-
 const THEMES = ['accent', 'paper', 'paper', 'ink', 'tint', 'ink', 'paper', 'accent'];
 const TILTS = [-4, 3, -3, 4, -5, 3, -2, 4];
 
@@ -45,5 +42,7 @@ const FORMATS = {
 const LSKEY = 'pwaPromoKit.combos.v1';
 const emptyTxt = () => ({ l1: '', l2: '', sub: '', pills: '', badge: '' });
 
-const SBAR_DEF = { on: true, style: 'ios', time: '10:10', batt: 70, pct: true, charge: false, signal: 3,
-  wifi: true, bt: false, alarm: false, dnd: false, bgMode: 'auto', bg: '#ffffff', h: 62 };
+const SBAR_DEF = {
+  on: true, style: 'ios', time: '10:10', batt: 70, pct: true, charge: false, signal: 3,
+  wifi: true, bt: false, alarm: false, dnd: false, bgMode: 'auto', bg: '#ffffff', h: 62
+};

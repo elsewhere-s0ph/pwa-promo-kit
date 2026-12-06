@@ -4,7 +4,7 @@ const CACHE = 'pwapk-' + VERSION;
 
 const CORE = [
   '/', '/index.html',
-  '/styles/base.css', '/styles/themes.css', '/styles/stage.css',
+  '/styles/base.css', '/styles/themes.css', '/styles/stage.css', '/styles/responsive.css',   '/js/responsive.js',
   '/manifest.webmanifest', '/favicon.svg'
 ];
 

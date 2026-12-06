@@ -37,6 +37,7 @@
                           padding:7px 9px;font:600 12px Inter;width:100%}
   input[type=text]:disabled{opacity:.45}
   input[type=range]{width:100%;accent-color:#6366f1}
+  input[type=range]:disabled{opacity:.4}
 
   .seg{display:flex;border:1px solid #333850;border-radius:8px;overflow:hidden}
   .seg button{background:#1e2233;color:#9aa0b8;border:0;padding:7px 12px;font:700 12px Inter;cursor:pointer}
@@ -51,6 +52,7 @@
 
   .chk{display:flex;gap:6px;align-items:center;font-size:11px;color:#c7cbe0}
   .crow{display:flex;gap:6px;align-items:center}
+  .cgrid{display:grid;grid-template-columns:1fr 1fr;gap:4px 8px}
 
   input[type=color]{width:34px;height:30px;flex:none;border:1px solid #333850;border-radius:6px;
                     background:#1e2233;padding:2px;cursor:pointer}
@@ -216,6 +218,19 @@
       font:600 15px var(--f-body);text-align:center;padding:20px}
   .front{z-index:3}
   .back{z-index:2}
+
+  /* ============ STATUS BAR FITTIZIA ============ */
+  .devsbar{position:absolute;left:0;right:0;top:0;display:none;align-items:center;
+           pointer-events:none;font-family:Inter,system-ui,sans-serif;font-weight:600;
+           letter-spacing:.01em;overflow:hidden}
+  .devsbar .sb-l{display:flex;align-items:center;flex:none}
+  .devsbar .sb-r{display:flex;align-items:center;flex:none;justify-content:flex-end}
+  .devsbar .sb-c{flex:1 1 auto;min-width:0}
+  .devsbar .sbi{display:block;flex:none}
+  .devsbar .sb-t{white-space:nowrap;font-variant-numeric:tabular-nums}
+  .devsbar .sb-pct{white-space:nowrap;font-variant-numeric:tabular-nums;opacity:.95;flex:none}
+  #sbarBgInfo{display:inline-flex;align-items:center;gap:6px;font:600 10px ui-monospace,Menlo,Consolas,monospace;color:#8b90a8}
+  #sbarBgInfo i{width:14px;height:14px;border-radius:4px;border:1px solid #333850;display:block}
 
   /* ============ STILE: POP ============ */
   #stage[data-style=pop]{--f-head:Inter,system-ui,sans-serif;--f-head2:Fraunces,Georgia,serif}
@@ -936,7 +951,91 @@
     </div>
 
     <div class="grp"><button class="btn ghost" id="lookReset">Reset resa</button></div>
-    <div class="hint">Cornice, raggi, island, tasti e barra browser sono calcolati in pixel sulla larghezza reale di ogni device. Posizione + Zoom screenshot: con zoom &gt; 100% lo slider posizione scorre davvero il ritaglio; a 100% resta full-bleed. Tutti gli effetti sono gradienti CSS e SVG inline: l’export resta identico all’anteprima.</div>
+    <div class="hint">Cornice, raggi, island, tasti e barra browser sono calcolati in pixel sulla larghezza reale di ogni device. Tutti gli effetti sono gradienti CSS e SVG inline: l’export resta identico all’anteprima.</div>
+  </details>
+
+  <details open>
+    <summary>Status bar fittizia</summary>
+
+    <div class="grp">
+      <label>Mockup di destinazione</label>
+      <div class="seg" id="sbarTarget">
+        <button data-sbt="a" class="on" style="flex:1">Device A</button>
+        <button data-sbt="b" style="flex:1">Device B</button>
+      </div>
+      <span class="chk"><input id="sbOn" type="checkbox" checked> copri la status bar reale dello screenshot</span>
+    </div>
+
+    <div class="grp">
+      <label>Stile</label>
+      <select id="sbStyle">
+        <option value="ios">iOS (orario a sinistra, island al centro)</option>
+        <option value="android">Android (compatto a destra)</option>
+      </select>
+    </div>
+
+    <div class="grp">
+      <label>Orario</label>
+      <div class="crow">
+        <input id="sbTime" type="text" value="10:10">
+        <button class="btn ghost mini" id="sbT1010">10:10</button>
+        <button class="btn ghost mini" id="sbT941">9:41</button>
+      </div>
+    </div>
+
+    <div class="grp">
+      <label>Batteria</label>
+      <div class="srow"><input id="sbBatt" type="range" min="0" max="100" value="70"><output id="sbBattO">70%</output></div>
+      <span class="chk"><input id="sbPct" type="checkbox" checked> mostra percentuale</span>
+      <span class="chk"><input id="sbCharge" type="checkbox"> in carica (bolt verde)</span>
+    </div>
+
+    <div class="grp">
+      <label>Segnale</label>
+      <div class="srow"><input id="sbSignal" type="range" min="0" max="4" value="3"><output id="sbSignalO">3/4</output></div>
+    </div>
+
+    <div class="grp">
+      <label>Icone · sinistra (accanto all’orario)</label>
+      <div class="cgrid">
+        <span class="chk"><input id="sbBt" type="checkbox"> Bluetooth</span>
+        <span class="chk"><input id="sbAlarm" type="checkbox"> Sveglia</span>
+        <span class="chk"><input id="sbDnd" type="checkbox"> Non disturbare</span>
+      </div>
+    </div>
+
+    <div class="grp">
+      <label>Icone · destra</label>
+      <span class="chk"><input id="sbWifi" type="checkbox" checked> Wi‑Fi (con segnale e batteria)</span>
+    </div>
+
+    <div class="grp">
+      <label>Sfondo barra</label>
+      <div class="crow">
+        <select id="sbBgMode">
+          <option value="auto">Auto (campiona dallo screenshot)</option>
+          <option value="light">Chiaro</option>
+          <option value="dark">Scuro</option>
+          <option value="manual">Manuale</option>
+        </select>
+        <input id="sbBg" type="color" value="#ffffff">
+      </div>
+      <div id="sbarBgInfo"><i></i><span>—</span></div>
+    </div>
+
+    <div class="grp">
+      <label>Altezza barra</label>
+      <div class="srow"><input id="sbH" type="range" min="30" max="120" value="62"><output id="sbHO">6.2%</output></div>
+    </div>
+
+    <div class="grp">
+      <div class="crow">
+        <button class="btn ghost mini" id="sbBoth">Applica a entrambi</button>
+        <button class="btn ghost mini" id="sbReset">Reset status bar</button>
+      </div>
+    </div>
+
+    <div class="hint">La barra copre la fascia alta dello screenshot cancellando icone, notifiche e orario reali. Le icone sono proporzionate alla larghezza del display e la larghezza viene verificata sul rendering reale: niente tagli né sovrapposizioni all’island. Bluetooth, sveglia e Non disturbare stanno a sinistra accanto all’orario, come su Android. Disponibile su telefono e tablet.</div>
   </details>
 
   <details open>
@@ -1265,6 +1364,7 @@
             <div class="screen">
               <img id="imgB" hidden draggable="false">
               <div class="ph" id="phB"></div>
+              <div class="devsbar" id="sbarB"></div>
               <div class="devisland"></div>
               <div class="devglass"></div>
               <div class="devshine"></div>
@@ -1302,6 +1402,7 @@
             <div class="screen">
               <img id="imgA" hidden draggable="false">
               <div class="ph" id="phA"></div>
+              <div class="devsbar" id="sbarA"></div>
               <div class="devisland"></div>
               <div class="devglass"></div>
               <div class="devshine"></div>
@@ -1547,6 +1648,9 @@ const PRESETS={
 const LSKEY='pwaPromoKit.combos.v1';
 const emptyTxt=()=>({l1:'',l2:'',sub:'',pills:'',badge:''});
 
+const SBAR_DEF={on:true,style:'ios',time:'10:10',batt:70,pct:true,charge:false,signal:3,
+                wifi:true,bt:false,alarm:false,dnd:false,bgMode:'auto',bg:'#ffffff',h:62};
+
 /* ============================================================
    STATO
    ============================================================ */
@@ -1561,6 +1665,7 @@ const state={
   dev:{a:'phone',b:'phone',scale:100,tilt:0,url:'soundscript.pages.dev',layout:'auto',gap:28,
        look:'rich',tone:'graphite',bezel:32,glass:45,shadow:70,island:true,btns:true,ground:true},
   bg:{kind:'blob',int:70,scale:100,ang:135},
+  sbar:{a:{...SBAR_DEF},b:{...SBAR_DEF}},
   stickers:[],
   free:{on:false,snap:true,guides:true,grid:false,snapPx:8,gridPx:40,maps:{}}
 };
@@ -1568,6 +1673,7 @@ const state={
 const $=id=>document.getElementById(id);
 const stage=$('stage'),viewport=$('viewport');
 const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const clampN=(v,a,b)=>Math.min(b,Math.max(a,v));
 
 /* ============================================================
    COLORE
@@ -1923,11 +2029,9 @@ function buildSelects(){
   buildGalRows();
 }
 
-/* Posizionamento screenshot in pixel reali: cover × zoom, poi pan sull'asse
-   che ha overflow. Con zoom>100 c'è sempre overflow → lo slider posizione scorre. */
 function syncPhone(img,ph,idx,crop,zoom){
   const s=state.shots[idx];
-  if(!s){img.hidden=true;ph.style.display='flex';return;}
+  if(!s){img.hidden=true;ph.style.display='flex';applyStatusBars();return;}
   img.hidden=false;ph.style.display='none';
   if(img.getAttribute('src')!==s.url)img.src=s.url;
   const scr=img.parentElement;
@@ -1945,6 +2049,7 @@ function syncPhone(img,ph,idx,crop,zoom){
     img.style.height=dh+'px';
     img.style.left=tx+'px';
     img.style.top=ty+'px';
+    applyStatusBars();
   };
   if(img.naturalWidth)place();else img.onload=place;
 }
@@ -2033,9 +2138,7 @@ function render(){
   $('phB').innerHTML=t.phB;
   $('phoneB').style.display=$('showB').checked?'':'none';
 
-  syncPhone($('imgA'),$('phA'),state.a,+$('cropA').value,state.zoomA);
-  syncPhone($('imgB'),$('phB'),state.b,+$('cropB').value,state.zoomB);
-
+  refreshShots();
   renderGallery();
   fit();
 }
@@ -2044,7 +2147,7 @@ function render(){
    RESET GLOBALE
    ============================================================ */
 $('btnResetAll').onclick=()=>{
-  if(!confirm('Resettare tutto allo stato iniziale?\n\nVengono cancellati: screenshot caricati, testi, palette, stile, logo, sticker e QR, fondo, device e resa, layout libero, auto-fit, lingua e formato.\n\nI preset salvati (sezione «Preset salvati») vengono mantenuti.'))return;
+  if(!confirm('Resettare tutto allo stato iniziale?\n\nVengono cancellati: screenshot caricati, testi, palette, stile, logo, sticker e QR, fondo, device, resa e status bar, layout libero, auto-fit, lingua e formato.\n\nI preset salvati (sezione «Preset salvati») vengono mantenuti.'))return;
   state.lang='it';state.format='hero';state.style='editorial';state.brand='soundscript';
   state.shots=[];state.a=0;state.b=0;
   state.zoomA=112;state.zoomB=112;
@@ -2057,6 +2160,7 @@ $('btnResetAll').onclick=()=>{
   state.fit={...FIT_DEF};
   state.dev={...DEV_DEF};
   state.bg={...BG_DEF};
+  state.sbar={a:{...SBAR_DEF},b:{...SBAR_DEF}};
   state.free={...FREE_DEF,maps:{}};freeSel=null;freeHover=null;
   $('langIt').classList.add('on');$('langEn').classList.remove('on');
   $('format').value='hero';$('styleSel').value='editorial';$('brandSel').value='soundscript';
@@ -2067,7 +2171,7 @@ $('btnResetAll').onclick=()=>{
   $('cropA').value=0;$('cropB').value=0;$('target').value='a1';
   $('pxRatio').value='1';
   applyPalette();syncTextInputs();buildSelects();
-  syncFitUI();syncDevUI();buildStkList();syncStkUI();syncFreeUI();syncShotUI();
+  syncFitUI();syncDevUI();buildStkList();syncStkUI();syncFreeUI();syncShotUI();syncSbarUI();
   render();
   $('status').textContent='Reset completo ✓';
 };
@@ -2119,6 +2223,7 @@ $('files').onchange=e=>{
       if(++n===files.length){
         state.a=state.shots.length-1;
         state.b=Math.max(0,state.shots.length-2);
+        sbCache.clear();
         buildSelects();render();
         $('status').textContent=state.shots.length+' screenshot caricati ✓';
       }
@@ -2967,6 +3072,7 @@ async function batchExport(){
       files.push({name:'manifest.json',data:new TextEncoder().encode(JSON.stringify({
         app:'pwa-promo-kit',kind:'batch',name:$('w1').value+$('w2').value,brand:state.brand,style:state.style,
         palette:state.pal,langs,formats:fmts,pixelRatio:pr,deviceLook:state.dev.look,bezel:state.dev.bezel,
+        statusBar:{a:state.sbar.a,b:state.sbar.b},
         generatedAt:new Date().toISOString(),files:names
       },null,2))});
       const a=document.createElement('a');
@@ -3045,6 +3151,241 @@ function applyLook(){
   stage.style.setProperty('--dgl',(((d.glass==null?45:d.glass)/100)*.95).toFixed(3));
   stage.style.setProperty('--dsh',((d.shadow==null?70:d.shadow)/100).toFixed(3));
 }
+
+/* ============================================================
+   STATUS BAR FITTIZIA
+   ============================================================ */
+let sbarTarget='a';
+const sbCache=new Map();
+const sbLast={a:null,b:null};
+
+function sbCfg(k){
+  state.sbar=state.sbar||{a:{...SBAR_DEF},b:{...SBAR_DEF}};
+  state.sbar[k]=state.sbar[k]||{...SBAR_DEF};
+  return state.sbar[k];
+}
+
+function sbSample(img,scr,barH,idx){
+  if(!img||img.hidden||!img.naturalWidth||!scr)return null;
+  const dw=parseFloat(img.style.width)||0,dh=parseFloat(img.style.height)||0;
+  const tx=parseFloat(img.style.left)||0,ty=parseFloat(img.style.top)||0;
+  const bw=scr.clientWidth,bh=scr.clientHeight;
+  if(!dw||!dh||!bw||!bh)return null;
+  const key=idx+':'+Math.round(dw)+':'+Math.round(dh)+':'+Math.round(tx)+':'+Math.round(ty)+':'+barH;
+  if(sbCache.has(key))return sbCache.get(key);
+  const sc=dw/img.naturalWidth;
+  const sx=clampN(-tx/sc,0,img.naturalWidth-1);
+  const sy=clampN(-ty/sc,0,img.naturalHeight-1);
+  const sw=clampN(bw/sc,1,img.naturalWidth-sx);
+  const sh=clampN(barH/sc,1,img.naturalHeight-sy);
+  let hex=null;
+  try{
+    const cw=48,ch=8;
+    const cv=document.createElement('canvas');
+    cv.width=cw;cv.height=ch;
+    const cx=cv.getContext('2d',{willReadFrequently:true});
+    cx.drawImage(img,sx,sy,sw,sh,0,0,cw,ch);
+    const d=cx.getImageData(0,0,cw,ch).data;
+    const bins=new Map();
+    for(let i=0;i<d.length;i+=4){
+      if(d[i+3]<200)continue;
+      const k=((d[i]>>4)<<8)|((d[i+1]>>4)<<4)|(d[i+2]>>4);
+      let b=bins.get(k);
+      if(!b){b={n:0,r:0,g:0,bl:0};bins.set(k,b);}
+      b.n++;b.r+=d[i];b.g+=d[i+1];b.bl+=d[i+2];
+    }
+    let best=null;
+    bins.forEach(b=>{if(!best||b.n>best.n)best=b;});
+    if(best){
+      const t=v=>Math.round(v/best.n).toString(16).padStart(2,'0');
+      hex='#'+t(best.r)+t(best.g)+t(best.bl);
+    }
+  }catch(e){hex=null;}
+  if(sbCache.size>80)sbCache.clear();
+  sbCache.set(key,hex);
+  return hex;
+}
+
+function sbInkFor(bg){
+  return qaRatio('#0b0d12',bg)>=qaRatio('#ffffff',bg)?'#0b0d12':'#ffffff';
+}
+
+function sbIcoSignal(n,h){
+  let r='';
+  for(let i=0;i<4;i++){
+    const bh=3+i*3;
+    r+=`<rect x="${(i*4.6).toFixed(1)}" y="${12-bh}" width="3.2" height="${bh}" rx="1" fill="currentColor" opacity="${i<n?1:.28}"/>`;
+  }
+  return `<svg class="sbi" viewBox="0 0 18 12" width="${(h*1.35).toFixed(1)}" height="${h}" xmlns="http://www.w3.org/2000/svg">${r}</svg>`;
+}
+
+function sbIcoWifi(h){
+  return `<svg class="sbi" viewBox="0 0 16 13" width="${(h*1.15).toFixed(1)}" height="${h}" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M0.7 4.5Q8 -1.3 15.3 4.5"/><path d="M3.3 7.2Q8 3.1 12.7 7.2"/><path d="M5.9 9.8Q8 7.7 10.1 9.8"/><circle cx="8" cy="11.6" r=".95" fill="currentColor" stroke="none"/></svg>`;
+}
+
+function sbIcoBatt(pct,h,charge,ink){
+  const fill=charge?'#30d158':(pct<=20?'#ff453a':ink);
+  const inner=Math.max(0,18.2*clampN(pct,0,100)/100);
+  return `<svg class="sbi" viewBox="0 0 26 12" width="${(h*1.95).toFixed(1)}" height="${h}" xmlns="http://www.w3.org/2000/svg">
+    <rect x=".8" y=".8" width="21.4" height="10.4" rx="3.1" fill="none" stroke="currentColor" stroke-opacity=".42" stroke-width="1.4"/>
+    <rect x="23.5" y="4" width="1.9" height="4" rx=".95" fill="currentColor" opacity=".42"/>
+    <rect x="2.5" y="2.5" width="${inner.toFixed(2)}" height="7" rx="1.9" fill="${fill}"/></svg>`;
+}
+
+function sbIcoBolt(h){
+  return `<svg class="sbi" viewBox="0 0 8 13" width="${(h*.6).toFixed(1)}" height="${h}" xmlns="http://www.w3.org/2000/svg">
+    <path d="M4.9 0 0.6 7.1h2.7L2.6 13 7.4 5.4H4.3z" fill="currentColor"/></svg>`;
+}
+
+function sbIcoBt(h){
+  return `<svg class="sbi" viewBox="0 0 10 14" width="${(h*.7).toFixed(1)}" height="${h}" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M5 1.2v11.6M5 1.2 8.4 4.4 2.2 9.4M5 12.8 8.4 9.6 2.2 4.6"/></svg>`;
+}
+
+function sbIcoAlarm(h){
+  return `<svg class="sbi" viewBox="0 0 14 14" width="${h}" height="${h}" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+    <circle cx="7" cy="7.6" r="4.6"/><path d="M7 5.2v2.6l1.8 1.1"/><path d="M1.6 2.6 3.6 1M12.4 2.6 10.4 1"/></svg>`;
+}
+
+function sbIcoDnd(h){
+  return `<svg class="sbi" viewBox="0 0 14 14" width="${h}" height="${h}" xmlns="http://www.w3.org/2000/svg">
+    <path d="M12.4 8.9A5.9 5.9 0 0 1 5.1 1.6a5.9 5.9 0 1 0 7.3 7.3z" fill="currentColor"/></svg>`;
+}
+
+function sbMarkup(cfg,m,ink){
+  const ih=m.ih,pSize=m.pSize;
+  const pctTxt=cfg.pct?`<span class="sb-pct" style="font-size:${pSize}px">${clampN(cfg.batt,0,100)}%</span>`:'';
+  const batt=sbIcoBatt(cfg.batt,ih,cfg.charge,ink);
+  const bolt=cfg.charge?sbIcoBolt(ih):'';
+  const sig=sbIcoSignal(clampN(cfg.signal,0,4),ih);
+  const wifi=cfg.wifi?sbIcoWifi(ih):'';
+  const extra=(cfg.dnd?sbIcoDnd(ih):'')+(cfg.alarm?sbIcoAlarm(ih):'')+(cfg.bt?sbIcoBt(ih):'');
+  const time=`<span class="sb-t" style="font-size:${m.tSize}px">${esc(cfg.time||'')}</span>`;
+  const left=time+extra;
+  const right=cfg.style==='ios'
+    ? sig+wifi+pctTxt+batt+bolt
+    : wifi+sig+batt+pctTxt+bolt;
+  return {left,right};
+}
+
+function applyStatusBars(){
+  const pairs=[['a','phoneA','sbarA','imgA'],['b','phoneB','sbarB','imgB']];
+  pairs.forEach(([k,pid,sid,iid])=>{
+    const el=$(pid),bar=$(sid);
+    if(!el||!bar)return;
+    const cfg=sbCfg(k);
+    const kind=el.dataset.dev||'phone';
+    const scr=el.querySelector('.screen');
+    const ok=cfg.on&&(kind==='phone'||kind==='tablet')&&el.offsetParent&&scr&&scr.clientWidth>0;
+    if(!ok){bar.style.display='none';sbLast[k]=null;return;}
+
+    const sw=scr.clientWidth,sh=scr.clientHeight;
+    const barH=Math.max(11,Math.round(sh*clampN(cfg.h,30,120)/1000));
+    const img=$(iid);
+    let bg=null;
+    if(cfg.bgMode==='auto')bg=sbSample(img,scr,barH,k==='a'?state.a:state.b)||'#f3f5fa';
+    else if(cfg.bgMode==='light')bg='#ffffff';
+    else if(cfg.bgMode==='dark')bg='#0b0d12';
+    else bg=cfg.bg||'#ffffff';
+    const ink=sbInkFor(bg);
+    sbLast[k]={bg,ink};
+
+    const ios=cfg.style!=='android';
+    const islandOn=(state.dev.look||'rich')==='rich'&&state.dev.island!==false&&kind==='phone';
+    const islandGap=islandOn?Math.round(sw*.30)+Math.round(sw*.025):0;
+    const pad=Math.round(sw*(ios?.042:.034));
+
+    let ih=clampN(Math.round(sw*.042),6,Math.max(6,Math.round(barH*.46)));
+    let tSize=clampN(Math.round(sw*.046),7,Math.max(7,Math.round(barH*.50)));
+    let pSize=Math.max(5,Math.round(ih*.95));
+    let gap=Math.max(2,Math.round(ih*.38));
+
+    bar.style.display='flex';
+    bar.style.height=barH+'px';
+    bar.style.background=bg;
+    bar.style.color=ink;
+    bar.style.paddingLeft=pad+'px';
+    bar.style.paddingRight=pad+'px';
+
+    const budget=sw-pad*2-islandGap;
+    for(let it=0;it<8;it++){
+      const m=sbMarkup(cfg,{ih,tSize,pSize},ink);
+      bar.innerHTML=`<span class="sb-l" style="gap:${gap}px">${m.left}</span>`+
+                    `<span class="sb-c" style="min-width:${islandGap}px"></span>`+
+                    `<span class="sb-r" style="gap:${gap}px">${m.right}</span>`;
+      const L=bar.querySelector('.sb-l'),R=bar.querySelector('.sb-r');
+      const used=(L?L.offsetWidth:0)+(R?R.offsetWidth:0);
+      if(used<=budget-1)break;
+      if(gap>2)gap--;
+      else if(ih>5){ih--;pSize=Math.max(4,pSize-1);}
+      else if(tSize>6)tSize--;
+      else break;
+    }
+  });
+  const info=$('sbarBgInfo'),cur=sbLast[sbarTarget];
+  if(info){
+    const sw=info.querySelector('i'),tx=info.querySelector('span');
+    if(cur){sw.style.background=cur.bg;tx.textContent=cur.bg+' · ink '+cur.ink;}
+    else{sw.style.background='transparent';tx.textContent='barra non attiva su questo device';}
+  }
+}
+
+function syncSbarUI(){
+  const c=sbCfg(sbarTarget);
+  document.querySelectorAll('#sbarTarget [data-sbt]').forEach(b=>b.classList.toggle('on',b.dataset.sbt===sbarTarget));
+  $('sbOn').checked=c.on!==false;
+  $('sbStyle').value=c.style||'ios';
+  $('sbTime').value=c.time||'';
+  $('sbBatt').value=c.batt;$('sbBattO').value=c.batt+'%';
+  $('sbPct').checked=c.pct!==false;
+  $('sbCharge').checked=!!c.charge;
+  $('sbSignal').value=c.signal;$('sbSignalO').value=c.signal+'/4';
+  $('sbWifi').checked=c.wifi!==false;
+  $('sbBt').checked=!!c.bt;
+  $('sbAlarm').checked=!!c.alarm;
+  $('sbDnd').checked=!!c.dnd;
+  $('sbBgMode').value=c.bgMode||'auto';
+  $('sbBg').value=c.bg||'#ffffff';
+  $('sbBg').disabled=(c.bgMode||'auto')!=='manual';
+  $('sbH').value=c.h;$('sbHO').value=(c.h/10).toFixed(1)+'%';
+  const kind=(sbarTarget==='a'?state.dev.a:state.dev.b)||'phone';
+  const dis=(kind!=='phone'&&kind!=='tablet');
+  ['sbStyle','sbTime','sbBatt','sbPct','sbCharge','sbSignal','sbWifi','sbBt','sbAlarm','sbDnd','sbBgMode','sbH']
+    .forEach(id=>{$(id).disabled=dis;});
+}
+
+const sbSet=(fn)=>()=>{fn(sbCfg(sbarTarget));sbCache.clear();syncSbarUI();render();};
+
+document.querySelectorAll('#sbarTarget [data-sbt]').forEach(b=>b.onclick=()=>{
+  sbarTarget=b.dataset.sbt;syncSbarUI();applyStatusBars();
+});
+$('sbOn').onchange=sbSet(c=>{c.on=$('sbOn').checked;});
+$('sbStyle').onchange=sbSet(c=>{c.style=$('sbStyle').value;});
+$('sbTime').oninput=sbSet(c=>{c.time=$('sbTime').value;});
+$('sbT1010').onclick=sbSet(c=>{c.time='10:10';});
+$('sbT941').onclick=sbSet(c=>{c.time='9:41';});
+$('sbBatt').oninput=sbSet(c=>{c.batt=+$('sbBatt').value;});
+$('sbPct').onchange=sbSet(c=>{c.pct=$('sbPct').checked;});
+$('sbCharge').onchange=sbSet(c=>{c.charge=$('sbCharge').checked;});
+$('sbSignal').oninput=sbSet(c=>{c.signal=+$('sbSignal').value;});
+$('sbWifi').onchange=sbSet(c=>{c.wifi=$('sbWifi').checked;});
+$('sbBt').onchange=sbSet(c=>{c.bt=$('sbBt').checked;});
+$('sbAlarm').onchange=sbSet(c=>{c.alarm=$('sbAlarm').checked;});
+$('sbDnd').onchange=sbSet(c=>{c.dnd=$('sbDnd').checked;});
+$('sbBgMode').onchange=sbSet(c=>{c.bgMode=$('sbBgMode').value;});
+$('sbBg').oninput=sbSet(c=>{c.bg=$('sbBg').value;c.bgMode='manual';});
+$('sbH').oninput=sbSet(c=>{c.h=+$('sbH').value;});
+$('sbBoth').onclick=()=>{
+  const src=sbCfg(sbarTarget),other=sbarTarget==='a'?'b':'a';
+  state.sbar[other]={...src};
+  sbCache.clear();render();
+  $('status').textContent='Status bar applicata a entrambi i device ✓';
+};
+$('sbReset').onclick=()=>{
+  state.sbar[sbarTarget]={...SBAR_DEF};
+  sbCache.clear();syncSbarUI();render();
+  $('status').textContent='Status bar ripristinata ✓';
+};
 
 /* Metriche in pixel, proporzionate alla larghezza reale del device. */
 function applyDeviceMetrics(){
@@ -3141,6 +3482,7 @@ function applyDeviceMetrics(){
     }
   });
   refreshShots();
+  applyStatusBars();
 }
 
 function renderGround(){
@@ -3322,8 +3664,8 @@ $('bgKind').onchange=e=>{state.bg.kind=e.target.value;render();};
 $('bgInt').oninput=e=>{state.bg.int=+e.target.value;$('bgIntO').value=e.target.value+'%';render();};
 $('bgScale').oninput=e=>{state.bg.scale=+e.target.value;$('bgScaleO').value=e.target.value+'%';render();};
 $('bgAng').oninput=e=>{state.bg.ang=+e.target.value;$('bgAngO').value=e.target.value+'°';render();};
-$('devA').onchange=e=>{state.dev.a=e.target.value;render();};
-$('devB').onchange=e=>{state.dev.b=e.target.value;render();};
+$('devA').onchange=e=>{state.dev.a=e.target.value;syncSbarUI();render();};
+$('devB').onchange=e=>{state.dev.b=e.target.value;syncSbarUI();render();};
 $('devScale').oninput=e=>{state.dev.scale=+e.target.value;$('devScaleO').value=e.target.value+'%';render();};
 $('devTilt').oninput=e=>{state.dev.tilt=+e.target.value;$('devTiltO').value=e.target.value+'°';render();};
 $('devUrl').oninput=e=>{state.dev.url=e.target.value;render();};
@@ -3331,7 +3673,7 @@ $('devLayout').onchange=e=>{state.dev.layout=e.target.value;render();};
 $('devGap').oninput=e=>{state.dev.gap=+e.target.value;$('devGapO').value=e.target.value+'px';render();};
 $('devReset').onclick=()=>{
   state.dev={...DEV_DEF};state.bg={...BG_DEF};
-  syncDevUI();render();
+  syncDevUI();syncSbarUI();render();
   $('status').textContent='Fondo e device ripristinati ✓';
 };
 
@@ -4205,11 +4547,16 @@ applySnapshot=function(p){
   _applySnapshotC(p);
   state.free=state.free||{...FREE_DEF,maps:{}};
   if(!state.free.maps)state.free.maps={};
+  state.sbar=state.sbar||{a:{...SBAR_DEF},b:{...SBAR_DEF}};
+  state.sbar.a=state.sbar.a||{...SBAR_DEF};
+  state.sbar.b=state.sbar.b||{...SBAR_DEF};
+  sbCache.clear();
   freeSel=null;freeHover=null;
-  syncFreeUI();syncShotUI();
+  syncFreeUI();syncShotUI();syncSbarUI();
 };
 
 syncFreeUI();
+syncSbarUI();
 
 /* ============================================================
    AVVIO

@@ -1,5 +1,5 @@
 /* PWA Promo Kit · service worker — R0b */
-const VERSION = 'r0b-1';
+const VERSION = 'r0b-2';
 const CACHE = 'pwapk-' + VERSION;
 
 const CORE = [
@@ -7,7 +7,8 @@ const CORE = [
   '/styles/base.css', '/styles/themes.css', '/styles/stage.css', '/styles/responsive.css',
   '/js/core/color.js', '/js/core/qr.js', '/js/core/zip.js',
   '/js/data/i18n.js', '/js/data/brands.js',
-  '/js/responsive.js',
+    '/js/responsive.js',
+  '/fonts/fonts.css',
   '/manifest.webmanifest', '/favicon.svg'
 ];
 

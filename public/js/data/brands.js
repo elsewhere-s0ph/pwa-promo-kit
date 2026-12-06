@@ -1,4 +1,4 @@
-/* PWA Promo Kit · loghi brand + preset palette */
+/* PWA Promo Kit · loghi brand + preset palette (richiede i18n.js già caricato) */
 
 const svgUrl = s => 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(s);
 
@@ -8,19 +8,23 @@ const LOGO_REAIDING = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 
 
 const BRANDS = {
   soundscript: {
-    pal: { bg: '#f7f6fc', a1: '#4f46e5', a2: '#22d3ee' }, style: 'editorial', name: ['Sound', 'Script'], logo: null, dots: null,
-    txt: { it: {}, en: {} }, gal: 'GAL_SS'
+    pal: { bg: '#f7f6fc', a1: '#4f46e5', a2: '#22d3ee' }, style: 'editorial', name: ['Sound', 'Script'],
+    logo: null, dots: null, txt: { it: {}, en: {} }, gal: GAL_SS
   },
   colophon: {
-    pal: { bg: '#f8f2e7', a1: '#0e6e7e', a2: '#f2b84b' }, style: 'colophon', name: ['Colophon', ''], logo: LOGO_COLOPHON,
-    dots: ['#0e6e7e', '#a06a00', '#585c7d'],
+    pal: { bg: '#f8f2e7', a1: '#0e6e7e', a2: '#f2b84b' }, style: 'colophon', name: ['Colophon', ''],
+    logo: LOGO_COLOPHON, dots: ['#0e6e7e', '#a06a00', '#585c7d'],
     txt: {
-      it: { l1: 'Il tuo EPUB,', l2: 'più pulito.',
+      it: {
+        l1: 'Il tuo EPUB,', l2: 'più pulito.',
         sub: 'Editor EPUB interamente nel browser: metadati, tipografia, note, OCR e accessibilità. Nessun account, nessun upload.',
-        pills: ['Tutto client-side', 'Nessun upload', 'IT / EN'], badge: 'PWA · Gratis nel browser' },
-      en: { l1: 'Your EPUB,', l2: 'cleaner than ever.',
+        pills: ['Tutto client-side', 'Nessun upload', 'IT / EN'], badge: 'PWA · Gratis nel browser'
+      },
+      en: {
+        l1: 'Your EPUB,', l2: 'cleaner than ever.',
         sub: 'An EPUB editor that lives entirely in your browser: metadata, typography, notes, OCR and accessibility. No account, no upload.',
-        pills: ['Fully client-side', 'No upload', 'IT / EN'], badge: 'PWA · Free in your browser' }
+        pills: ['Fully client-side', 'No upload', 'IT / EN'], badge: 'PWA · Free in your browser'
+      }
     },
     gal: {
       it: [['Metadati', 'e copertina.'], ['Tipografia', 'come si deve.'], ['OCR', 'e scansioni.'], ['Note', 'rimandate.'],
@@ -30,15 +34,19 @@ const BRANDS = {
     }
   },
   reaiding: {
-    pal: { bg: '#f5fafa', a1: '#00686c', a2: '#944d00' }, style: 'reaiding', name: ['reAIding', ' companion'], logo: LOGO_REAIDING,
-    dots: ['#00686c', '#944d00', '#466468'],
+    pal: { bg: '#f5fafa', a1: '#00686c', a2: '#944d00' }, style: 'reaiding', name: ['reAIding', ' companion'],
+    logo: LOGO_REAIDING, dots: ['#00686c', '#944d00', '#466468'],
     txt: {
-      it: { l1: 'Un'AI che sa', l2: 'fermarsi in tempo.',
-        sub: 'Compagno di lettura con Spoiler Shield: l'AI vede solo i capitoli che hai letto. Tua chiave o modello locale, tutto sul dispositivo.',
-        pills: ['Spoiler Shield', 'BYOK + locale', 'IT / EN'], badge: 'PWA · Nessuno spoiler' },
-      en: { l1: 'An AI that knows', l2: 'when to stop.',
+      it: {
+        l1: 'Un’AI che sa', l2: 'fermarsi in tempo.',
+        sub: 'Compagno di lettura con Spoiler Shield: l’AI vede solo i capitoli che hai letto. Tua chiave o modello locale, tutto sul dispositivo.',
+        pills: ['Spoiler Shield', 'BYOK + locale', 'IT / EN'], badge: 'PWA · Nessuno spoiler'
+      },
+      en: {
+        l1: 'An AI that knows', l2: 'when to stop.',
         sub: 'A reading companion with a Spoiler Shield: the AI only sees chapters you have read. Your key or a local model, all on device.',
-        pills: ['Spoiler Shield', 'BYOK + local', 'IT / EN'], badge: 'PWA · No spoilers' }
+        pills: ['Spoiler Shield', 'BYOK + local', 'IT / EN'], badge: 'PWA · No spoilers'
+      }
     },
     gal: {
       it: [['Spoiler', 'Shield.'], ['La tua chiave,', 'le tue regole.'], ['Modello', 'sul telefono.'], ['Il libro', 'è tuo.'],
@@ -48,34 +56,55 @@ const BRANDS = {
     }
   },
   provianty: {
-    pal: { bg: '#f3ead9', a1: '#166534', a2: '#f59e0b' }, style: 'editorial', name: ['Provianty', ''], logo: null, dots: null,
+    pal: { bg: '#f3ead9', a1: '#166534', a2: '#f59e0b' }, style: 'editorial', name: ['Provianty', ''],
+    logo: null, dots: null,
     txt: {
-      it: { l1: 'Cosa scade', l2: 'per primo?', sub: 'Traccia le scadenze e ricevi avvisi quando un cibo in dispensa viene richiamato.',
-        pills: ['Avvisi scadenza', 'Richiami alimentari', 'EN'], badge: 'GET IT ON Google Play' },
-      en: { l1: 'What expires', l2: 'next?', sub: 'Track expiry dates and get alerts when food in your kitchen is recalled.',
-        pills: ['Expiry alerts', 'Recall notices', 'EN'], badge: 'GET IT ON Google Play' }
+      it: {
+        l1: 'Cosa scade', l2: 'per primo?',
+        sub: 'Traccia le scadenze e ricevi avvisi quando un cibo in dispensa viene richiamato.',
+        pills: ['Avvisi scadenza', 'Richiami alimentari', 'EN'], badge: 'GET IT ON Google Play'
+      },
+      en: {
+        l1: 'What expires', l2: 'next?',
+        sub: 'Track expiry dates and get alerts when food in your kitchen is recalled.',
+        pills: ['Expiry alerts', 'Recall notices', 'EN'], badge: 'GET IT ON Google Play'
+      }
     },
-    gal: 'GAL_SS'
+    gal: GAL_SS
   },
   melodiam: {
-    pal: { bg: '#faf3e7', a1: '#ea580c', a2: '#7c3aed' }, style: 'pop', name: ['Melodiam', ''], logo: null, dots: null,
+    pal: { bg: '#faf3e7', a1: '#ea580c', a2: '#7c3aed' }, style: 'pop', name: ['Melodiam', ''],
+    logo: null, dots: null,
     txt: {
-      it: { l1: 'La tua musica.', l2: 'A modo tuo.', sub: 'Ogni brano pronto offline, mix e temi personalizzabili.',
-        pills: ['Libreria offline', 'Sleep timer', 'Temi'], badge: 'GET IT ON Google Play' },
-      en: { l1: 'Your music.', l2: 'Your way.', sub: 'Every track ready offline, with mixes and customizable themes.',
-        pills: ['Offline library', 'Sleep timer', 'Themes'], badge: 'GET IT ON Google Play' }
+      it: {
+        l1: 'La tua musica.', l2: 'A modo tuo.',
+        sub: 'Ogni brano pronto offline, mix e temi personalizzabili.',
+        pills: ['Libreria offline', 'Sleep timer', 'Temi'], badge: 'GET IT ON Google Play'
+      },
+      en: {
+        l1: 'Your music.', l2: 'Your way.',
+        sub: 'Every track ready offline, with mixes and customizable themes.',
+        pills: ['Offline library', 'Sleep timer', 'Themes'], badge: 'GET IT ON Google Play'
+      }
     },
-    gal: 'GAL_SS'
+    gal: GAL_SS
   },
   scanship: {
-    pal: { bg: '#171a21', a1: '#f97316', a2: '#ef4444' }, style: 'tech', name: ['ScanShip', ''], logo: null, dots: null,
+    pal: { bg: '#171a21', a1: '#f97316', a2: '#ef4444' }, style: 'tech', name: ['ScanShip', ''],
+    logo: null, dots: null,
     txt: {
-      it: { l1: 'Scansiona, imballa', l2: 'e spedisci.', sub: 'Packing list, inventario scatole, PDF UPU CN22 e Balikbayan.',
-        pills: ['Barcode scanner', 'CN22 & Balikbayan', 'Excel & PDF'], badge: 'GET IT ON Google Play' },
-      en: { l1: 'Scan, Pack', l2: '& Ship.', sub: 'Packing lists, box inventory, UPU CN22 & Balikbayan PDFs.',
-        pills: ['Barcode scanner', 'CN22 & Balikbayan', 'Excel & PDF'], badge: 'GET IT ON Google Play' }
+      it: {
+        l1: 'Scansiona, imballa', l2: 'e spedisci.',
+        sub: 'Packing list, inventario scatole, PDF UPU CN22 e Balikbayan.',
+        pills: ['Barcode scanner', 'CN22 & Balikbayan', 'Excel & PDF'], badge: 'GET IT ON Google Play'
+      },
+      en: {
+        l1: 'Scan, Pack', l2: '& Ship.',
+        sub: 'Packing lists, box inventory, UPU CN22 & Balikbayan PDFs.',
+        pills: ['Barcode scanner', 'CN22 & Balikbayan', 'Excel & PDF'], badge: 'GET IT ON Google Play'
+      }
     },
-    gal: 'GAL_SS'
+    gal: GAL_SS
   }
 };
 

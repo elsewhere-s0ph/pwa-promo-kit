@@ -877,6 +877,7 @@ async function buildFontEmbedFrom(cssUrl){
 }
 
 const fontEmbedReady=(async()=>{
+  let lastErr=null;
   for(const src of [FONT_LOCAL_CSS,FONT_REMOTE_CSS]){
     try{
       const cssOut=await buildFontEmbedFrom(src);
@@ -884,8 +885,9 @@ const fontEmbedReady=(async()=>{
       await document.fonts.ready;
       $('status').textContent='Font incorporati ✓';
       return cssOut;
-    }catch(e){ /* fallback silenzioso */ }
+    }catch(e){ lastErr=e; }
   }
+  if(lastErr)console.warn('Embed font non riuscito (uso i <link> CSS):',lastErr.message);
   return null;
 })();
 

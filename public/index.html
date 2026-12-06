@@ -891,8 +891,8 @@ const libReady=(()=>new Promise(res=>{
     if(i>=urls.length) return res(false);
     const s=document.createElement('script');
     s.src=urls[i++];
-    s.onload=()=>res(!!window.htmlToImage);
-    s.onerror=next;
+    s.onload=()=>{ if(window.htmlToImage) res(true); else next(); };
+s.onerror=next;
     document.head.appendChild(s);
   };
   next();

@@ -887,7 +887,9 @@ const fontEmbedReady=(async()=>{
   for(const src of [FONT_LOCAL_CSS,FONT_REMOTE_CSS]){
     try{
       const cssOut=await buildFontEmbedFrom(src);
-      $('embFonts').textContent=cssOut;
+const miss=FONT_NEED.filter(f=>!cssOut.includes(f));
+if(miss.length) throw new Error('famiglie mancanti: '+miss.join(', '));
+$('embFonts').textContent=cssOut;
       await document.fonts.ready;
       $('status').textContent='Font incorporati ✓';
       return cssOut;

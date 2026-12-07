@@ -1,4 +1,4 @@
-/* PWA Promo Kit · export batch multi-formato multi-lingua */
+/* PWA Promo Kit · export batch multi-formato multi-lingua (IT/EN) */
 
 let batchCancel=false,batchRunning=false;
 
@@ -41,6 +41,7 @@ async function batchExport(){
     blog('Carico libreria e font…');
     if(!await libReady)throw new Error('libreria export non raggiungibile');
     const fcss=await fontEmbedReady;
+    const embCss=(fcss||'')+bfEmbedCSS();
     await document.fonts.ready;
     try{
       await Promise.all([
@@ -49,7 +50,8 @@ async function batchExport(){
         document.fonts.load('800 100px Inter'),
         document.fonts.load('400 100px "Charis SIL"'),
         document.fonts.load('800 100px Archivo'),
-        document.fonts.load('700 100px "JetBrains Mono"')
+        document.fonts.load('700 100px "JetBrains Mono"'),
+        document.fonts.load('400 100px BrandCustom')
       ]);
     }catch{}
 
@@ -70,7 +72,7 @@ async function batchExport(){
       syncTextInputs();buildGalRows();render();
       await waitImgs();
 
-      const opts={width:D.w,height:D.h,pixelRatio:pr,...(fcss?{fontEmbedCSS:fcss}:{}),filter:keepNode};
+      const opts={width:D.w,height:D.h,pixelRatio:pr,...(embCss?{fontEmbedCSS:embCss}:{}),filter:keepNode};
       const name=slug+'-'+f+'-'+l+(pr>1?'@'+pr+'x':'')+'.png';
 
       try{
@@ -102,7 +104,7 @@ async function batchExport(){
       files.push({name:'manifest.json',data:new TextEncoder().encode(JSON.stringify({
         app:'pwa-promo-kit',kind:'batch',name:$('w1').value+$('w2').value,brand:state.brand,style:state.style,
         palette:state.pal,langs,formats:fmts,pixelRatio:pr,deviceLook:state.dev.look,bezel:state.dev.bezel,
-        statusBar:{a:state.sbar.a,b:state.sbar.b},
+        statusBar:{a:state.sbar.a,b:state.sbar.b},brandFont:!!(state.font&&state.font.css),
         generatedAt:new Date().toISOString(),files:names
       },null,2))});
       const a=document.createElement('a');

@@ -54,7 +54,7 @@ function hlContrastRow(){
   if(!bg) return null;
   let fg=qaVar('--head'),back=bg;
   if(m==='marker') back=mixHex(bg,col,.42);
-  else if(m==='ink'||m==='grad'||m==='underline') fg=(m==='underline')?fg:col;
+  else if(m==='ink'||m==='grad') fg=col;
   if(!fg||!back) return null;
   const r=qaRatio(fg,back),need=3;
   const sev=r>=need?'ok':r>=need*.7?'warn':'fail';
@@ -63,6 +63,7 @@ function hlContrastRow(){
 }
 
 function syncHlUI(){
+  if(!$('hlOn')) return;
   const c=hlCfg();
   $('hlOn').checked=!!c.on;
   $('hlLine').value=String(c.line==null?2:c.line);
@@ -74,14 +75,18 @@ function syncHlUI(){
   $('hlHex').value=c.hex||'#22d3ee';
   $('hlHex').disabled=(c.color||'auto')!=='manual';
   const dis=(state.format==='gallery'||state.format==='icon');
-  ['hlOn','hlLine','hlMode','hlFrag','hlWeight','hlColor','hlHex'].forEach(id=>{$(id).disabled=dis;});
+  ['hlOn','hlLine','hlMode','hlFrag','hlWeight','hlColor','hlHex'].forEach(id=>{
+    const el=$(id); if(el) el.disabled=dis;
+  });
 }
 
-const hlSet=(fn)=>()=>{fn(hlCfg());syncHlUI();render();};
-$('hlOn').onchange=hlSet(c=>{c.on=$('hlOn').checked;});
-$('hlLine').onchange=hlSet(c=>{c.line=+$('hlLine').value;});
-$('hlMode').onchange=hlSet(c=>{c.mode=$('hlMode').value;});
-$('hlFrag').oninput=hlSet(c=>{c.frag=$('hlFrag').value;});
-$('hlWeight').oninput=hlSet(c=>{c.weight=+$('hlWeight').value;});
-$('hlColor').onchange=hlSet(c=>{c.color=$('hlColor').value;});
-$('hlHex').oninput=hlSet(c=>{c.hex=$('hlHex').value;c.color='manual';});
+if($('hlOn')){
+  const hlSet=(fn)=>()=>{fn(hlCfg());syncHlUI();render();};
+  $('hlOn').onchange=hlSet(c=>{c.on=$('hlOn').checked;});
+  $('hlLine').onchange=hlSet(c=>{c.line=+$('hlLine').value;});
+  $('hlMode').onchange=hlSet(c=>{c.mode=$('hlMode').value;});
+  $('hlFrag').oninput=hlSet(c=>{c.frag=$('hlFrag').value;});
+  $('hlWeight').oninput=hlSet(c=>{c.weight=+$('hlWeight').value;});
+  $('hlColor').onchange=hlSet(c=>{c.color=$('hlColor').value;});
+  $('hlHex').oninput=hlSet(c=>{c.hex=$('hlHex').value;c.color='manual';});
+}

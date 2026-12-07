@@ -15,8 +15,8 @@ function renderBase(){
   $('logoImg').style.display=(showL&&state.logo)?'':'none';
   if(state.logo)$('logoImg').src=state.logo;
 
-  $('h1a').textContent=tx.l1||t.h1a;
-  $('h1b').textContent=tx.l2||t.h1b;
+  $('h1a').innerHTML=hlWrap(tx.l1||t.h1a,1);
+  $('h1b').innerHTML=hlWrap(tx.l2||t.h1b,2);
   $('sub').textContent=tx.sub||t.sub;
 
   const arr=Array.isArray(tx.pills)?tx.pills:(tx.pills?String(tx.pills).split(',').map(s=>s.trim()).filter(Boolean):t.pills);
@@ -44,7 +44,7 @@ function render(){ runPasses('render'); }
 
 /* ----- reset globale ----- */
 $('btnResetAll').onclick=()=>{
-  if(!confirm('Resettare tutto allo stato iniziale?\n\nVengono cancellati: screenshot caricati, testi, palette, stile, logo, sticker e QR, fondo, device, resa e status bar, layout libero, auto-fit, lingua e formato.\n\nI preset salvati (sezione «Preset salvati») vengono mantenuti.'))return;
+  if(!confirm('Resettare tutto allo stato iniziale?\n\nVengono cancellati: screenshot caricati, testi, palette, stile, logo, sticker e QR, fondo, device, resa e status bar, layout libero, scene, evidenziazione, auto-fit, lingua e formato.\n\nI preset salvati (sezione «Preset salvati») vengono mantenuti.'))return;
   state.lang='it';state.format='hero';state.style='editorial';state.brand='soundscript';
   state.shots=[];state.a=0;state.b=0;
   state.zoomA=112;state.zoomB=112;
@@ -58,6 +58,7 @@ $('btnResetAll').onclick=()=>{
   state.dev={...DEV_DEF};
   state.bg={...BG_DEF};
   state.sbar={a:{...SBAR_DEF},b:{...SBAR_DEF}};
+  state.hl={it:{...HL_DEF},en:{...HL_DEF}};
   state.free={...FREE_DEF,maps:{}};freeSel=null;freeHover=null;
   $('langIt').classList.add('on');$('langEn').classList.remove('on');
   $('format').value='hero';$('styleSel').value='editorial';$('brandSel').value='soundscript';
@@ -69,6 +70,7 @@ $('btnResetAll').onclick=()=>{
   $('pxRatio').value='1';
   applyPalette();syncTextInputs();buildSelects();
   syncFitUI();syncDevUI();buildStkList();syncStkUI();syncFreeUI();syncShotUI();syncSbarUI();
+  syncHlUI();syncCompUI();
   render();
   $('status').textContent='Reset completo ✓';
 };
@@ -98,6 +100,8 @@ registerPass('restore','dev-ui',()=>syncDevUI());
 registerPass('restore','stickers',()=>{
   state.stickers=state.stickers||[];stkSel=null;buildStkList();syncStkUI();
 });
+registerPass('restore','hl-ui',()=>syncHlUI());
+registerPass('restore','comp-ui',()=>syncCompUI());
 registerPass('restore','free',()=>{
   state.free=state.free||{...FREE_DEF,maps:{}};
   if(!state.free.maps)state.free.maps={};
@@ -121,6 +125,8 @@ buildStkList();
 syncStkUI();
 syncFreeUI();
 syncSbarUI();
+syncHlUI();
+syncCompUI();
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>render());
 
 try{

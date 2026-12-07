@@ -438,3 +438,6 @@ h1 .l2{font-family:var(--f-head2);font-style:italic;color:var(--head2)}
 
 /* ============ EVIDENZIAZIONE TITOLO ============ */
 .hl{box-decoration-break:clone;-webkit-box-decoration-break:clone}
+
+/* ============ EVIDENZIAZIONE TITOLO · fix inline ============ */
+h1 .hl{display:inline;white-space:inherit}

@@ -119,5 +119,8 @@ const PRESETS = {
   'reaiding-dark': { bg: '#0b1517', a1: '#5edade', a2: '#ffb869' },
   swiss: { bg: '#ffffff', a1: '#e2231a', a2: '#111111' },
   terminal: { bg: '#0b0f0c', a1: '#3ddc84', a2: '#7ee787' },
-  riso: { bg: '#f4efe4', a1: '#ff4858', a2: '#2f4bdd' }
+    riso: { bg: '#f4efe4', a1: '#ff4858', a2: '#2f4bdd' },
+  blueprint: { bg: '#10243e', a1: '#5ad0ff', a2: '#ffd166' },
+  clay: { bg: '#fff6f0', a1: '#e07a5f', a2: '#3d8f88' },
+  noir: { bg: '#0b0a08', a1: '#c8a24a', a2: '#efe9dc' }
 };

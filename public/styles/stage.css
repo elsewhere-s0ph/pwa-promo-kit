@@ -418,3 +418,20 @@ h1 .l2{font-family:var(--f-head2);font-style:italic;color:var(--head2)}
 #stage[data-format=story][data-style=swiss] h1{font-size:86px}
 #stage[data-format=story][data-style=terminal] h1{font-size:70px}
 #stage[data-format=story][data-style=riso] h1{font-size:88px}
+
+/* ============ TIPOGRAFIA PER FORMATO · STILI F ============ */
+#stage[data-format=hero][data-style=blueprint] h1{font-size:100px}
+#stage[data-format=hero][data-style=clay] h1{font-size:104px}
+#stage[data-format=hero][data-style=noir] h1{font-size:108px}
+#stage[data-format=square][data-style=blueprint] h1{font-size:70px}
+#stage[data-format=square][data-style=clay] h1{font-size:74px}
+#stage[data-format=square][data-style=noir] h1{font-size:76px}
+#stage[data-format=feature][data-style=blueprint] h1{font-size:54px}
+#stage[data-format=feature][data-style=clay] h1{font-size:58px}
+#stage[data-format=feature][data-style=noir] h1{font-size:58px}
+#stage[data-format=og][data-style=blueprint] h1{font-size:65px}
+#stage[data-format=og][data-style=clay] h1{font-size:68px}
+#stage[data-format=og][data-style=noir] h1{font-size:70px}
+#stage[data-format=story][data-style=blueprint] h1{font-size:86px}
+#stage[data-format=story][data-style=clay] h1{font-size:90px}
+#stage[data-format=story][data-style=noir] h1{font-size:92px}

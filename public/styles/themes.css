@@ -131,3 +131,71 @@
 #stage[data-style=riso] .sbadge{border-radius:0}
 #stage[data-style=riso] .phone{border:2px solid var(--a1);box-shadow:8px 8px 0 var(--a2)}
 #stage[data-style=riso] .phone::before{display:none}
+
+/* ============ STILE: BLUEPRINT ============ */
+#stage[data-style=blueprint]{--f-head:Archivo,Inter,system-ui,sans-serif;--f-head2:Archivo,Inter,system-ui,sans-serif;
+  --f-body:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;--f-word:Archivo,Inter,system-ui,sans-serif}
+#stage[data-style=blueprint] .blob{display:none}
+#stage[data-style=blueprint] .grain{display:none}
+#stage[data-style=blueprint] .single{background-image:
+  linear-gradient(var(--grid) 1px,transparent 1px),
+  linear-gradient(90deg,var(--grid) 1px,transparent 1px),
+  linear-gradient(var(--ring) 1px,transparent 1px),
+  linear-gradient(90deg,var(--ring) 1px,transparent 1px);
+  background-size:24px 24px,24px 24px,120px 120px,120px 120px}
+#stage[data-style=blueprint] .decor{display:block;border:1.5px dashed var(--a1);background:none;opacity:.55}
+#stage[data-style=blueprint] h1{font-weight:700;letter-spacing:-.02em;line-height:1.02;color:var(--ink)}
+#stage[data-style=blueprint] h1 .l2{font-style:normal;font-weight:700;color:var(--a1);
+  border-bottom:2px dashed var(--a1);padding-bottom:.06em}
+#stage[data-style=blueprint] .pill{border-radius:0;border:1px dashed var(--a1);background:transparent;box-shadow:none}
+#stage[data-style=blueprint] .pill .dot{border-radius:0;width:7px;height:7px}
+#stage[data-style=blueprint] .badge{border-radius:0;border:1px solid var(--a1);background:transparent;color:var(--a1)}
+#stage[data-style=blueprint] .badge::before{background:var(--a1)}
+#stage[data-style=blueprint] .sbadge{border-radius:0}
+#stage[data-style=blueprint] .phone{border:1px solid var(--a1);
+  box-shadow:0 0 0 1px var(--a1),0 24px 48px rgba(0,0,0,.45)}
+#stage[data-style=blueprint] .phone::before{display:none}
+#stage[data-style=blueprint] .foot{font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace}
+
+/* ============ STILE: CLAY / SOFT ============ */
+#stage[data-style=clay]{--f-head:Archivo,Inter,system-ui,sans-serif;--f-head2:Archivo,Inter,system-ui,sans-serif;
+  --f-body:Inter,system-ui,sans-serif;--f-word:Archivo,Inter,system-ui,sans-serif}
+#stage[data-style=clay] .grain{display:none}
+#stage[data-style=clay] .decor{display:none}
+#stage[data-style=clay] .single{background:
+  radial-gradient(80% 60% at 50% -10%,var(--washA),transparent 70%),
+  radial-gradient(70% 50% at 50% 115%,var(--washC),transparent 72%)}
+#stage[data-style=clay] .blob{box-shadow:inset -14px -18px 40px rgba(0,0,0,.10),inset 14px 16px 32px rgba(255,255,255,.55)}
+#stage[data-style=clay] h1{font-weight:800;letter-spacing:-.03em;line-height:1.0;color:var(--head)}
+#stage[data-style=clay] h1 .l2{font-style:normal;font-weight:800;color:var(--a2)}
+#stage[data-style=clay] .pill{border:0;background:var(--pillbg);
+  box-shadow:0 10px 24px var(--blob2),0 2px 6px rgba(0,0,0,.06)}
+#stage[data-style=clay] .badge{border:0;box-shadow:0 12px 28px var(--blob1)}
+#stage[data-style=clay] .sbadge{border-radius:22px;box-shadow:0 12px 28px rgba(0,0,0,.18)}
+#stage[data-style=clay] .phone{background:var(--pillbg);border:0;
+  box-shadow:14px 18px 40px var(--blob1),-8px -8px 24px rgba(255,255,255,.6)}
+#stage[data-style=clay] .phone::before{display:none}
+
+/* ============ STILE: NOIR / LUXURY ============ */
+#stage[data-style=noir]{--f-head:Fraunces,Georgia,serif;--f-head2:Fraunces,Georgia,serif;
+  --f-body:Inter,system-ui,sans-serif;--f-word:Fraunces,Georgia,serif}
+#stage[data-style=noir] .blob{display:none}
+#stage[data-style=noir] .grain{display:block;opacity:.35}
+#stage[data-style=noir] .single{background:
+  radial-gradient(120% 80% at 50% -10%,var(--washA),transparent 62%),
+  radial-gradient(90% 60% at 50% 118%,var(--washB),transparent 70%)}
+#stage[data-style=noir] .decor{display:block;border:0;border-radius:0;aspect-ratio:auto;height:0;
+  border-top:1px solid var(--a1);opacity:.5}
+#stage[data-style=noir] .d1{width:100%;left:0;right:auto;top:0}
+#stage[data-style=noir] .d2{width:100%;left:0;right:auto;top:auto;bottom:0}
+#stage[data-style=noir] h1{font-weight:600;letter-spacing:-.015em;line-height:1.02;color:var(--ink)}
+#stage[data-style=noir] h1 .l2{font-style:italic;font-weight:600;color:var(--a1)}
+#stage[data-style=noir] .sub{letter-spacing:.01em}
+#stage[data-style=noir] .pill{border-radius:0;border:1px solid var(--a1);background:transparent;box-shadow:none;
+  text-transform:uppercase;letter-spacing:.14em;font-weight:600}
+#stage[data-style=noir] .badge{border-radius:0;background:transparent;color:var(--a1);border:1px solid var(--a1)}
+#stage[data-style=noir] .badge::before{background:var(--a1)}
+#stage[data-style=noir] .sbadge{border-radius:0;background:#000;border:1px solid var(--a1)}
+#stage[data-style=noir] .phone{border:1px solid var(--a1);box-shadow:0 34px 70px rgba(0,0,0,.65)}
+#stage[data-style=noir] .phone::before{display:none}
+#stage[data-style=noir] .foot{letter-spacing:.08em;text-transform:uppercase}

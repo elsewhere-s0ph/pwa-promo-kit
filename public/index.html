@@ -191,28 +191,28 @@
     </div>
     <div class="grp"><label>Testo badge PWA</label><input id="tBadge" type="text" placeholder="default lingua"></div>
     <div class="grp">
-<label>Evidenziazione titolo</label>
-<span class="chk"><input id="hlOn" type="checkbox"> evidenzia un frammento</span>
-<div class="crow">
-<select id="hlLine"><option value="1">Riga 1</option><option value="2" selected>Riga 2</option></select>
-<select id="hlMode">
-<option value="auto">Auto (per stile)</option>
-<option value="marker">Marker</option>
-<option value="underline">Sottolineatura</option>
-<option value="box">Riquadro</option>
-<option value="ink">Colore pieno</option>
-<option value="grad">Gradiente</option>
-</select>
-</div>
-<input id="hlFrag" type="text" placeholder="parola o frammento da evidenziare">
-<div class="srow"><input id="hlWeight" type="range" min="10" max="80" value="40"><output id="hlWeightO">40</output></div>
-<div class="crow">
-<select id="hlColor"><option value="auto">Auto (accenti)</option><option value="manual">Manuale</option></select>
-<input id="hlHex" type="color" value="#22d3ee">
-</div>
-</div>
-<div class="grp">
-<label>Auto-fit tipografia</label>
+      <label>Evidenziazione titolo</label>
+      <span class="chk"><input id="hlOn" type="checkbox"> evidenzia un frammento</span>
+      <div class="crow">
+        <select id="hlLine"><option value="1">Riga 1</option><option value="2" selected>Riga 2</option></select>
+        <select id="hlMode">
+          <option value="auto">Auto (per stile)</option>
+          <option value="marker">Marker</option>
+          <option value="underline">Sottolineatura</option>
+          <option value="box">Riquadro</option>
+          <option value="ink">Colore pieno</option>
+          <option value="grad">Gradiente</option>
+        </select>
+      </div>
+      <input id="hlFrag" type="text" placeholder="parola o frammento da evidenziare">
+      <div class="srow"><input id="hlWeight" type="range" min="10" max="80" value="40"><output id="hlWeightO">40</output></div>
+      <div class="crow">
+        <select id="hlColor"><option value="auto">Auto (accenti)</option><option value="manual">Manuale</option></select>
+        <input id="hlHex" type="color" value="#22d3ee">
+      </div>
+    </div>
+    <div class="grp">
+      <label>Auto-fit tipografia</label>
       <span class="chk"><input id="fitOn" type="checkbox" checked> adatta i testi alla loro area</span>
       <div class="srow"><input id="fitMin" type="range" min="40" max="100" value="55"><output id="fitMinO">55%</output></div>
       <span class="chk"><input id="fitWrap" type="checkbox" checked> vai a capo se non basta</span>
@@ -325,10 +325,10 @@
       <label>Dettagli hardware</label>
       <span class="chk"><input id="devIsland" type="checkbox" checked> island e altoparlante sul telefono</span>
       <span class="chk"><input id="devBtns" type="checkbox" checked> tasti fisici laterali</span>
-      <span class="chk"><input id="devGround" type="checkbox" checked> ombra d’appoggio a terra</span>
+      <span class="chk"><input id="devGround" type="checkbox" checked> ombra d'appoggio a terra</span>
     </div>
     <div class="grp"><button class="btn ghost" id="lookReset">Reset resa</button></div>
-    <div class="hint">Cornice, raggi, island, tasti e barra browser sono calcolati in pixel sulla larghezza reale di ogni device. Tutti gli effetti sono gradienti CSS e SVG inline: l’export resta identico all’anteprima.</div>
+    <div class="hint">Cornice, raggi, island, tasti e barra browser sono calcolati in pixel sulla larghezza reale di ogni device. Tutti gli effetti sono gradienti CSS e SVG inline: l'export resta identico all'anteprima.</div>
   </details>
 
   <details open>
@@ -367,7 +367,7 @@
       <div class="srow"><input id="sbSignal" type="range" min="0" max="4" value="3"><output id="sbSignalO">3/4</output></div>
     </div>
     <div class="grp">
-      <label>Icone · sinistra (accanto all’orario)</label>
+      <label>Icone · sinistra (accanto all'orario)</label>
       <div class="cgrid">
         <span class="chk"><input id="sbBt" type="checkbox"> Bluetooth</span>
         <span class="chk"><input id="sbAlarm" type="checkbox"> Sveglia</span>
@@ -401,7 +401,7 @@
         <button class="btn ghost mini" id="sbReset">Reset status bar</button>
       </div>
     </div>
-    <div class="hint">La barra copre la fascia alta dello screenshot cancellando icone, notifiche e orario reali. Le icone sono proporzionate alla larghezza del display e la larghezza viene verificata sul rendering reale: niente tagli né sovrapposizioni all’island. Bluetooth, sveglia e Non disturbare stanno a sinistra accanto all’orario, come su Android. Disponibile su telefono e tablet.</div>
+    <div class="hint">La barra copre la fascia alta dello screenshot cancellando icone, notifiche e orario reali. Le icone sono proporzionate alla larghezza del display e la larghezza viene verificata sul rendering reale: niente tagli né sovrapposizioni all'island. Bluetooth, sveglia e Non disturbare stanno a sinistra accanto all'orario, come su Android. Disponibile su telefono e tablet.</div>
   </details>
 
   <details open>
@@ -454,18 +454,18 @@
       </div>
     </div>
     <div class="grp">
-<label>Scene pronte</label>
-<div class="crow" style="flex-wrap:wrap">
-<button class="btn ghost mini" data-comp="split">Split default</button>
-<button class="btn ghost mini" data-comp="center">Centrato</button>
-<button class="btn ghost mini" data-comp="fan">Ventaglio</button>
-<button class="btn ghost mini" data-comp="column">Colonna</button>
-<button class="btn ghost mini" data-comp="proto">Protagonista</button>
-</div>
-<div id="compInfo">nessuna scena · layout preset</div>
-</div>
-<div class="grp"><button class="btn danger mini" id="freeResetAll">Reset layout del formato</button></div>
-    <div class="hint">Con Layout libero attivo trascini logo, testi, device, badge e footer. Maniglie agli angoli per ridimensionare (proporzioni bloccate sui device), pallino in alto per ruotare (Shift = scatti da 15°). Frecce = 1px, Shift+frecce = 10px, Esc deseleziona. Guide, griglia e maniglie non finiscono nell’export. Disponibile nei formati singoli, non in gallery e icon.</div>
+      <label>Scene pronte</label>
+      <div class="crow" style="flex-wrap:wrap">
+        <button class="btn ghost mini" data-comp="split">Split default</button>
+        <button class="btn ghost mini" data-comp="center">Centrato</button>
+        <button class="btn ghost mini" data-comp="fan">Ventaglio</button>
+        <button class="btn ghost mini" data-comp="column">Colonna</button>
+        <button class="btn ghost mini" data-comp="proto">Protagonista</button>
+      </div>
+      <div id="compInfo">nessuna scena · layout preset</div>
+    </div>
+    <div class="grp"><button class="btn danger mini" id="freeResetAll">Reset layout del formato</button></div>
+    <div class="hint">Con Layout libero attivo trascini logo, testi, device, badge e footer. Maniglie agli angoli per ridimensionare (proporzioni bloccate sui device), pallino in alto per ruotare (Shift = scatti da 15°). Frecce = 1px, Shift+frecce = 10px, Esc deseleziona. Guide, griglia e maniglie non finiscono nell'export. Disponibile nei formati singoli, non in gallery e icon.</div>
   </details>
 
   <details open>
@@ -532,7 +532,7 @@
       </div>
     </div>
     <div class="grp"><button class="btn ghost mini" id="stkClear">Svuota tutti</button></div>
-    <div class="hint">Trascina lo sticker sull’anteprima per posizionarlo. Il QR è generato offline dal campo URL (nessun servizio esterno). Gli sticker vivono nei formati singoli, non nella gallery.</div>
+    <div class="hint">Trascina lo sticker sull'anteprima per posizionarlo. Il QR è generato offline dal campo URL (nessun servizio esterno). Gli sticker vivono nei formati singoli, non nella gallery.</div>
   </details>
 
   <details open>

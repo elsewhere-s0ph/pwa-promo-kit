@@ -1,15 +1,15 @@
-/* PWA Promo Kit · service worker — R0b */
-const VERSION = 'f-1';
+/* PWA Promo Kit · service worker — R0c */
+const VERSION = 'r0c-1';
 const CACHE = 'pwapk-' + VERSION;
 
 const CORE = [
   '/', '/index.html',
   '/styles/base.css', '/styles/themes.css', '/styles/stage.css', '/styles/responsive.css',
-  '/js/core/color.js', '/js/core/qr.js', '/js/core/zip.js',
+  '/js/core/color.js', '/js/core/qr.js', '/js/core/zip.js', '/js/core/pipeline.js',
   '/js/data/i18n.js', '/js/data/brands.js',
-    '/js/responsive.js',
-  '/fonts/fonts.css',
-  '/manifest.webmanifest', '/favicon.svg'
+  '/js/app.js', '/js/responsive.js',
+  '/manifest.webmanifest', '/favicon.svg',
+  '/fonts/fonts.css'
 ];
 
 self.addEventListener('install', e => {

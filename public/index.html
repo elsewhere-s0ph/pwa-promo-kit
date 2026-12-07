@@ -589,8 +589,18 @@
       </select>
     </div>
     <div class="grp">
-      <div class="crow">
-        <button class="btn" id="batchRun">Esporta batch</button>
+<label>Formato output (singolo e batch)</label>
+<select id="outFmt">
+<option value="png">PNG (lossless, trasparenza)</option>
+<option value="webp">WebP (peso minimo)</option>
+<option value="jpeg">JPEG (compatto, senza trasparenza)</option>
+</select>
+<div class="srow" id="outQRow" hidden><input id="outQ" type="range" min="70" max="100" value="92"><output id="outQO">92%</output></div>
+<div class="hint" style="padding:4px 0">Google Play accetta PNG o JPEG, non WebP: usa WebP solo per web e social.</div>
+</div>
+<div class="grp">
+<div class="crow">
+<button class="btn" id="batchRun">Esporta batch</button>
         <button class="btn ghost" id="batchStop" disabled>Annulla</button>
       </div>
       <div id="batchBar"><i id="batchFill"></i></div>

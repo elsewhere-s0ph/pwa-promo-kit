@@ -1,5 +1,9 @@
 [
   "/vendor/html-to-image.js",
+  "/fonts/archivo-500.woff2",
+  "/fonts/archivo-600.woff2",
+  "/fonts/archivo-700.woff2",
+  "/fonts/archivo-800.woff2",
   "/fonts/charis-sil-400-italic.woff2",
   "/fonts/charis-sil-400.woff2",
   "/fonts/charis-sil-700.woff2",
@@ -13,5 +17,8 @@
   "/fonts/inter-600.woff2",
   "/fonts/inter-700.woff2",
   "/fonts/inter-800.woff2",
+  "/fonts/jetbrains-mono-400.woff2",
+  "/fonts/jetbrains-mono-500.woff2",
+  "/fonts/jetbrains-mono-700.woff2",
   "/fonts/fonts.css"
 ]

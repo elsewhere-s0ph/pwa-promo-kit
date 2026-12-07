@@ -1,4 +1,40 @@
 @font-face {
+  font-family: 'Archivo';
+  font-style: normal;
+  font-weight: 500;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url('./archivo-500.woff2') format('woff2') format('woff2');
+  
+}
+@font-face {
+  font-family: 'Archivo';
+  font-style: normal;
+  font-weight: 600;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url('./archivo-600.woff2') format('woff2') format('woff2');
+  
+}
+@font-face {
+  font-family: 'Archivo';
+  font-style: normal;
+  font-weight: 700;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url('./archivo-700.woff2') format('woff2') format('woff2');
+  
+}
+@font-face {
+  font-family: 'Archivo';
+  font-style: normal;
+  font-weight: 800;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url('./archivo-800.woff2') format('woff2') format('woff2');
+  
+}
+@font-face {
   font-family: 'Charis SIL';
   font-style: italic;
   font-weight: 400;
@@ -100,5 +136,29 @@
   font-weight: 800;
   font-display: swap;
   src: url('./inter-800.woff2') format('woff2') format('woff2');
+  
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('./jetbrains-mono-400.woff2') format('woff2') format('woff2');
+  
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('./jetbrains-mono-500.woff2') format('woff2') format('woff2');
+  
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('./jetbrains-mono-700.woff2') format('woff2') format('woff2');
   
 }

@@ -1,5 +1,5 @@
 /* PWA Promo Kit · service worker — R0d */
-const VERSION = 'r0d-1';
+const VERSION = 'g-1';
 const CACHE = 'pwapk-' + VERSION;
 
 const CORE = [
@@ -10,7 +10,7 @@ const CORE = [
   '/js/features/palette.js', '/js/features/content.js', '/js/features/shots.js', '/js/features/viewport.js',
   '/js/features/export.js', '/js/features/history.js', '/js/features/qa.js', '/js/features/typography.js',
   '/js/features/batch.js', '/js/features/devices.js', '/js/features/statusbar.js', '/js/features/stickers.js',
-  '/js/features/freelayout.js', '/js/main.js', '/js/responsive.js',
+    '/js/features/freelayout.js', '/js/features/highlight.js', '/js/features/composition.js',, '/js/main.js', '/js/responsive.js',
   '/manifest.webmanifest', '/favicon.svg',
   '/fonts/fonts.css'
 ];

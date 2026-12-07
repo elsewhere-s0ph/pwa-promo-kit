@@ -354,7 +354,7 @@ h1 .l2{font-family:var(--f-head2);font-style:italic;color:var(--head2)}
 #stage[data-look=rich]:not([data-style=retro]):not([data-style=colophon]):not([data-style=swiss]):not([data-style=terminal]):not([data-style=riso]) .phone{
   background:linear-gradient(150deg,var(--dz-hi) 0%,var(--dz-1) 14%,var(--dz-2) 50%,var(--dz-1) 86%,var(--dz-hi) 100%)}
 
-#stage[data-look=rich]:not([data-style=retro]):not([data-style=tech]):not([data-style=colophon]) .phone{
+#stage[data-look=rich]:not([data-style=retro]):not([data-style=tech]):not([data-style=colophon]):not([data-style=swiss]):not([data-style=terminal]):not([data-style=riso]) .phone{
   box-shadow:
     inset 0 0 0 1px rgba(255,255,255,.11),
     0 calc(3px + 5px * var(--dsh)) calc(8px + 11px * var(--dsh)) rgba(7,10,18,calc(.16 + .10 * var(--dsh))),

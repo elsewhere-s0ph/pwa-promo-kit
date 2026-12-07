@@ -67,3 +67,67 @@
 #stage[data-style=reaiding] .phone{border-radius:28px}
 #stage[data-style=reaiding] .phone .screen{border-radius:20px}
 #stage[data-style=reaiding] .back{border-radius:24px}
+
+/* ============ STILE: SWISS / INTERNATIONAL ============ */
+#stage[data-style=swiss]{--f-head:Archivo,Inter,system-ui,sans-serif;--f-head2:Archivo,Inter,system-ui,sans-serif;
+  --f-body:Archivo,Inter,system-ui,sans-serif;--f-word:Archivo,Inter,system-ui,sans-serif}
+#stage[data-style=swiss] .blob{display:none}
+#stage[data-style=swiss] .grain{display:none}
+#stage[data-style=swiss] .single{background-image:repeating-linear-gradient(180deg,var(--grid) 0 1px,transparent 1px 64px)}
+#stage[data-style=swiss] .decor{display:block;border:0;border-radius:0;aspect-ratio:auto;height:0;
+  border-top:2px solid var(--ink)}
+#stage[data-style=swiss] .d1{width:100%;left:0;right:auto;top:0}
+#stage[data-style=swiss] .d2{width:100%;left:0;right:auto;top:auto;bottom:0}
+#stage[data-style=swiss] h1{font-weight:800;letter-spacing:-.045em;line-height:.92;color:var(--ink)}
+#stage[data-style=swiss] h1 .l2{font-style:normal;font-weight:800;letter-spacing:-.045em;color:var(--a1)}
+#stage[data-style=swiss] .sub{font-weight:500}
+#stage[data-style=swiss] .pill{border-radius:0;border:1.5px solid var(--ink);background:transparent;
+  box-shadow:none;font-weight:600}
+#stage[data-style=swiss] .pill .dot{border-radius:0;width:8px;height:8px}
+#stage[data-style=swiss] .badge{border-radius:0}
+#stage[data-style=swiss] .sbadge{border-radius:0}
+#stage[data-style=swiss] .phone{border:2px solid var(--ink);box-shadow:none}
+#stage[data-style=swiss] .phone::before{display:none}
+#stage[data-style=swiss] .foot{font-weight:600;letter-spacing:.02em}
+
+/* ============ STILE: TERMINAL / CLI ============ */
+#stage[data-style=terminal]{--f-head:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+  --f-head2:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+  --f-body:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+  --f-word:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace}
+#stage[data-style=terminal] .blob{display:none}
+#stage[data-style=terminal] .grain{display:none}
+#stage[data-style=terminal] .single{background-image:repeating-linear-gradient(180deg,var(--grid) 0 1px,transparent 1px 4px)}
+#stage[data-style=terminal] h1{font-weight:700;letter-spacing:-.03em;line-height:1.04}
+#stage[data-style=terminal] h1 span:first-child::before{content:'$ ';color:var(--a2)}
+#stage[data-style=terminal] h1 .l2{font-style:normal;font-weight:500;color:var(--head2)}
+#stage[data-style=terminal] h1 .l2::before{content:'> ';color:var(--a2)}
+#stage[data-style=terminal] .pill{border-radius:0;border:1px solid var(--a1);background:transparent;
+  box-shadow:none;font-weight:500}
+#stage[data-style=terminal] .pill .dot{border-radius:0;width:7px;height:7px}
+#stage[data-style=terminal] .badge{border-radius:0;border:1px solid var(--badgetext)}
+#stage[data-style=terminal] .sbadge{border-radius:0}
+#stage[data-style=terminal] .phone{border:1px solid var(--hairline);box-shadow:0 0 0 1px var(--hairline)}
+#stage[data-style=terminal] .phone::before{display:none}
+
+/* ============ STILE: RISO / DUOTONE ============ */
+#stage[data-style=riso]{--f-head:Archivo,Inter,system-ui,sans-serif;--f-head2:Archivo,Inter,system-ui,sans-serif;
+  --f-body:Inter,system-ui,sans-serif;--f-word:Archivo,Inter,system-ui,sans-serif}
+#stage[data-style=riso] .blob{display:none}
+#stage[data-style=riso] .grain{display:block;opacity:.5}
+#stage[data-style=riso] .single{background:
+  radial-gradient(70% 60% at 88% 6%,var(--washA),transparent 70%),
+  radial-gradient(60% 55% at 4% 92%,var(--washB),transparent 72%)}
+#stage[data-style=riso] .decor{display:block;border:0;border-radius:50%;opacity:.16}
+#stage[data-style=riso] .d1{background:var(--a2)}
+#stage[data-style=riso] .d2{background:var(--a1)}
+#stage[data-style=riso] h1{font-weight:800;letter-spacing:-.035em;color:var(--a1);
+  text-shadow:2px 2px 0 var(--a2)}
+#stage[data-style=riso] h1 .l2{font-style:normal;font-weight:800;color:var(--a2);
+  text-shadow:2px 2px 0 var(--a1)}
+#stage[data-style=riso] .pill{border-radius:0;border:2px solid var(--a1);background:var(--pillbg);
+  box-shadow:3px 3px 0 var(--a2)}
+#stage[data-style=riso] .badge{border-radius:0;box-shadow:3px 3px 0 var(--a2)}
+#stage[data-style=riso] .sbadge{border-radius:0}
+#stage[data-style=riso] .phone{border:2px solid var(--a1);box-shadow:8px 8px 0 var(--a2)}
+#stage[data-style=riso] .phone::before{display:none}

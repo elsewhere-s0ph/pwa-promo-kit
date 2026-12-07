@@ -1,13 +1,15 @@
 /* PWA Promo Kit · render base, pipeline dichiarata, reset, avvio */
 
-/* Rete di sicurezza: se un modulo G non è caricato o è rotto,
-   l'app resta viva con comportamenti neutri invece di morire a metà render. */
+/* Rete di sicurezza: se un modulo opzionale mancasse, l'app resta viva. */
 if(typeof hlWrap!=='function')        window.hlWrap=(t)=>esc(t);
 if(typeof hlContrastRow!=='function') window.hlContrastRow=()=>null;
 if(typeof syncHlUI!=='function')      window.syncHlUI=()=>{};
 if(typeof syncCompUI!=='function')    window.syncCompUI=()=>{};
 if(typeof compApply!=='function')     window.compApply=()=>{};
 if(typeof HL_DEF==='undefined')       window.HL_DEF={on:false,line:2,frag:'',mode:'auto',color:'auto',hex:'#22d3ee',weight:40};
+if(typeof renderSafeUI!=='function')  window.renderSafeUI=()=>{};
+if(typeof syncSafeUI!=='function')    window.syncSafeUI=()=>{};
+if(typeof safeIssues!=='function')    window.safeIssues=()=>[];
 
 function renderBase(){
   const t=I18N[state.lang],tx=state.txt[state.lang],f=FORMATS[state.format];
@@ -53,7 +55,7 @@ function render(){ runPasses('render'); }
 
 /* ----- reset globale ----- */
 $('btnResetAll').onclick=()=>{
-  if(!confirm('Resettare tutto allo stato iniziale?\n\nVengono cancellati: screenshot caricati, testi, palette, stile, logo, sticker e QR, fondo, device, resa e status bar, layout libero, scene, evidenziazione, auto-fit, lingua e formato.\n\nI preset salvati (sezione «Preset salvati») vengono mantenuti.'))return;
+  if(!confirm('Resettare tutto allo stato iniziale?\n\nVengono cancellati: screenshot caricati, testi, palette, stile, logo, sticker e QR, fondo, device, resa e status bar, layout libero, scene, evidenziazione, font del brand, formato output, guide safe-area, auto-fit, lingua e formato.\n\nI preset salvati (sezione «Preset salvati») vengono mantenuti.'))return;
   state.lang='it';state.format='hero';state.style='editorial';state.brand='soundscript';
   state.shots=[];state.a=0;state.b=0;
   state.zoomA=112;state.zoomB=112;
@@ -68,6 +70,8 @@ $('btnResetAll').onclick=()=>{
   state.bg={...BG_DEF};
   state.sbar={a:{...SBAR_DEF},b:{...SBAR_DEF}};
   state.hl={it:{...HL_DEF},en:{...HL_DEF}};
+  state.out={fmt:'png',q:.92};
+  state.safe={on:false};
   state.free={...FREE_DEF,maps:{}};freeSel=null;freeHover=null;
   $('langIt').classList.add('on');$('langEn').classList.remove('on');
   $('format').value='hero';$('styleSel').value='editorial';$('brandSel').value='soundscript';
@@ -79,7 +83,7 @@ $('btnResetAll').onclick=()=>{
   $('pxRatio').value='1';
   applyPalette();syncTextInputs();buildSelects();
   syncFitUI();syncDevUI();buildStkList();syncStkUI();syncFreeUI();syncShotUI();syncSbarUI();
-  syncHlUI();syncCompUI();
+  syncHlUI();syncCompUI();syncOutUI();syncSafeUI();
   render();
   $('status').textContent='Reset completo ✓';
 };
@@ -100,6 +104,7 @@ registerPass('render','free-apply',applyFree);
 registerPass('render','fit',fitPass);
 registerPass('render','stickers',renderStickers);
 registerPass('render','free-ui',renderFreeUI);
+registerPass('render','safe',renderSafeUI);
 
 registerPass('restore','base',()=>{
   applyPalette();syncTextInputs();buildSelects();buildGalRows();render();
@@ -111,6 +116,8 @@ registerPass('restore','stickers',()=>{
 });
 registerPass('restore','hl-ui',()=>syncHlUI());
 registerPass('restore','comp-ui',()=>syncCompUI());
+registerPass('restore','out-ui',()=>{ if(typeof syncOutUI==='function')syncOutUI(); });
+registerPass('restore','safe-ui',()=>syncSafeUI());
 registerPass('restore','free',()=>{
   state.free=state.free||{...FREE_DEF,maps:{}};
   if(!state.free.maps)state.free.maps={};
@@ -136,6 +143,8 @@ syncFreeUI();
 syncSbarUI();
 syncHlUI();
 syncCompUI();
+if(typeof syncOutUI==='function')syncOutUI();
+syncSafeUI();
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>render());
 
 try{

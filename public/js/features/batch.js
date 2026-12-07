@@ -1,4 +1,4 @@
-/* PWA Promo Kit · export batch multi-formato multi-lingua (IT/EN) */
+/* PWA Promo Kit · export batch multi-formato multi-lingua (IT/EN), formato output condiviso */
 
 let batchCancel=false,batchRunning=false;
 
@@ -34,8 +34,9 @@ async function batchExport(){
   bprog(0,1);
 
   const pr=+$('batchPx').value||1,mode=$('batchMode').value,keep={format:state.format,lang:state.lang};
+  const out=outCfg();
   const files=[];
-  let ok=0,fail=0;
+  let ok=0,fail=0,fallback=0;
 
   try{
     blog('Carico libreria e font…');
@@ -73,10 +74,13 @@ async function batchExport(){
       await waitImgs();
 
       const opts={width:D.w,height:D.h,pixelRatio:pr,...(embCss?{fontEmbedCSS:embCss}:{}),filter:keepNode};
-      const name=slug+'-'+f+'-'+l+(pr>1?'@'+pr+'x':'')+'.png';
+      const res=await rasterBlob(opts);
+      if(res.fmt!==out.fmt)fallback++;
+      const ext=OUT_EXT[res.fmt]||'png';
+      const name=slug+'-'+f+'-'+l+(pr>1?'@'+pr+'x':'')+'.'+ext;
 
       try{
-        let blob=await htmlToImage.toBlob(stage,opts);
+        let blob=res.blob;
         if(!blob){
           const u=await htmlToImage.toPng(stage,opts);
           blob=await (await fetch(u)).blob();
@@ -105,6 +109,7 @@ async function batchExport(){
         app:'pwa-promo-kit',kind:'batch',name:$('w1').value+$('w2').value,brand:state.brand,style:state.style,
         palette:state.pal,langs,formats:fmts,pixelRatio:pr,deviceLook:state.dev.look,bezel:state.dev.bezel,
         statusBar:{a:state.sbar.a,b:state.sbar.b},brandFont:!!(state.font&&state.font.css),
+        output:{fmt:out.fmt,quality:out.q},
         generatedAt:new Date().toISOString(),files:names
       },null,2))});
       const a=document.createElement('a');
@@ -114,6 +119,7 @@ async function batchExport(){
       setTimeout(()=>URL.revokeObjectURL(a.href),10000);
       blog('✓ '+slug+'-promo-batch.zip ('+files.length+' file)','ok');
     }
+    if(fallback)blog('⚠ '+fallback+' file convertiti in PNG: codec '+out.fmt+' non disponibile in questo browser','err');
   }catch(e){
     blog('Errore: '+(e&&e.message?e.message:e),'err');
   }finally{
@@ -126,7 +132,7 @@ async function batchExport(){
     $('batchRun').disabled=false;
     $('batchStop').disabled=true;
     $('export').disabled=false;
-    $('status').textContent='Batch: '+ok+' PNG'+(fail?' · '+fail+' errori':'')+(batchCancel?' (annullato)':' ✓');
+    $('status').textContent='Batch: '+ok+' file'+(fail?' · '+fail+' errori':'')+(batchCancel?' (annullato)':' ✓');
   }
 }
 

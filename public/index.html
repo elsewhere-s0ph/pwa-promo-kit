@@ -191,7 +191,28 @@
     </div>
     <div class="grp"><label>Testo badge PWA</label><input id="tBadge" type="text" placeholder="default lingua"></div>
     <div class="grp">
-      <label>Auto-fit tipografia</label>
+<label>Evidenziazione titolo</label>
+<span class="chk"><input id="hlOn" type="checkbox"> evidenzia un frammento</span>
+<div class="crow">
+<select id="hlLine"><option value="1">Riga 1</option><option value="2" selected>Riga 2</option></select>
+<select id="hlMode">
+<option value="auto">Auto (per stile)</option>
+<option value="marker">Marker</option>
+<option value="underline">Sottolineatura</option>
+<option value="box">Riquadro</option>
+<option value="ink">Colore pieno</option>
+<option value="grad">Gradiente</option>
+</select>
+</div>
+<input id="hlFrag" type="text" placeholder="parola o frammento da evidenziare">
+<div class="srow"><input id="hlWeight" type="range" min="10" max="80" value="40"><output id="hlWeightO">40</output></div>
+<div class="crow">
+<select id="hlColor"><option value="auto">Auto (accenti)</option><option value="manual">Manuale</option></select>
+<input id="hlHex" type="color" value="#22d3ee">
+</div>
+</div>
+<div class="grp">
+<label>Auto-fit tipografia</label>
       <span class="chk"><input id="fitOn" type="checkbox" checked> adatta i testi alla loro area</span>
       <div class="srow"><input id="fitMin" type="range" min="40" max="100" value="55"><output id="fitMinO">55%</output></div>
       <span class="chk"><input id="fitWrap" type="checkbox" checked> vai a capo se non basta</span>

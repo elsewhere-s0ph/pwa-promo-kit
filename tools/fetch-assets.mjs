@@ -9,7 +9,7 @@ const PUB = path.resolve('public');
 const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36';
 
 const FONT_CSS_URL =
-  'https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;0,9..144,800;1,9..144,600;1,9..144,700&family=Inter:wght@400;500;600;700;800&family=Charis+SIL:ital,wght@0,400;0,700;1,400&display=swap';
+  'https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Charis+SIL:ital,wght@0,400;0,700;1,400&family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;0,9..144,800;1,9..144,600;1,9..144,700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap';
 
 const LIB_URLS = [
   'https://cdn.jsdelivr.net/npm/html-to-image@1.11.11/dist/html-to-image.js',

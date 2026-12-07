@@ -1,5 +1,14 @@
 /* PWA Promo Kit · render base, pipeline dichiarata, reset, avvio */
 
+/* Rete di sicurezza: se un modulo G non è caricato o è rotto,
+   l'app resta viva con comportamenti neutri invece di morire a metà render. */
+if(typeof hlWrap!=='function')        window.hlWrap=(t)=>esc(t);
+if(typeof hlContrastRow!=='function') window.hlContrastRow=()=>null;
+if(typeof syncHlUI!=='function')      window.syncHlUI=()=>{};
+if(typeof syncCompUI!=='function')    window.syncCompUI=()=>{};
+if(typeof compApply!=='function')     window.compApply=()=>{};
+if(typeof HL_DEF==='undefined')       window.HL_DEF={on:false,line:2,frag:'',mode:'auto',color:'auto',hex:'#22d3ee',weight:40};
+
 function renderBase(){
   const t=I18N[state.lang],tx=state.txt[state.lang],f=FORMATS[state.format];
   stage.dataset.format=state.format;

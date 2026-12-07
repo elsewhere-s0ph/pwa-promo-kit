@@ -77,7 +77,23 @@
         <span class="chk"><input id="showLogo" type="checkbox" checked> mostra</span>
       </div>
       <input id="logoFile" type="file" accept="image/png,image/svg+xml,image/webp,image/jpeg" hidden>
-    </div>
+</div>
+<div class="grp">
+<label>Font del brand</label>
+<div class="crow">
+<button class="btn ghost" onclick="document.getElementById('bfFile').click()">Carica woff2…</button>
+<button class="btn ghost" id="bfClear">↺</button>
+</div>
+<input id="bfFile" type="file" accept=".woff2,.woff,font/woff2,font/woff" hidden>
+<input id="bfName" type="text" placeholder="nome font (opzionale)">
+<select id="bfRole">
+<option value="head">Solo titoli</option>
+<option value="headword">Titoli + nome app</option>
+<option value="body">Testi e pill</option>
+<option value="all">Tutto</option>
+</select>
+<div id="bfInfo" class="hint" style="padding:2px 0">nessun font caricato</div>
+</div>
     <div class="grp">
       <label>Store badge (basso a sx)</label>
       <select id="storeSel">
@@ -810,6 +826,7 @@
 <script src="/js/features/freelayout.js"></script>
 <script src="/js/features/highlight.js"></script>
 <script src="/js/features/composition.js"></script>
+<script src="/js/features/brandfont.js"></script>
 <script src="/js/main.js"></script>
 <script defer src="/js/responsive.js"></script>
 <script>

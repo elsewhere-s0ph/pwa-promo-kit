@@ -116,5 +116,8 @@ const PRESETS = {
   colophon: BRANDS.colophon.pal,
   'colophon-dark': { bg: '#191611', a1: '#6cd0e4', a2: '#f2b84b' },
   reaiding: BRANDS.reaiding.pal,
-  'reaiding-dark': { bg: '#0b1517', a1: '#5edade', a2: '#ffb869' }
+  'reaiding-dark': { bg: '#0b1517', a1: '#5edade', a2: '#ffb869' },
+  swiss: { bg: '#ffffff', a1: '#e2231a', a2: '#111111' },
+  terminal: { bg: '#0b0f0c', a1: '#3ddc84', a2: '#7ee787' },
+  riso: { bg: '#f4efe4', a1: '#ff4858', a2: '#2f4bdd' }
 };

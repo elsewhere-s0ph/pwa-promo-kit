@@ -1,4 +1,4 @@
-/* PWA Promo Kit · guardia qualità WCAG + risoluzione + correzione automatica */
+/* PWA Promo Kit · guardia qualità WCAG + risoluzione + safe-area */
 
 const QA_FONT={
   hero:{sub:28,pill:16,badge:17,foot:16},
@@ -40,8 +40,8 @@ function qaContrast(){
     if(F.pill)add('Testo pills','--pilltext','--pillbg',4.5,'Il testo pills deriva dallo sfondo: prova un’altra palette.');
     if(F.badge&&state.store==='pwa')add('Badge PWA','--badgetext','--badgebg',4.5,'Il fondo del badge deriva dall’Accento 1: cambialo.');
     if(F.foot)add('Footer','--foot','--bg',4.5,'Avvicina lo sfondo a un tono medio.');
-        add('Wordmark','--a1','--bg',3,'Accento 1 troppo vicino allo sfondo.');
-    const hl=hlContrastRow();
+    add('Wordmark','--a1','--bg',3,'Accento 1 troppo vicino allo sfondo.');
+    const hl=(typeof hlContrastRow==='function')?hlContrastRow():null;
     if(hl)rows.push(hl);
   }
   return rows;
@@ -91,7 +91,9 @@ function renderQAPop(){
       `<div class="qarow ${r.sev}"><b>${r.label}</b><small>${r.value}</small>${r.hint?`<em>${r.hint}</em>`:''}</div>`).join('')
     :'';
   $('qaBody').innerHTML=rows.length
-    ?grp('Contrasto testo · WCAG AA',rows.filter(r=>r.kind==='c'))+grp('Risoluzione screenshot',rows.filter(r=>r.kind==='r'))
+    ?grp('Contrasto testo · WCAG AA',rows.filter(r=>r.kind==='c'))
+     +grp('Risoluzione screenshot',rows.filter(r=>r.kind==='r'))
+     +grp('Safe-area store',rows.filter(r=>r.kind==='s'))
     :'<div class="qarow ok"><b>Nessun controllo attivo</b><small>Carica uno screenshot o cambia formato.</small></div>';
   $('qaSummary').textContent=rows.length+' controlli · '+(bad?bad+(bad===1?' avviso':' avvisi'):'tutto ok ✓');
   $('qaFix').hidden=qaLast.sev==='ok';
@@ -102,7 +104,8 @@ function runQA(){
   const imgs=[...document.querySelectorAll('#galleryGrid img'),$('imgA'),$('imgB')];
   if(imgs.some(i=>i&&i.getAttribute('src')&&!i.complete)&&qaRetry<3){qaRetry++;setTimeout(runQA,350);return;}
   qaRetry=0;
-  const rows=[...qaContrast(),...qaResolution()],bad=rows.filter(r=>r.sev!=='ok');
+  const safe=(typeof safeIssues==='function')?safeIssues():[];
+  const rows=[...qaContrast(),...qaResolution(),...safe],bad=rows.filter(r=>r.sev!=='ok');
   const sev=bad.some(r=>r.sev==='fail')?'fail':bad.length?'warn':'ok';
   qaLast={rows,sev};
   $('qaChip').dataset.sev=sev;
@@ -131,6 +134,7 @@ function qaProposalTxt(){
   if(rows.some(r=>r.label==='Riga corsivo'))p.push('colore corsivo manuale');
   if(rows.some(r=>/^Pannello gallery/.test(r.label)))p.push('sfondi pannelli gallery');
   if(rows.some(r=>r.kind==='r'))p.push(+$('pxRatio').value>1?'export a 1×':'serve uno screenshot più grande (non automatico)');
+  if(rows.some(r=>r.kind==='s'))p.push('riposiziona i blocchi dentro la safe-area (non automatico)');
   return p.join(' · ');
 }
 

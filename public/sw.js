@@ -1,5 +1,5 @@
 /* PWA Promo Kit · service worker — H1 */
-const VERSION = 'h1-1';
+const VERSION = 'h2-1';
 const CACHE = 'pwapk-' + VERSION;
 
 const CORE = [

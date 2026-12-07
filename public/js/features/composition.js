@@ -1,10 +1,86 @@
-/* PWA Promo Kit · scene di composizione pronte, scritte sul layout libero */
+/* PWA Promo Kit · scene di composizione pronte, scritte sul layout libero.
+   Testi ancorati al margine superiore, telefoni centrati con tetto di
+   altezza, ogni blocco clampato dentro il canvas. */
 
 const COMP_NAMES={split:'Split default',center:'Centrato',fan:'Ventaglio',column:'Colonna',proto:'Protagonista'};
 
-function compFam(f){ return f==='story'?'tall':(f==='square'?'square':'wide'); }
-function compPhoneW(F,fam){ return fam==='tall'?F.w*.34:F.h*.34; }
-function compLowY(fam){ return fam==='wide'?.92:(fam==='square'?.94:.955); }
+/* op = [blocco, allineamento x ('l'|'c'|'r'), frazione x, frazione y,
+         moltiplicatore larghezza (null = naturale), rotazione]
+   Per i telefoni: frazione y = centro verticale, moltiplicatore = scala su pw base. */
+const COMP_OPS={
+  center:{
+    wide:[
+      ['brand','c',.5,.045],
+      ['copy','c',.5,.15,.72],
+      ['phoneA','c',.36,.55,1,0],
+      ['phoneB','c',.64,.58,.88,4],
+      ['store','c',.5,.93],
+      ['foot','r',.955,.94]
+    ],
+    compact:[
+      ['brand','l',.06,.045],
+      ['store','r',.94,.045],
+      ['copy','l',.06,.13,.60],
+      ['phoneA','c',.62,.68,1,0],
+      ['phoneB','c',.84,.72,.85,4],
+      ['foot','r',.94,.955]
+    ]
+  },
+  fan:{
+    wide:[
+      ['brand','l',.055,.05],
+      ['copy','l',.055,.20,.40],
+      ['phoneA','c',.62,.52,1,-8],
+      ['phoneB','c',.80,.57,.9,6],
+      ['store','l',.055,.90],
+      ['foot','r',.945,.93]
+    ],
+    compact:[
+      ['brand','l',.06,.045],
+      ['store','r',.94,.045],
+      ['copy','l',.06,.14,.46],
+      ['phoneA','c',.60,.66,1,-8],
+      ['phoneB','c',.82,.71,.88,6],
+      ['foot','r',.94,.955]
+    ]
+  },
+  column:{
+    wide:[
+      ['brand','l',.05,.05],
+      ['copy','l',.05,.18,.30],
+      ['phoneA','c',.60,.50,1.1,0],
+      ['phoneB','c',.86,.58,.72,5],
+      ['store','l',.05,.90],
+      ['foot','r',.95,.93]
+    ],
+    compact:[
+      ['brand','l',.06,.045],
+      ['store','r',.94,.045],
+      ['copy','l',.06,.15,.34],
+      ['phoneA','c',.62,.66,1.05,0],
+      ['phoneB','c',.87,.72,.7,5],
+      ['foot','r',.94,.955]
+    ]
+  },
+  proto:{
+    wide:[
+      ['brand','l',.05,.04],
+      ['copy','l',.05,.10,.34],
+      ['phoneA','c',.62,.55,1.25,0],
+      ['phoneB','c',.90,.62,.6,6],
+      ['store','l',.05,.90],
+      ['foot','r',.95,.93]
+    ],
+    compact:[
+      ['brand','l',.06,.04],
+      ['store','r',.94,.04],
+      ['copy','l',.06,.11,.38],
+      ['phoneA','c',.64,.66,1.15,0],
+      ['phoneB','c',.91,.72,.55,6],
+      ['foot','r',.94,.955]
+    ]
+  }
+};
 
 function syncCompUI(){
   const info=$('compInfo');
@@ -20,7 +96,9 @@ function syncCompUI(){
 function compApply(name){
   const f=state.format;
   if(!FREE_OK[f]){ syncCompUI(); return; }
-  const F=FORMATS[f],fam=compFam(f);
+  const F=FORMATS[f];
+  const fam=(f==='hero'||f==='og'||f==='feature')?'wide':'compact';
+
   state.free=state.free||{...FREE_DEF,maps:{}};
   if(!state.free.maps)state.free.maps={};
   const map=state.free.maps[f]={};
@@ -34,38 +112,40 @@ function compApply(name){
   }
 
   state.free.on=true;
-  const pw=compPhoneW(F,fam), low=compLowY(fam);
+  const ops=COMP_OPS[name][fam];
+  const pwBase=fam==='wide'?F.h*.34:F.h*.24;
+  const hCap=fam==='wide'?F.h*.84:F.h*.50;
 
-  const put=(k,cx,cy,w)=>{
+  const aspOf=k=>{
+    const kind=(k==='phoneA'?state.dev.a:state.dev.b)||'phone';
+    return DEV_ASP[kind]||.462;
+  };
+
+  ops.forEach(op=>{
+    const k=op[0],align=op[1],ax=op[2],ay=op[3],mult=op[4],rot=op[5]||0;
     const el=freeEl(k);
     if(!el) return;
-    if(w!=null) el.style.width=w+'px';
-    const bw=el.offsetWidth,bh=el.offsetHeight;
-    map[k]={x:Math.round(cx*F.w-bw/2),y:Math.round(cy*F.h-bh/2),w:Math.round(bw),h:Math.round(bh),rot:0};
-  };
-  const putPhone=(k,cx,cy,w,rot)=>{
-    const kind=(k==='phoneA'?state.dev.a:state.dev.b)||'phone';
-    const h=w/(DEV_ASP[kind]||.462);
-    map[k]={x:Math.round(cx*F.w-w/2),y:Math.round(cy*F.h-h/2),w:Math.round(w),h:Math.round(h),rot:rot||0};
-  };
 
-  if(name==='center'){
-    put('brand',.5,.05); put('copy',.5,.19,F.w*.78);
-    putPhone('phoneA',.35,.64,pw); putPhone('phoneB',.66,.66,pw*.9,4);
-    put('store',.5,low); put('foot',.86,low+.015);
-  }else if(name==='fan'){
-    put('brand',.24,.07); put('copy',.26,.34,F.w*.44);
-    putPhone('phoneA',.63,.52,pw,-8); putPhone('phoneB',.82,.56,pw*.92,6);
-    put('store',.24,low); put('foot',.86,low+.01);
-  }else if(name==='column'){
-    put('brand',.14,.06); put('copy',.15,.36,F.w*.30);
-    putPhone('phoneA',.62,.52,pw*1.18); putPhone('phoneB',.88,.60,pw*.78,5);
-    put('store',.14,low); put('foot',.88,low+.015);
-  }else{
-    put('brand',.5,.045); put('copy',.5,.14,F.w*.62);
-    putPhone('phoneA',.5,.58,pw*1.3); putPhone('phoneB',.86,.66,pw*.7,6);
-    put('store',.5,low); put('foot',.12,low+.01);
-  }
+    if(k==='phoneA'||k==='phoneB'){
+      const asp=aspOf(k);
+      let w=pwBase*(mult==null?1:mult);
+      let h=w/asp;
+      if(h>hCap){ h=hCap; w=h*asp; }
+      let x=align==='c'?ax*F.w-w/2 : align==='r'?ax*F.w-w : ax*F.w;
+      let y=ay*F.h-h/2;
+      x=clampN(x,8,Math.max(8,F.w-8-w));
+      y=clampN(y,8,Math.max(8,F.h-8-h));
+      map[k]={x:Math.round(x),y:Math.round(y),w:Math.round(w),h:Math.round(h),rot};
+    }else{
+      if(mult!=null) el.style.width=Math.round(mult*F.w)+'px'; else el.style.width='';
+      const bw=el.offsetWidth,bh=el.offsetHeight;
+      let x=align==='c'?ax*F.w-bw/2 : align==='r'?ax*F.w-bw : ax*F.w;
+      let y=ay*F.h;
+      x=clampN(x,8,Math.max(8,F.w-8-bw));
+      y=clampN(y,8,Math.max(8,F.h-8-bh));
+      map[k]={x:Math.round(x),y:Math.round(y),w:Math.round(bw),h:Math.round(bh),rot};
+    }
+  });
 
   render(); syncFreeUI(); syncCompUI();
   $('status').textContent='Scena "'+COMP_NAMES[name]+'" applicata · modificabile col layout libero';

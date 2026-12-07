@@ -1,5 +1,5 @@
-/* PWA Promo Kit · service worker — H1 */
-const VERSION = 'h2-1';
+/* PWA Promo Kit · service worker — H3 (fine ciclo) */
+const VERSION = 'h3-1';
 const CACHE = 'pwapk-' + VERSION;
 
 const CORE = [
@@ -11,7 +11,7 @@ const CORE = [
   '/js/features/export.js', '/js/features/history.js', '/js/features/qa.js', '/js/features/typography.js',
   '/js/features/batch.js', '/js/features/devices.js', '/js/features/statusbar.js', '/js/features/stickers.js',
   '/js/features/freelayout.js', '/js/features/highlight.js', '/js/features/composition.js',
-  '/js/features/brandfont.js',
+  '/js/features/brandfont.js', '/js/features/safearea.js',
   '/js/main.js', '/js/responsive.js',
   '/manifest.webmanifest', '/favicon.svg',
   '/fonts/fonts.css'

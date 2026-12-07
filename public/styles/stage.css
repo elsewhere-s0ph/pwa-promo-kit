@@ -435,3 +435,6 @@ h1 .l2{font-family:var(--f-head2);font-style:italic;color:var(--head2)}
 #stage[data-format=story][data-style=blueprint] h1{font-size:86px}
 #stage[data-format=story][data-style=clay] h1{font-size:90px}
 #stage[data-format=story][data-style=noir] h1{font-size:92px}
+
+/* ============ EVIDENZIAZIONE TITOLO ============ */
+.hl{box-decoration-break:clone;-webkit-box-decoration-break:clone}

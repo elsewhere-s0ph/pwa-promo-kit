@@ -40,7 +40,9 @@ function qaContrast(){
     if(F.pill)add('Testo pills','--pilltext','--pillbg',4.5,'Il testo pills deriva dallo sfondo: prova un’altra palette.');
     if(F.badge&&state.store==='pwa')add('Badge PWA','--badgetext','--badgebg',4.5,'Il fondo del badge deriva dall’Accento 1: cambialo.');
     if(F.foot)add('Footer','--foot','--bg',4.5,'Avvicina lo sfondo a un tono medio.');
-    add('Wordmark','--a1','--bg',3,'Accento 1 troppo vicino allo sfondo.');
+        add('Wordmark','--a1','--bg',3,'Accento 1 troppo vicino allo sfondo.');
+    const hl=hlContrastRow();
+    if(hl)rows.push(hl);
   }
   return rows;
 }

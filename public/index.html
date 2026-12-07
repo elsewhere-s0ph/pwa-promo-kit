@@ -77,23 +77,23 @@
         <span class="chk"><input id="showLogo" type="checkbox" checked> mostra</span>
       </div>
       <input id="logoFile" type="file" accept="image/png,image/svg+xml,image/webp,image/jpeg" hidden>
-</div>
-<div class="grp">
-<label>Font del brand</label>
-<div class="crow">
-<button class="btn ghost" onclick="document.getElementById('bfFile').click()">Carica woff2…</button>
-<button class="btn ghost" id="bfClear">↺</button>
-</div>
-<input id="bfFile" type="file" accept=".woff2,.woff,font/woff2,font/woff" hidden>
-<input id="bfName" type="text" placeholder="nome font (opzionale)">
-<select id="bfRole">
-<option value="head">Solo titoli</option>
-<option value="headword">Titoli + nome app</option>
-<option value="body">Testi e pill</option>
-<option value="all">Tutto</option>
-</select>
-<div id="bfInfo" class="hint" style="padding:2px 0">nessun font caricato</div>
-</div>
+    </div>
+    <div class="grp">
+      <label>Font del brand</label>
+      <div class="crow">
+        <button class="btn ghost" onclick="document.getElementById('bfFile').click()">Carica woff2…</button>
+        <button class="btn ghost" id="bfClear">↺</button>
+      </div>
+      <input id="bfFile" type="file" accept=".woff2,.woff,font/woff2,font/woff" hidden>
+      <input id="bfName" type="text" placeholder="nome font (opzionale)">
+      <select id="bfRole">
+        <option value="head">Solo titoli</option>
+        <option value="headword">Titoli + nome app</option>
+        <option value="body">Testi e pill</option>
+        <option value="all">Tutto</option>
+      </select>
+      <div id="bfInfo" class="hint" style="padding:2px 0">nessun font caricato</div>
+    </div>
     <div class="grp">
       <label>Store badge (basso a sx)</label>
       <select id="storeSel">
@@ -341,10 +341,10 @@
       <label>Dettagli hardware</label>
       <span class="chk"><input id="devIsland" type="checkbox" checked> island e altoparlante sul telefono</span>
       <span class="chk"><input id="devBtns" type="checkbox" checked> tasti fisici laterali</span>
-      <span class="chk"><input id="devGround" type="checkbox" checked> ombra d'appoggio a terra</span>
+      <span class="chk"><input id="devGround" type="checkbox" checked> ombra d’appoggio a terra</span>
     </div>
     <div class="grp"><button class="btn ghost" id="lookReset">Reset resa</button></div>
-    <div class="hint">Cornice, raggi, island, tasti e barra browser sono calcolati in pixel sulla larghezza reale di ogni device. Tutti gli effetti sono gradienti CSS e SVG inline: l'export resta identico all'anteprima.</div>
+    <div class="hint">Cornice, raggi, island, tasti e barra browser sono calcolati in pixel sulla larghezza reale di ogni device. Tutti gli effetti sono gradienti CSS e SVG inline: l’export resta identico all’anteprima.</div>
   </details>
 
   <details open>
@@ -383,7 +383,7 @@
       <div class="srow"><input id="sbSignal" type="range" min="0" max="4" value="3"><output id="sbSignalO">3/4</output></div>
     </div>
     <div class="grp">
-      <label>Icone · sinistra (accanto all'orario)</label>
+      <label>Icone · sinistra (accanto all’orario)</label>
       <div class="cgrid">
         <span class="chk"><input id="sbBt" type="checkbox"> Bluetooth</span>
         <span class="chk"><input id="sbAlarm" type="checkbox"> Sveglia</span>
@@ -417,7 +417,7 @@
         <button class="btn ghost mini" id="sbReset">Reset status bar</button>
       </div>
     </div>
-    <div class="hint">La barra copre la fascia alta dello screenshot cancellando icone, notifiche e orario reali. Le icone sono proporzionate alla larghezza del display e la larghezza viene verificata sul rendering reale: niente tagli né sovrapposizioni all'island. Bluetooth, sveglia e Non disturbare stanno a sinistra accanto all'orario, come su Android. Disponibile su telefono e tablet.</div>
+    <div class="hint">La barra copre la fascia alta dello screenshot cancellando icone, notifiche e orario reali. Le icone sono proporzionate alla larghezza del display e la larghezza viene verificata sul rendering reale: niente tagli né sovrapposizioni all’island. Bluetooth, sveglia e Non disturbare stanno a sinistra accanto all’orario, come su Android. Disponibile su telefono e tablet.</div>
   </details>
 
   <details open>
@@ -480,8 +480,13 @@
       </div>
       <div id="compInfo">nessuna scena · layout preset</div>
     </div>
+    <div class="grp">
+      <label>Guide safe-area</label>
+      <span class="chk"><input id="safeOn" type="checkbox"> mostra zone a rischio per store/social</span>
+      <div id="safeInfo" class="hint" style="padding:2px 0">nessuna guida attiva</div>
+    </div>
     <div class="grp"><button class="btn danger mini" id="freeResetAll">Reset layout del formato</button></div>
-    <div class="hint">Con Layout libero attivo trascini logo, testi, device, badge e footer. Maniglie agli angoli per ridimensionare (proporzioni bloccate sui device), pallino in alto per ruotare (Shift = scatti da 15°). Frecce = 1px, Shift+frecce = 10px, Esc deseleziona. Guide, griglia e maniglie non finiscono nell'export. Disponibile nei formati singoli, non in gallery e icon.</div>
+    <div class="hint">Con Layout libero attivo trascini logo, testi, device, badge e footer. Maniglie agli angoli per ridimensionare (proporzioni bloccate sui device), pallino in alto per ruotare (Shift = scatti da 15°). Frecce = 1px, Shift+frecce = 10px, Esc deseleziona. Guide, griglia, maniglie e safe-area non finiscono nell’export. Disponibile nei formati singoli, non in gallery e icon.</div>
   </details>
 
   <details open>
@@ -548,7 +553,7 @@
       </div>
     </div>
     <div class="grp"><button class="btn ghost mini" id="stkClear">Svuota tutti</button></div>
-    <div class="hint">Trascina lo sticker sull'anteprima per posizionarlo. Il QR è generato offline dal campo URL (nessun servizio esterno). Gli sticker vivono nei formati singoli, non nella gallery.</div>
+    <div class="hint">Trascina lo sticker sull’anteprima per posizionarlo. Il QR è generato offline dal campo URL (nessun servizio esterno). Gli sticker vivono nei formati singoli, non nella gallery.</div>
   </details>
 
   <details open>
@@ -582,25 +587,25 @@
       </select>
     </div>
     <div class="grp">
+      <label>Formato output (singolo e batch)</label>
+      <select id="outFmt">
+        <option value="png">PNG (lossless, trasparenza)</option>
+        <option value="webp">WebP (peso minimo)</option>
+        <option value="jpeg">JPEG (compatto, senza trasparenza)</option>
+      </select>
+      <div class="srow" id="outQRow" hidden><input id="outQ" type="range" min="70" max="100" value="92"><output id="outQO">92%</output></div>
+      <div class="hint" style="padding:4px 0">Google Play accetta PNG o JPEG, non WebP: usa WebP solo per web e social.</div>
+    </div>
+    <div class="grp">
       <label>Output</label>
       <select id="batchMode">
         <option value="zip">ZIP unico (+ manifest)</option>
-        <option value="files">PNG separati</option>
+        <option value="files">File separati</option>
       </select>
     </div>
     <div class="grp">
-<label>Formato output (singolo e batch)</label>
-<select id="outFmt">
-<option value="png">PNG (lossless, trasparenza)</option>
-<option value="webp">WebP (peso minimo)</option>
-<option value="jpeg">JPEG (compatto, senza trasparenza)</option>
-</select>
-<div class="srow" id="outQRow" hidden><input id="outQ" type="range" min="70" max="100" value="92"><output id="outQO">92%</output></div>
-<div class="hint" style="padding:4px 0">Google Play accetta PNG o JPEG, non WebP: usa WebP solo per web e social.</div>
-</div>
-<div class="grp">
-<div class="crow">
-<button class="btn" id="batchRun">Esporta batch</button>
+      <div class="crow">
+        <button class="btn" id="batchRun">Esporta batch</button>
         <button class="btn ghost" id="batchStop" disabled>Annulla</button>
       </div>
       <div id="batchBar"><i id="batchFill"></i></div>
@@ -617,7 +622,7 @@
       </div>
       <input id="projFile" type="file" accept=".promokit,application/json" hidden>
     </div>
-    <div class="hint">File .promokit con tutto dentro (screenshot inclusi). Autosave attivo: al reload riprendi da dove eri. Ctrl+Z / Ctrl+Y = annulla/ripristina (gli screenshot caricati non si annullano). Ctrl+rotella = zoom, trascina lo sfondo per muovere, doppio click = Fit.</div>
+    <div class="hint">File .promokit con tutto dentro (screenshot e font del brand inclusi). Autosave attivo: al reload riprendi da dove eri. Ctrl+Z / Ctrl+Y = annulla/ripristina (gli screenshot caricati non si annullano). Ctrl+rotella = zoom, trascina lo sfondo per muovere, doppio click = Fit.</div>
   </details>
 
   <details>
@@ -631,7 +636,7 @@
     <div id="savedList"></div>
   </details>
 
-  <div class="hint">Preset brand = pacchetto completo (palette, stile, font, logo, testi IT/EN, gallery). Stile e palette restano modificabili a mano. I preset salvati restano nel browser. Export: font incorporati, anteprima = PNG.</div>
+  <div class="hint">Preset brand = pacchetto completo (palette, stile, font, logo, testi IT/EN, gallery). Stile e palette restano modificabili a mano. I preset salvati restano nel browser. Export: font incorporati, anteprima = PNG/WebP/JPEG.</div>
 
   <div class="resetRow">
     <button class="btn danger" id="btnResetAll">↺ Reset tutto</button>
@@ -667,7 +672,7 @@
     </div>
     <span id="zoomPct" style="font-size:11px;color:#8b90a8;min-width:38px;text-align:right"></span>
     <button id="export" class="btn">Esporta PNG</button>
-    <button id="qaChip" data-sev="ok" title="Guardia qualità: contrasto WCAG e risoluzione screenshot">
+    <button id="qaChip" data-sev="ok" title="Guardia qualità: contrasto WCAG, risoluzione screenshot, safe-area">
       <span id="qaDot" class="qadot"></span><span id="qaChipTxt">Qualità OK</span>
     </button>
     <div id="qaPop" hidden>
@@ -812,6 +817,7 @@
             </div>
             <div class="free-hint" id="freeHint">Layout libero · trascina i blocchi</div>
           </div>
+          <div id="safeLayer" class="safe-ui"></div>
           <div class="grain"></div>
         </div>
         <div id="galleryGrid"></div>
@@ -837,6 +843,7 @@
 <script src="/js/features/highlight.js"></script>
 <script src="/js/features/composition.js"></script>
 <script src="/js/features/brandfont.js"></script>
+<script src="/js/features/safearea.js"></script>
 <script src="/js/main.js"></script>
 <script defer src="/js/responsive.js"></script>
 <script>

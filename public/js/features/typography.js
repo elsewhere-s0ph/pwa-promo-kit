@@ -61,7 +61,7 @@ function fitWordmark(minPct){
   const dvA=(state.dev&&state.dev.a)||'phone';
   const phoneLeft=dvA!=='phone'
     ?$('phoneA').offsetLeft
-    :({hero:905,square:600,feature:600,og:680,story:1080,icon:512,gallery:2160}[state.format]||600);
+    :({hero:905,square:600,feature:600,og:680,story:1080,portrait:1080,icon:512,gallery:2160}[state.format]||600);
   const avail=phoneLeft-brand.offsetLeft-lw-48;
   if(avail<=40)return{pct:1,over:false};
   let w=word.scrollWidth;
